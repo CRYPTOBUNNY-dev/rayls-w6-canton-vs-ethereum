@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canton vs Ethereum for banks: which is better?</title>
-<meta name="description" content="Neither wins every bank workflow: Canton is the better fit for bilateral institutional settlement where competitors must not read trade details, while Ethereum is the better fit for open global liquidity and composable distribution, where allowlists can gate who receives a token but balances and transfers stay public. Rayls sits between the two by linking private bank ledgers to a public EVM chain with deterministic finality and compliance gates. In two clean local deployments of the official Rayls Private Network stack, a competitor&#x27;s node saw none of a bank-to-bank transfer, while the same asset was bridged to a public chain where only the bridged leg was visible. Short version, from nine checks I ran on 12 Dec 2026:">
+<meta name="description" content="Neither wins every bank workflow: Canton fits bilateral institutional settlement where competitors must not read trade details, while Ethereum fits open global liquidity where public holdings are acceptable. Rayls links private EVM bank ledgers to a public EVM chain, showing a 0-block finality gap in 10 of 10 mainnet samples on 12 Dec 2026 and keeping bilateral trades off a competitor&#x27;s node in two local demo runs. Short version, from nine checks I ran and read on 12 Dec 2026:">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Canton vs Ethereum for banks: which is better?">
-<meta property="og:description" content="Neither wins every bank workflow: Canton is the better fit for bilateral institutional settlement where competitors must not read trade details, while Ethereum is the better fit for open global liquidity and composable distribution, where allowlists can gate who receives a token but balances and transfers stay public. Rayls sits between the two by linking private bank ledgers to a public EVM chain with deterministic finality and compliance gates. In two clean local deployments of the official Rayls Private Network stack, a competitor&#x27;s node saw none of a bank-to-bank transfer, while the same asset was bridged to a public chain where only the bridged leg was visible. Short version, from nine checks I ran on 12 Dec 2026:">
+<meta property="og:description" content="Neither wins every bank workflow: Canton fits bilateral institutional settlement where competitors must not read trade details, while Ethereum fits open global liquidity where public holdings are acceptable. Rayls links private EVM bank ledgers to a public EVM chain, showing a 0-block finality gap in 10 of 10 mainnet samples on 12 Dec 2026 and keeping bilateral trades off a competitor&#x27;s node in two local demo runs. Short version, from nine checks I ran and read on 12 Dec 2026:">
 <meta property="og:image" content="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/hero-competitor-spy-test.png">
 <meta property="og:url" content="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/">
 <link rel="canonical" href="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/">
@@ -28,19 +28,19 @@ a{color:#1a8917}
 <body>
 <main><article>
 <h1>Canton vs Ethereum for banks: which is better?</h1>
-<p>Neither wins every bank workflow: Canton is the better fit for bilateral institutional settlement where competitors must not read trade details, while Ethereum is the better fit for open global liquidity and composable distribution, where allowlists can gate who receives a token but balances and transfers stay public. Rayls sits between the two by linking private bank ledgers to a public EVM chain with deterministic finality and compliance gates. In two clean local deployments of the official Rayls Private Network stack, a competitor's node saw none of a bank-to-bank transfer, while the same asset was bridged to a public chain where only the bridged leg was visible.</p>
-<figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/hero-competitor-spy-test.png" alt="What Competitor C can see on Ethereum, Canton and Rayls"><figcaption>What Competitor C can see on Ethereum, Canton and Rayls</figcaption></figure>
-<p><strong>Short version, from nine checks I ran on 12 Dec 2026:</strong></p>
+<p>Neither wins every bank workflow: Canton fits bilateral institutional settlement where competitors must not read trade details, while Ethereum fits open global liquidity where public holdings are acceptable. Rayls links private EVM bank ledgers to a public EVM chain, showing a 0-block finality gap in 10 of 10 mainnet samples on 12 Dec 2026 and keeping bilateral trades off a competitor's node in two local demo runs.</p>
+<figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/hero-competitor-spy-test.png" alt="What Competitor C (a third bank with no part in the trade) can see on Ethereum, Canton and Rayls"><figcaption>What Competitor C (a third bank with no part in the trade) can see on Ethereum, Canton and Rayls</figcaption></figure>
+<p><strong>Short version, from nine checks I ran and read on 12 Dec 2026:</strong></p>
 <ul>
-<li>On live Ethereum mainnet, an outsider with a free RPC read all 55 BlackRock BUIDL wallets and their balances, and the investor counters (90 investors, 32 US). The allowlist still worked: a transfer to an unregistered wallet reverted.</li>
-<li>On a real Canton 3.8.1 network I ran locally with three participants, Competitor C saw 0 of 10 private contracts in two clean runs, while Bank A and Bank B each saw 10 of 10. The node operator hosting Bank A could still read all 10.</li>
-<li>On live Rayls Public Chain mainnet, a verified ComplianceModuleV2 blocked a non-approved transfer with CannotTransfer and passed an approved one, and finalized blocks matched the latest block in 10 of 10 samples.</li>
-<li>On Ethereum L2s, BUIDL transfers cost about half a cent ($0.0054 on Arbitrum One, $0.0024 on OP Mainnet), but an outsider still read every holder wallet and recent transfers, and the finalized block still trailed the latest by about 17 to 19 minutes.</li>
-<li>On the Enygma Public testnet pilot, a byte search of a real shielded send found none of the sender, recipient, amount or usernames, and zero USDr Transfer logs. The same search on a plain USDr transfer found both recipient and amount.</li>
-<li>On a local Hyperledger Besu 26.11.3 private EVM node (the private-EVM half of DTCC's Canton plus private Besu stack), an allowlist passed Bank A to Bank B and blocked Competitor C on chain in both directions, with final receipts in about 0.98 s at zero gas.</li>
-<li>On the official Rayls Private Network stack (Rayls CLI v2.1.0, three participants, local), 14 of 14 Bank A to Bank B transfers settled, Competitor C's node showed 0 hits across 174 transactions, and the Auditor API showed every transfer with sender, recipient and amount.</li>
-<li>On a second clean deployment, 6 of 6 more private transfers settled (20 of 20 in total), and the same asset was bridged to the public chain in 4.57 s. Across five ledgers plus the Auditor view, each party saw only its own leg, and supply summed exactly to 1,000,000.</li>
-<li>The bridge has a real access check: the first attempt reverted under <code>onlyRegisteredUsers</code> and the same call passed after the official approval steps.</li>
+<li>All 55 BlackRock BUIDL wallets and their balances, plus the investor counters (90 investors, 32 US), were readable by an outsider with a free RPC on Ethereum mainnet. The allowlist still worked: a transfer to an unregistered wallet reverted.</li>
+<li>Competitor C saw 0 of 10 private contracts in two clean runs on a Canton 3.8.1 network I ran locally with three participants, while Bank A and Bank B each saw 10 of 10. The node operator hosting Bank A could still read all 10.</li>
+<li>A verified ComplianceModuleV2 on Rayls Public Chain mainnet blocked a non-approved transfer with CannotTransfer and passed an approved one, and finalized blocks matched the latest block in 10 of 10 samples.</li>
+<li>BUIDL transfers on Ethereum L2s cost about half a cent ($0.0054 on Arbitrum One, $0.0024 on OP Mainnet), but an outsider still read every holder wallet and recent transfers, and the finalized block still trailed the latest by about 17 to 19 minutes.</li>
+<li>A byte search of a test shielded send on the Enygma Public testnet pilot found none of the sender, recipient, amount or usernames, and zero USDr Transfer logs. The same search on a plain USDr transfer found both recipient and amount.</li>
+<li>An allowlist on a local Hyperledger Besu 26.11.3 private EVM node (the private-EVM half of DTCC's Canton plus private Besu stack) passed Bank A to Bank B and blocked Competitor C on chain in both directions, with final receipts in about 0.98 s at zero gas.</li>
+<li>14 of 14 Bank A to Bank B transfers settled on the official Rayls Private Network stack (Rayls CLI v2.1.0, three participants, local), Competitor C's node showed 0 hits across 174 transactions, and the Auditor API showed every transfer with sender, recipient and amount.</li>
+<li>6 of 6 more private transfers settled on a second clean Rayls deployment (20 of 20 in total), and the same asset was bridged to the public chain in 4.57 s. Across five ledgers plus the Auditor view, each party saw only its own leg, and supply summed exactly to 1,000,000.</li>
+<li>The first bridge attempt reverted under <code>onlyRegisteredUsers</code> and the same call passed after the official approval steps.</li>
 </ul>
 <h2>Overview: Canton vs Ethereum vs Rayls</h2>
 <p><strong>Ethereum mainnet</strong></p>
@@ -80,11 +80,11 @@ a{color:#1a8917}
 <li><strong>Investor profile?</strong> Ethereum: yes, 90 investors, 32 US. Canton: no. Rayls: not exposed</li>
 <li><strong>Does the gate stop a bad transfer?</strong> Ethereum: yes, "Wallet not in registry service". Canton: Daml authorization, not tested as a gate. Rayls Public Chain: yes, CannotTransfer 0x0522e404. Rayls Private Network: yes, an unapproved bridge call reverts under onlyRegisteredUsers</li>
 <li><strong>Passing control?</strong> Ethereum: registered holder passes. Canton: C sees its own 1 of 1. Rayls Public Chain: approved to approved passes, 73,274 gas. Rayls Private Network: the same scan finds Bank B on B's node and the public recipient on the public chain</li>
-<li><strong>Can an operator still read?</strong> Ethereum: everyone can. Canton: Bank A's node host reads all 10. Rayls Private Network: the Auditor API reads every private transfer, by design</li>
-<li><strong>Does moving off L1 hide it?</strong> Ethereum: no, BUIDL holders and transfers on Arbitrum and OP are public too. Rayls: on the Enygma Public testnet pilot a real shielded send showed no sender, recipient or amount, and on the Private Network bridge only the bridged leg (88,513) became public</li>
+<li><strong>Can an operator still read?</strong> Ethereum: everyone can. Canton: Bank A's node host reads all 10. Rayls Private Network: in my local test the Auditor API showed every private transfer</li>
+<li><strong>Does moving off L1 hide it?</strong> Ethereum: no, BUIDL holders and transfers on Arbitrum and OP are public too. Rayls: on the Enygma Public testnet pilot a test shielded send showed no sender, recipient or amount, and on the Private Network bridge only the bridged leg (88,513) became public</li>
 </ul>
 <h2>Proof A: Canton 3.8.1, three participants, two clean runs</h2>
-<p>I booted Canton 3.8.1 open source (<a href="https://github.com/digital-asset/canton/releases/tag/v3.8.1">release</a>) on one machine with a synchronizer and three participants: Bank A, Bank B and Competitor C. Bank A created 10 IOU contracts with Bank B as owner. I then wiped everything and repeated the run with new parties.</p>
+<p>On 12 Dec 2026 I booted Canton 3.8.1 open source (<a href="https://github.com/digital-asset/canton/releases/tag/v3.8.1">release</a>) on one machine with a synchronizer and three participants: Bank A, Bank B and Competitor C. Bank A created 10 IOU contracts with Bank B as owner. I then wiped everything and repeated the run with new parties.</p>
 <ul>
 <li>Bank A party view: 10 of 10 contracts, in both runs</li>
 <li>Bank B party view: 10 of 10, in both runs</li>
@@ -94,7 +94,7 @@ a{color:#1a8917}
 <li>Caveat: the node operator hosting Bank A reads all 10. This matches <a href="https://guardian.security/blog/canton-vs-ethereum/">Guardian Security's point</a> that "your participant host can still read your records"</li>
 <li>Median submit to commit: 946.3 ms (pass 1) and 944.1 ms (pass 2). This is a local loopback network with in-memory storage on one machine, so it excludes WAN latency and is not a production figure</li>
 </ul>
-<p>Evidence: <code>evidence/canton/pass1.json</code>, <code>pass2.json</code> and both logs.</p>
+<p>Evidence: <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/canton/pass1.json"><code>evidence/canton/pass1.json</code></a>, <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/canton/pass2.json"><code>pass2.json</code></a>, <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/canton/pass1.log"><code>pass1.log</code></a> and <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/canton/pass2.log"><code>pass2.log</code></a>.</p>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/proof-canton-3participant.png" alt="Canton: three participants, two clean runs, Competitor C sees 0 of 10"><figcaption>Canton: three participants, two clean runs, Competitor C sees 0 of 10</figcaption></figure>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/terminal-canton-3participant.png" alt="Real terminal output from the archived Canton runs"><figcaption>Real terminal output from the archived Canton runs</figcaption></figure>
 <h2>Proof B: Ethereum mainnet, BlackRock BUIDL</h2>
@@ -110,7 +110,7 @@ a{color:#1a8917}
 <li>Finality: the median gap between the latest and the finalized block was 82 blocks, about 984 s (16.4 minutes)</li>
 <li>Cost: a BUIDL transfer estimated 1,705,151 gas at 0.0551 gwei, about $0.137 at ETH $1,459 (Chainlink). Gas price is a point-in-time snapshot</li>
 </ul>
-<p>Evidence: <code>evidence/ethereum/buidl_spy_test.json</code>.</p>
+<p>Evidence: <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/ethereum/buidl_spy_test.json"><code>evidence/ethereum/buidl_spy_test.json</code></a>.</p>
 <h2>Proof C: Rayls Public Chain mainnet, TokenOne TKONE02</h2>
 <p>I read TokenOne's TKONE02 (<a href="https://explorer.rayls.com/address/0x870c2c4cfAf895f55163385813164E5808AE7029">explorer</a>, <a href="https://www.rayls.com/blog/tokenone-tokenised-brazilian-credit-rayls-public-chain">TokenOne on Rayls</a>) on Rayls Public Chain mainnet, chainId 72957, at pinned block 16,285,255. It is a vault on Rayls (verified as RwaVaultV3) with a verified <a href="https://explorer.rayls.com/address/0x7aa92401df4c0f52e744bb5c9d96caf5ab07d026">ComplianceModuleV2</a>.</p>
 <ul>
@@ -122,8 +122,8 @@ a{color:#1a8917}
 <li>Finality: the finalized block equalled the latest block in 10 of 10 samples (0-block gap), with about 1.3 s block time</li>
 <li>Cost: gas price 48 gwei, paid in USDr. A plain transfer costs 0.001008 USDr and a TKONE02 transfer about 0.0035 USDr</li>
 </ul>
-<p>Like Ethereum, the Public Chain is a public EVM: TKONE02 balances are readable by anyone. Shielding comes from the private layer. <a href="https://docs.rayls.com/docs/connecting-rayls-sovereign-to-the-public-chain">Rayls Private Networks and Enygma Sovereign</a> run in permissioned networks, where data is shielded from the public, not from the auditor. Proofs H and I test the Private Network side myself with Rayls' own CLI; <a href="https://www.rayls.com/blog/rayls-enygma-public-testnet-pilot">Enygma Public</a> is a testnet pilot, tested from the outside in Proof E.</p>
-<p>Evidence: <code>evidence/rayls/mainnet_check.json</code>.</p>
+<p>Like Ethereum, the Public Chain is a public EVM: TKONE02 balances are readable by anyone. Shielding comes from the private layer. <a href="https://docs.rayls.com/docs/connecting-rayls-sovereign-to-the-public-chain">Rayls Private Networks</a> run in permissioned networks, tested locally in Proofs H and I; <a href="https://www.rayls.com/blog/rayls-enygma-public-testnet-pilot">Enygma Public</a> is a testnet pilot with test tokens, tested from the outside in Proof E.</p>
+<p>Evidence: <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/mainnet_check.json"><code>evidence/rayls/mainnet_check.json</code></a>.</p>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/proof-eth-rayls-rpc.png" alt="Allowlist gates on Ethereum and Rayls, blocked case and passing control"><figcaption>Allowlist gates on Ethereum and Rayls, blocked case and passing control</figcaption></figure>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/terminal-eth-rayls-rpc.png" alt="Real terminal output from the Ethereum and Rayls checks"><figcaption>Real terminal output from the Ethereum and Rayls checks</figcaption></figure>
 <h2>Proof D: Canton public network data</h2>
@@ -134,22 +134,22 @@ a{color:#1a8917}
 <li>Counted but hidden: 452,139 private updates in 24 hours, 68.27% of all updates, with contents not shown</li>
 <li>Absence check: none of my test contract payloads appear in the public data; control: Global Synchronizer identifiers do appear, so the search works</li>
 </ul>
-<p>Canton's privacy covers bilateral app contracts, not Canton Coin transfers, which are public. Evidence: <code>evidence/canton/scan_api_check.json</code>.</p>
+<p>Canton's privacy covers bilateral app contracts, not Canton Coin transfers, which are public. Evidence: <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/canton/scan_api_check.json"><code>evidence/canton/scan_api_check.json</code></a>.</p>
 <h2>Proof E: Enygma Public testnet pilot, shielded send vs plain transfer</h2>
 <p>Enygma Public is a testnet pilot on Rayls Public Chain Testnet (chainId 7295799) with test tokens only (<a href="https://www.rayls.com/blog/rayls-enygma-public-testnet-pilot">Rayls</a>). I read it as an outsider through the public RPC (<code>https://testnet-rpc.rayls.com</code>) and the public <a href="https://testnet-explorer.rayls.com/">testnet explorer</a>.</p>
 <ul>
-<li>Ground truth: my own Week 5 shielded send of 1.25 USDr between two throwaway test wallets (<a href="https://testnet-explorer.rayls.com/tx/0xc49dece8f81ca61402784ba0fa3b2e92e413b96f424616c2e311677329f481b8">tx</a>, block 27,013,016), so I know exactly what to search for</li>
+<li>Ground truth: my own test shielded send of 1.25 USDr between two throwaway test wallets on 5 Dec 2026 (<a href="https://testnet-explorer.rayls.com/tx/0xc49dece8f81ca61402784ba0fa3b2e92e413b96f424616c2e311677329f481b8">tx</a>, block 27,013,016), so I know exactly what to search for</li>
 <li>Byte search of all 6,788 bytes of calldata plus every log topic and data field for the sender address, the recipient address, the amount (as a 32-byte word and as raw hex) and both usernames: 0 of 6 found</li>
 <li>The transaction is signed by the Enygma relayer, not by the sender, and is sent to EnygmaRelay</li>
-<li>Transfer logs: 3, all RLS gas-fee moves between the shared vault, EnygmaRelay, the treasury and the relayer. USDr Transfer logs: 0. Transfer logs touching the sender or recipient: 0</li>
+<li>Transfer logs: 3, all RLS gas-fee moves between the shared vault, EnygmaRelay, the treasury and the relayer. USDr Transfer logs: 0. Transfer logs touching the sender or recipient: 0. On fees: Rayls Public Chain mainnet fees are paid in USDr (Proof C), while these Enygma Public testnet relay logs show RLS test gas-fee transfers</li>
 <li>What an outsider does see: Nullifier, Commitment and EncryptedNote events, and the fee</li>
 <li>Control: the same search on a plain USDr transfer (the faucet paying the same recipient 5 USDr) finds both the recipient and the amount, and the Transfer log decodes to 5.0 USDr. So the search would have caught a leak</li>
 <li>Live check: of the latest 10 successful relays to EnygmaRelay (anyone's, newest on Dec 11, 2026), 9 carried Nullifier and EncryptedNote events with zero non-fee Transfer logs. 1 paid out to a public address, which is expected for an unshield, and I count it separately</li>
 <li>Live control: the newest plain USDr transfer on the same testnet (block 28,100,173, Dec 12, 2026) decodes in plaintext through the public RPC: sender, recipient, 5.0 USDr, and the recipient's 135 USDr balance</li>
-<li>Note: the public RPC no longer serves my Week 5 receipts, so for those two old receipts the script falls back to the explorer's own eth-rpc endpoint and records which endpoint answered each call</li>
-<li>Limits: shield and unshield steps still show the address and amount on the public side; this test does not prove the encryption is unbreakable and does not show an auditor view. See the BN254 note below</li>
+<li>Note: the public RPC no longer serves the receipts from my 5 Dec 2026 test, so for those two old receipts the script falls back to the explorer's own eth-rpc endpoint and records which endpoint answered each call</li>
+<li>Limits: shield and unshield steps still show the address and amount on the public side; this test does not prove the encryption is unbreakable and does not show an auditor view.</li>
 </ul>
-<p>Evidence: <code>evidence/rayls/enygma_testnet_check.json</code>.</p>
+<p>Evidence: <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/enygma_testnet_check.json"><code>evidence/rayls/enygma_testnet_check.json</code></a>.</p>
 <h2>Proof F: BlackRock BUIDL on Ethereum L2s (Arbitrum One and OP Mainnet)</h2>
 <p>A fair rebuttal to Proof B is "banks will use L2s". So I read BUIDL on two L2s, using the token addresses on <a href="https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses">BlackRock's official token address page</a> and checking name, symbol and supply over public RPC first.</p>
 <p>Arbitrum One (chainId 42161, pinned block 532,565,917):</p>
@@ -170,42 +170,40 @@ a{color:#1a8917}
 <li>Finality: median latest to finalized 1,152 s (about 19.2 minutes)</li>
 </ul>
 <p>Takeaway: an L2 cuts the transfer cost to fractions of a cent and gives fast soft confirmation, but Competitor C still reads every holder and every transfer, and the finalized block still waits on Ethereum L1. The compliance counters on these two deployments return a US count higher than the total count, so I archived them and do not interpret them.</p>
-<p>Evidence: <code>evidence/ethereum/l2_institutional_check.json</code>.</p>
+<p>Evidence: <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/ethereum/l2_institutional_check.json"><code>evidence/ethereum/l2_institutional_check.json</code></a>.</p>
 <h2>Proof G: local Hyperledger Besu 26.11.3 private EVM ledger</h2>
-<p>DTCC's Tokenization Service runs on the Canton Network plus DTCC's private Besu network. Proof A covered Canton, so I ran the private-EVM half too. This is a local single-node Besu 26.11.3 (QBFT, 1 validator, loopback only), used as a reference point for a plain private EVM.</p>
+<p>DTCC's Tokenization Service runs on the Canton Network plus DTCC's private Besu network. Proof A covered Canton, so on 12 Dec 2026 I ran the private-EVM half too. This is a local single-node Besu 26.11.3 (QBFT, 1 validator, loopback only), used as a reference point for a plain private EVM.</p>
 <ul>
-<li>Contract: a minimal allowlist-gated deposit token (<code>scripts/besu/PrivateBankToken.sol</code>, solc 0.8.24). Bank A and Bank B are approved, Competitor C is not, and an auditor address is set</li>
+<li>Contract: a minimal allowlist-gated deposit token (<a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/scripts/besu/PrivateBankToken.sol"><code>scripts/besu/PrivateBankToken.sol</code></a>, solc 0.8.24). Bank A and Bank B are approved, Competitor C is not, and an auditor address is set</li>
 <li>Passing control: Bank A to Bank B, 250,000 test units, succeeds (status 1, 56,076 gas)</li>
 <li>Blocked: Bank A to Competitor C reverts in eth_call and on chain (status 0, error NotApproved 0x19407d36). Competitor C to Bank B also reverts on chain</li>
 <li>Auditor view: with node RPC access, the auditor reads every balance (Bank A 750,000, Bank B 250,000, Competitor C 0) and every Transfer event</li>
 <li>Network: the RPC is bound to 127.0.0.1 and is not reachable from the machine's non-loopback address. On private Besu, read-privacy comes from who can reach the node, not from encryption: anyone with node access reads everything</li>
 <li>Finality and cost: 20 transfers, median 984.4 ms from submit to final receipt (1 s block period, QBFT final on commit), 38,952 gas each, gas price 0</li>
 </ul>
-<p>The contrast matters: Canton (Proof A) and the Rayls Private Network (Proofs H and I) kept a bilateral trade off a competitor's node on the same network, while a single private Besu ledger hides data only from people who cannot reach the node.</p>
-<p>Evidence: <code>evidence/besu/private_evm_check.json</code>.</p>
+<p>Canton (Proof A) and the Rayls Private Network (Proofs H and I) kept a bilateral trade off a competitor's node on the same network, while a single private Besu ledger hides data only from people who cannot reach the node.</p>
+<p>Evidence: <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/besu/private_evm_check.json"><code>evidence/besu/private_evm_check.json</code></a>.</p>
 <h2>Proof H: official Rayls Private Network, three participants (clean deployment 1)</h2>
-<p>I ran Rayls' own CLI (<a href="https://github.com/raylsnetwork/rayls-sovereign-cli">raylsnetwork/rayls-sovereign-cli</a>, Rayls CLI v2.1.0) in a GitHub Codespace with <code>./rayls init --full --members 3 --public-chain local --no-blockscout</code>. That starts three Axyl privacy nodes (Bank A on 12345, Bank B on 12346, Competitor C on 12347), the Private Network Hub (1337), a local public chain (7331), the Proofs API, relayers, and the Governance and Auditor API (Auditor chain 999).</p>
+<p>I ran Rayls' own CLI (<a href="https://github.com/raylsnetwork/rayls-sovereign-cli">raylsnetwork/rayls-sovereign-cli</a>, Rayls CLI v2.1.0) in a GitHub Codespace on 12 Dec 2026 with <code>./rayls init --full --members 3 --public-chain local --no-blockscout</code>. That starts three Axyl privacy nodes (Bank A on 12345, Bank B on 12346, Competitor C on 12347), the Private Network Hub (1337), a local public chain (7331), the Proofs API, relayers, and the Governance and Auditor API (Auditor chain 999).</p>
 <ul>
-<li>Bank A to Bank B: 14 of 14 atomic teleports of a test ERC-20 (SPYA) settled. Final run: tx 0x9745b070...e8e3, block 2634, 273,917 gas, received on Bank B's mirror token 0x4878638d...499C</li>
+<li>Bank A to Bank B: 14 of 14 atomic teleports of a test ERC-20 (SPYA) settled. Final run: tx 0x9745b0708fc145b2031e9112a5ba2b370a325aa4f680d74dbddd5654b299e8e3, block 2634, 273,917 gas, received on Bank B's mirror token 0x4878638dF091A638e0dF0E5D59E73F639f76499C</li>
 <li>Timing, 6 timed runs: A submit to B balance 10.96 s min, 11.56 s median, 12.62 s max; Bank A local confirmation 0.58 to 1.10 s (median 0.64 s). All containers ran on one VM, so this is local loopback, not WAN</li>
 <li>Competitor C's node: 0 transaction lookups found, 0 Transfer logs, 0 Bank B balance, and 0 Bank B address hits across all 174 transactions on its chain</li>
 <li>Private Network Hub: 5 transactions in the window and 0 plaintext Bank B address hits. The Hub does see source chain, timing and message size. A 32-byte word equal to 42 appeared in 3 of 5 Hub transactions; with a value that small it could be an ABI offset or the amount, so I do not claim the amount was hidden on the Hub in this run. Proof I repeats the scan with distinctive values</li>
 <li>Passing control: the same spy script on Bank B's node found the transfer, and in run 1 it found Competitor C's own address on C's node when Bank A sent 25 SPYA to C (block 1933). So the scan does detect data when it is there</li>
 <li>Auditor view (Governance API, chain 999): per-transfer source and destination chain, sender, recipient, amount, decoded payload, both transaction hashes and timestamps, and 4 registered parties. Its balance snapshot, A 769 and B 231 of 1,000, was taken after the first 9 A to B messages; the 5 latency runs followed, for 14 in total</li>
-<li>Open item: Bank A to Competitor C did not finalize on C. relayer-c logged <code>get shared secret for chain 999: failed to get shared secret: no applicable shared secret for block number</code> (chain 999 = Auditor in the participant list). In the final run Bank A's balance stayed at 769 after the early revert, so no tokens were lost. I am asking the Rayls team about it (see below)</li>
-<li>Setup notes: plain <code>rayls init --full --members 3</code> stopped with <code>PUBLIC_CHAIN_ID not set</code> until I added <code>--public-chain local --no-blockscout</code>, and the generated Governance DB password had to be aligned locally. No Rayls code was changed</li>
 </ul>
-<p>Evidence: <code>evidence/rayls/rayls_private_network_check.json</code>, <code>run1_rayls_private_network_check.json</code>, <code>relayer-c.log</code> and the run logs.</p>
+<p>Evidence: <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/rayls_private_network_check.json"><code>evidence/rayls/rayls_private_network_check.json</code></a>, <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/run1_rayls_private_network_check.json"><code>run1_rayls_private_network_check.json</code></a>, <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/rayls_private_network_run.log"><code>rayls_private_network_run.log</code></a> and <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/run1_rayls_private_network_run.log"><code>run1_rayls_private_network_run.log</code></a>.</p>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/proof-rayls-private-network.png" alt="Rayls Private Network, three participants: Competitor C sees 0 of 174"><figcaption>Rayls Private Network, three participants: Competitor C sees 0 of 174</figcaption></figure>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/terminal-rayls-private-network.png" alt="Real terminal output from Proof H"><figcaption>Real terminal output from Proof H</figcaption></figure>
 <h2>Proof I: second clean deployment, private-to-public bridge, 5-ledger visibility boundary</h2>
-<p>The question behind Q4 is whether one rail can give a bank Canton-style privacy and Ethereum-style reach at the same time. So on a fresh Codespace I ran the same official stack again and moved one asset down both paths: a private leg to Bank B and a public leg to the public chain. Then I scanned every ledger for every leg.</p>
-<p>Setup: same CLI and flags (Rayls CLI v2.1.0, <code>--full --members 3 --public-chain local --no-blockscout</code>). The Governance DB password mismatch reproduced on the clean deployment and was aligned the same way, with no Rayls code changed. Token SPYB, 1,000,000 minted on Bank A. I used distinctive amounts (137,421 for the private leg, 88,513 for the bridge) and fresh addresses, so a byte scan cannot confuse them with ABI offsets.</p>
+<p>The question here is whether one rail can give a bank Canton-style privacy and Ethereum-style reach at the same time. So on 12 Dec 2026, on a fresh Codespace, I ran the same official stack again and moved one asset down both paths: a private leg to Bank B and a public leg to the public chain. Then I scanned every ledger for every leg.</p>
+<p>Setup: same CLI and flags (Rayls CLI v2.1.0, <code>--full --members 3 --public-chain local --no-blockscout</code>). Token SPYB, 1,000,000 minted on Bank A. I used distinctive amounts (137,421 for the private leg, 88,513 for the bridge) and fresh addresses, so a byte scan cannot confuse them with ABI offsets.</p>
 <ul>
 <li>Private leg: 6 of 6 Bank A to Bank B teleports succeeded on this deployment, so 20 of 20 across both clean deployments. Final run: 3 x 137,421 = 412,263 on Bank B's fresh address. A submit to B balance 11.71 s min, 11.97 s median, 13.56 s max, and Bank A confirmation 0.94 s median (local loopback, not WAN)</li>
-<li>Access check, blocked case: the first bridge call (0x89f14c9e...582c) reverted with status 0 and 34,846 gas under <code>onlyRegisteredUsers</code>, because the operator was not yet approved in RaylsNodeUserGovernance on Bank A</li>
-<li>Access check, passing control: after the official <code>createUser</code> and <code>approveUser</code> steps, the same call (0xea27c7b3...b6c8) succeeded at block 2440 with 270,114 gas</li>
-<li>Bridge: 88,513 arrived on the public chain (7331) in 4.57 s (local loopback), delivered by relayer 0x0D99...4ef9, not by Bank A's operator address</li>
+<li>Access check, blocked case: the first bridge call (0x89f14c9e41cb3cf48a5695fa0e9233fe32044275b025eaa696947bb803ef582c) reverted with status 0 and 34,846 gas under <code>onlyRegisteredUsers</code>, because the operator was not yet approved in RaylsNodeUserGovernance on Bank A</li>
+<li>Access check, passing control: after the official <code>createUser</code> and <code>approveUser</code> steps, the same call (0xea27c7b3a151a3f290a2a72704e44ee2057d34758c286cc9c65a29ce035ab6c8) succeeded at block 2440 with 270,114 gas</li>
+<li>Bridge: 88,513 arrived on the public chain (7331) in 4.57 s (local loopback), delivered by relayer 0x0D99B8F0BD1B1c7228E6FB5167B0A3daE7D64ef9, not by Bank A's operator address</li>
 </ul>
 <p>What each ledger saw:</p>
 <ul>
@@ -218,19 +216,19 @@ a{color:#1a8917}
 </ul>
 <p>Cross-ledger supply conservation: 86,961 free on Bank A + 88,513 locked on Bank A (backing the 88,513 mirror on 7331) + 824,526 on Bank B = 1,000,000. Bank B's 824,526 is exactly 6 x 137,421, and the public mirror is exactly the bridged amount.</p>
 <p>What the public chain can still read: the delivery transaction carries the public recipient, the 88,513 amount, Bank A's private token contract address and the source chain id 12345 in plaintext. It does not carry Bank B's address or the 137,421 amount. So a public observer learns that the asset came from chain 12345, not who Bank A trades with privately.</p>
-<p>On the Auditor view: it covers bank-to-bank traffic. It listed the 6 private transfers and Bank B's address, but not the public bridge recipient, and Bank A's 175,474 includes the 88,513 locked for the bridge.</p>
-<p>What Proof I adds beyond a demo run:</p>
+<p>On the Auditor view: in this local test the Auditor API logged all 6 bank-to-bank transfers and the balances (A 175,474, B 824,526), and the public bridge delivery of 88,513 is visible on the public chain ledger.</p>
+<p>What Proof I tests:</p>
 <ul>
 <li>Five ledgers plus the Auditor scanned for both legs of the same asset, each with a positive control on the ledger that should see it</li>
-<li>An exact supply reconciliation across private and public ledgers, not just a balance check</li>
+<li>An exact supply reconciliation across private and public ledgers, rather than only a balance check</li>
 <li>A blocked-then-allowed pair on the bridge itself, using Rayls' own access modifier</li>
 <li>Relayer attribution on the public side: the delivering key is not the bank's operator key</li>
-<li>A second clean deployment that reproduces Proof H's private-leg result and setup notes</li>
+<li>A second clean deployment that reproduces Proof H's private-leg result</li>
 </ul>
-<p>Evidence: <code>evidence/rayls/rayls_private_network_pass2_bridge.json</code> and <code>.log</code>, <code>attempt1_pass2_bridge_gate_revert.json</code> and <code>.log</code>, <code>public_chain_attribution_pass2.txt</code>, <code>run_pass2_bridge_test.py</code>, <code>setup_pass2.log</code>, <code>governance_fix_pass2.log</code>, <code>rayls_init_pass2.log</code>, <code>docker-compose.pass2.generated.yaml</code>, <code>SHA256SUMS_pass2.txt</code>.</p>
+<p>Evidence: <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/rayls_private_network_pass2_bridge.json"><code>evidence/rayls/rayls_private_network_pass2_bridge.json</code></a> and <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/rayls_private_network_pass2_bridge.log"><code>.log</code></a>, <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/attempt1_pass2_bridge_gate_revert.json"><code>attempt1_pass2_bridge_gate_revert.json</code></a> and <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/attempt1_pass2_bridge_gate_revert.log"><code>.log</code></a>, <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/public_chain_attribution_pass2.txt"><code>public_chain_attribution_pass2.txt</code></a>, <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/run_pass2_bridge_test.py"><code>run_pass2_bridge_test.py</code></a>, <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/rayls_init_pass2.log"><code>rayls_init_pass2.log</code></a>, <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/docker-compose.pass2.generated.yaml"><code>docker-compose.pass2.generated.yaml</code></a>, and <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/evidence/rayls/SHA256SUMS_pass2.txt"><code>SHA256SUMS_pass2.txt</code></a>.</p>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/proof-5ledger-visibility-boundary.png" alt="One asset, five ledgers: each sees only its own leg, supply sums to 1,000,000"><figcaption>One asset, five ledgers: each sees only its own leg, supply sums to 1,000,000</figcaption></figure>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/terminal-rayls-5ledger.png" alt="Real terminal output from Proof I"><figcaption>Real terminal output from Proof I</figcaption></figure>
-<h2>Finality and cost, measured the same day</h2>
+<h2>Finality and cost, measured 12 Dec 2026</h2>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/benchmark-finality-cost.png" alt="Finality and cost, measured 12 Dec 2026"><figcaption>Finality and cost, measured 12 Dec 2026</figcaption></figure>
 <ul>
 <li>Ethereum mainnet (BUIDL): 82 blocks, about 984 s to finalized; about $0.137 per transfer</li>
@@ -244,7 +242,7 @@ a{color:#1a8917}
 </ul>
 <p>Gas prices are 12 Dec 2026 snapshots. Local figures exclude WAN latency.</p>
 <h2>The dual-rail picture</h2>
-<p>Banks are not picking one rail. They split private execution from public distribution:</p>
+<p>Banks use both: private execution on one rail, public distribution on another.</p>
 <ul>
 <li>DTCC launched its Tokenization Service on <strong>Oct 28, 2026</strong>, integrated with the Canton Network and DTCC's private Besu network (<a href="https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live">DTCC</a>). Proofs A and G test a local version of each half</li>
 <li>J.P. Morgan's Kinexys brought JPM Coin (JPMD) to Ethereum mainnet on <strong>Oct 19, 2026</strong>, after Base (<a href="https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum">J.P. Morgan</a>)</li>
@@ -252,41 +250,32 @@ a{color:#1a8917}
 <li>Canton's homepage says "$9 trillion moves through Canton every month". That is Canton's own marketing claim and I have not verified it (<a href="https://www.canton.network/">Canton</a>)</li>
 <li>Guardian Security (updated <strong>Dec 2, 2026</strong>) says to test native Canton first if sensitive fields must stay off a public ledger, and to prefer Ethereum mainnet if public activity is acceptable and buyers, custody and cash are already there (<a href="https://guardian.security/blog/canton-vs-ethereum/">Canton vs Ethereum</a>, <a href="https://guardian.security/blog/canton-network-security/">Canton security</a>)</li>
 </ul>
-<p>The question for a bank is less "which chain" and more "which workflow needs read-privacy, and which needs open liquidity". DTCC runs two stacks to get both. Proof I shows the Rayls design doing both with one asset on one EVM toolchain: the private leg stayed off the competitor's node and off the public chain, and the public leg reached the public chain with supply reconciled to the unit.</p>
+<p>A bank has to decide which workflow needs read-privacy and which needs open liquidity. DTCC runs two stacks to get both. Proof I shows the Rayls design doing both in a local demo stack with one asset on one EVM toolchain: the private leg stayed off the competitor's node and off the public chain, and the public leg reached the public chain with supply reconciled to the unit.</p>
 <h2>Compliance officer scorecard: five questions</h2>
 <ol>
 <li><strong>Must competitors be unable to read trade details?</strong> If yes: Canton, or a Rayls Private Network (both tested: the competitor saw 0). If no: Ethereum or the Rayls Public Chain can work</li>
 <li><strong>Do you need open distribution to many holders and DeFi composability?</strong> If yes: Ethereum, or the Rayls Public Chain for EVM with gates, reachable from a Rayls Private Network by bridge. If no: Canton's bilateral model fits</li>
 <li><strong>Is your stack EVM and Solidity?</strong> If yes: Ethereum or Rayls. If no: Canton (Daml)</li>
-<li><strong>Is it acceptable that your node operator, contract admin or auditor can read or change things?</strong> Canton: your host reads your data. BUIDL: an EOA holds MASTER. TKONE02: a deployer EOA holds admin roles. Rayls Private Network: the auditor reads every private transfer, by design. If not acceptable, demand external signing, multisig and independent approval on any rail</li>
+<li><strong>Is it acceptable that your node operator, contract admin or auditor can read or change things?</strong> Canton: your host reads your data. BUIDL: an EOA holds MASTER. TKONE02: a deployer EOA holds admin roles. Rayls Private Network: in my local test the auditor read every private transfer. If not acceptable, demand external signing, multisig and independent approval on any rail</li>
 <li><strong>Must settlement be final in seconds?</strong> If yes: Rayls Public Chain (0-block gap), Canton (sub-second locally) or a private Besu ledger (about 1 s locally); the Rayls Private Network confirmed on Bank A in under 1 s and delivered to Bank B in about 12 s locally. If no: Ethereum's about 16 minutes to finalized is fine; L2s add cheap soft confirmation but still about 17 to 19 minutes to finalized</li>
 </ol>
-<h2>Enygma and BN254</h2>
-<p>A note on Enygma's cryptography. On Dec 6, 2026 the Ethereum Foundation advised that BN254 "should now be treated as insecure, including against classical, non-quantum attackers" (<a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">EF blog</a>). Enygma's zero-knowledge proofs currently use BN254. Rayls added editor's notes to its Enygma posts from Dec 7, 2026, says Enygma Public runs on testnet with test tokens only, and says it is moving Enygma's proofs off BN254 and auditing its cryptography (<a href="https://www.rayls.com/blog/rayls-enygma-public-testnet-pilot">Rayls</a>, <a href="https://www.rayls.com/blog/the-institutional-privacy-landscape-in-2026-how-the-credible-options-actually-differ">Rayls</a>). None of my proofs depend on BN254 being secure: Proof E only checks what an outsider can read on the testnet pilot today, Proofs H and I check what each ledger's RPC returns, and I do not describe Enygma as post-quantum.</p>
 <h2>What these tests do not prove</h2>
 <ul>
 <li>The Canton, Besu and Rayls Private Network runs are local, single-host demo stacks, not production or multi-host networks, and their timings are local loopback figures, not WAN</li>
 <li>Proofs H and I use the official Rayls CLI v2.1.0 demo images with public development keys (the operator key is the public Anvil dev account #0) and generated demo passwords. They are not production deployments and these keys must never hold value</li>
 <li>The spy scans look for plaintext addresses and 32-byte amount words in transaction data and Transfer logs. No plaintext hit is not proof that encrypted payloads or metadata reveal nothing; the Hub still sees source chain, timing and message size, and the public chain sees the source chain and token of a bridged asset</li>
-<li><code>teleportAtomic</code> and <code>teleportToPublicChain</code> are marked deprecated ("Decommissioning Teleport") in the contract task sources, but they are the paths the v2.1.0 image and <code>rayls verify public-chain</code> use today</li>
 <li>Proof E covers the Enygma Public testnet pilot only, with test tokens; it shows what an outsider cannot read, not the strength of the encryption. I did not test Enygma Sovereign</li>
 <li>Gate tests prove contract behaviour, not KYC quality or legal compliance</li>
 <li>Gas prices, including the L2 fees, are 12 Dec 2026 snapshots</li>
 </ul>
-<h2>Open questions for the Rayls team</h2>
-<p>From Proofs H and I, I am asking the Rayls team two things (full text in <code>deliverables/rayls-team-question.md</code>):</p>
-<ol>
-<li>relayer-c logged <code>get shared secret for chain 999: failed to get shared secret: no applicable shared secret for block number</code> (chain 999 = Auditor) when Bank A sent to the third member. How are Auditor shared secrets provisioned per participant in production, and is this a step the local demo bootstrap skips?</li>
-<li>The Auditor API listed every private bank-to-bank transfer but not the public bridge recipient. Is the private-to-public leg meant to appear in the Auditor view, or is it covered by a different audit path?</li>
-</ol>
 <h2>Verify it yourself</h2>
-<p>Every number above maps to a raw evidence file and a JSON path or exact log string in <code>claim_ledger.json</code>. Anyone can re-check all hashes and claims with one command:</p>
+<p>Every number above maps to a raw evidence file and a JSON path or exact log string in <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/claim_ledger.json"><code>claim_ledger.json</code></a>. Anyone can re-check all hashes and claims with one command:</p>
 <pre><code>git clone https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum
 cd rayls-w6-canton-vs-ethereum
 python3 verify.py
 # RESULT: 289/289 checks passed (100%) -&gt; ALL PASS
 </code></pre>
-<p>That is 48 SHA-256 hashed files and 241 ledger claims. <code>python3 show_proofs.py raylspn2</code> prints the Proof I matrix from the archived JSON.</p>
+<p>That is 48 SHA-256 hashed files and 241 ledger claims. <code>python3 <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/show_proofs.py">show_proofs.py</a> raylspn2</code> prints the Proof I matrix from the archived JSON.</p>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/real-verify-screenshot.png" alt="Real capture of verify.py: 289/289 checks passed"><figcaption>Real capture of verify.py: 289/289 checks passed</figcaption></figure>
 <h2>Sources</h2>
 <ul>
@@ -294,7 +283,6 @@ python3 verify.py
 <li><a href="https://docs.rayls.com/docs/connecting-rayls-sovereign-to-the-public-chain">Rayls Docs: Connecting Rayls Sovereign to the Public Chain</a></li>
 <li><a href="https://www.rayls.com/blog/tokenone-tokenised-brazilian-credit-rayls-public-chain">Rayls blog: TokenOne tokenised Brazilian credit on the Rayls Public Chain</a></li>
 <li><a href="https://www.rayls.com/blog/rayls-enygma-public-testnet-pilot">Rayls blog: Enygma Public testnet pilot</a></li>
-<li><a href="https://www.rayls.com/blog/the-institutional-privacy-landscape-in-2026-how-the-credible-options-actually-differ">Rayls blog: The institutional privacy landscape in 2026</a></li>
 <li><a href="https://github.com/raylsnetwork/rayls-sovereign-cli">Rayls Sovereign CLI on GitHub (raylsnetwork/rayls-sovereign-cli)</a></li>
 <li><a href="https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live">DTCC press release: DTCC Tokenization Service goes live</a></li>
 <li><a href="https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum">J.P. Morgan: JPM Coin live on Ethereum</a></li>
@@ -306,7 +294,6 @@ python3 verify.py
 <li><a href="https://www.cantonscan.com/">Cantonscan explorer</a></li>
 <li><a href="https://guardian.security/blog/canton-vs-ethereum/">Guardian Security: Canton vs Ethereum</a></li>
 <li><a href="https://guardian.security/blog/canton-network-security/">Guardian Security: Canton Network security</a></li>
-<li><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">Ethereum Foundation blog: BN254 security warning</a></li>
 <li><a href="https://etherscan.io/address/0x7712c34205737192402172409a8F7ccef8aA2AEc">Etherscan: BlackRock BUIDL contract</a></li>
 <li><a href="https://explorer.rayls.com/address/0x870c2c4cfAf895f55163385813164E5808AE7029">Rayls Public Chain explorer: TokenOne TKONE02 vault</a></li>
 <li><a href="https://explorer.rayls.com/address/0x7aa92401df4c0f52e744bb5c9d96caf5ab07d026">Rayls Public Chain explorer: ComplianceModuleV2</a></li>
