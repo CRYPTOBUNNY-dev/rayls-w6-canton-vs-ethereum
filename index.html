@@ -28,13 +28,13 @@ a{color:#1a8917}
 <body>
 <main><article>
 <h1>Canton vs Ethereum for banks: which is better?</h1>
-<p>Neither wins every bank workflow: Canton fits bilateral institutional settlement where competitors must not read trade details, while Ethereum fits open global liquidity where public holdings are acceptable. Rayls links private EVM bank ledgers to a public EVM chain (<a href="https://docs.rayls.com/docs/connecting-rayls-sovereign-to-the-public-chain">Rayls Docs</a>). In two local runs of the Rayls Private Network on 12 Dec 2026, a competitor bank's node did not show the bank-to-bank transfers, while the auditor API logged them.</p>
+<p>Neither wins every bank workflow: Canton fits bilateral institutional settlement where competitors must not read trade details, while Ethereum fits open global liquidity where public holdings are acceptable. Rayls links private EVM bank ledgers to a public EVM chain (<a href="https://docs.rayls.com/docs/connecting-rayls-sovereign-to-the-public-chain">Rayls Docs</a>). In two local runs of the Rayls Private Network (also referred to as Rayls Sovereign in the docs) on 12 Dec 2026, a competitor bank's node did not show the bank-to-bank transfers, while the auditor API logged them.</p>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/hero-competitor-spy-test.png" alt="What Competitor C can see on Ethereum, Canton and Rayls"><figcaption>What Competitor C can see on Ethereum, Canton and Rayls</figcaption></figure>
 <p><strong>Short version, from nine checks I ran and read on 12 Dec 2026:</strong></p>
 <ul>
 <li>All 55 BlackRock BUIDL wallets and their balances were readable by an outsider on Ethereum mainnet, while BUIDL's allowlist still reverted a transfer to an unregistered wallet (Proof B).</li>
 <li>On a Canton 3.8.1 network I ran locally with three participants, Competitor C (a third bank with no part in the trade) saw 0 of 10 private contracts in two clean runs (Proof A).</li>
-<li>On Rayls Public Chain mainnet, a verified ComplianceModuleV2 blocked a non-approved transfer and passed an approved one, and the RPC's finalized block matched the latest block in 10 of 10 samples (check docs.rayls.com for the finality model) (Proof C).</li>
+<li>On Rayls Public Chain mainnet, a verified ComplianceModuleV2 blocked a non-approved transfer and passed an approved one, and the RPC's finalized block matched the latest block in 10 of 10 samples (Proof C; check docs.rayls.com for the finality model).</li>
 <li>On Rayls' own Private Network stack run locally, 20 of 20 private bank-to-bank transfers settled across two clean deployments, and Competitor C's node showed none of them, while the auditor API logged each of them (Proofs H and I).</li>
 <li>On the Rayls Private Network, the bridge call to a local public chain is access-gated under <code>onlyRegisteredUsers</code>: it reverted for an unapproved operator and passed after the official approval steps, with SPYB supply across the private and public ledgers summing exactly to 1,000,000 (Proof I).</li>
 </ul>
@@ -264,6 +264,7 @@ python3 verify.py
 </code></pre>
 <p>That is 48 SHA-256 hashed files and 241 ledger claims. <code>python3 show_proofs.py raylspn2</code> prints the Proof I matrix from the archived JSON (<a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum/blob/main/show_proofs.py">show_proofs.py on GitHub</a>).</p>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/real-verify-screenshot.png" alt="Real capture of verify.py: 289/289 checks passed"><figcaption>Real capture of verify.py: 289/289 checks passed</figcaption></figure>
+<p>Watch the live terminal walkthrough (48 SHA-256 hash checks, Ethereum vs Rayls finality gap, 289/289 verify.py pass, and a 1-bit tamper test): <a href="https://youtu.be/_Gsxp6XMdzQ">https://youtu.be/_Gsxp6XMdzQ</a></p>
 <h2>Sources (accessed 12 Dec 2026)</h2>
 <ul>
 <li><a href="https://docs.rayls.com/">Rayls Docs: official documentation</a></li>
