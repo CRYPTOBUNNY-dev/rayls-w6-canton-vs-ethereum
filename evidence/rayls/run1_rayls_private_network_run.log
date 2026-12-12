@@ -1,0 +1,93 @@
+### Rayls Private Network run - 2026-12-12T05:10:27Z (UTC)
+### host: 4 vCPU, 15Gi RAM
+### rayls CLI: Rayls CLI v2.1.0 Commit: b6d190c 
+Docker version 29.9.2-2, build a82e528901260c8df6073311379eac65f92db204
+Docker Compose version v5.6.1
+
+$ docker ps
+NAMES                         IMAGE                                                                 STATUS                    PORTS
+stack-pubrelayer-b-1          public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest            Up 13 minutes             127.0.0.1:4051->4051/tcp, 127.0.0.1:9051->9000/tcp
+stack-pubrelayer-c-1          public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest            Up 13 minutes             127.0.0.1:4052->4052/tcp, 127.0.0.1:9052->9000/tcp
+stack-pubrelayer-a-1          public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest            Up 13 minutes             127.0.0.1:4050->4050/tcp, 127.0.0.1:9050->9000/tcp
+stack-audit-explorer-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer:latest        Up 13 minutes             127.0.0.1:8181->80/tcp
+stack-relayer-b-1             public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest               Up 13 minutes             127.0.0.1:4011->4011/tcp, 127.0.0.1:9001->9001/tcp
+stack-relayer-c-1             public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest               Up 13 minutes             127.0.0.1:4012->4012/tcp, 127.0.0.1:9002->9002/tcp
+stack-relayer-a-1             public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest               Up 13 minutes             127.0.0.1:4010->4010/tcp, 127.0.0.1:9000->9000/tcp
+stack-governance-flagger-1    public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger:latest    Up 4 minutes              127.0.0.1:4032->4032/tcp, 127.0.0.1:9102->8082/tcp
+stack-governance-listener-1   public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener:latest   Up 4 minutes              127.0.0.1:4031->4031/tcp, 127.0.0.1:9101->8081/tcp
+stack-governance-api-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api:latest        Up 4 minutes              127.0.0.1:4030->4030/tcp, 127.0.0.1:9100->8080/tcp
+stack-kos-b-1                 public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest                   Up 13 minutes             127.0.0.1:4001->4001/tcp, 127.0.0.1:8081->8080/tcp, 127.0.0.1:8091->8090/tcp
+stack-kos-c-1                 public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest                   Up 13 minutes             127.0.0.1:4002->4002/tcp, 127.0.0.1:8082->8080/tcp, 127.0.0.1:8092->8090/tcp
+stack-kos-a-1                 public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest                   Up 13 minutes             127.0.0.1:4000->4000/tcp, 127.0.0.1:8080->8080/tcp, 127.0.0.1:8090->8090/tcp
+stack-contracts-1             public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest             Up 17 minutes (healthy)   127.0.0.1:7000->7000/tcp
+stack-nats-1                  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats:latest                  Up 17 minutes (healthy)   127.0.0.1:4222->4222/tcp, 127.0.0.1:8222->8222/tcp, 6222/tcp
+stack-privacy-node-c-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest          Up 17 minutes (healthy)   127.0.0.1:8547->8547/tcp
+stack-public-chain-1          public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest          Up 17 minutes (healthy)   127.0.0.1:8845->8845/tcp
+stack-privacy-node-b-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest          Up 17 minutes (healthy)   127.0.0.1:8546->8546/tcp
+stack-privacy-node-a-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest          Up 17 minutes (healthy)   127.0.0.1:8545->8545/tcp
+stack-postgres-1              postgres:17.3-bookworm                                                Up 17 minutes (healthy)   127.0.0.1:5432->5432/tcp
+stack-proofs-api-1            public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api:latest             Up 18 minutes (healthy)   127.0.0.1:3003->3003/tcp
+stack-private-network-hub-1   public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub:latest   Up 18 minutes (healthy)   8545-8547/tcp, 8550-8551/tcp, 127.0.0.1:3445->3445/tcp, 30303/tcp
+
+### image digests
+postgres:17.3-bookworm  postgres@sha256:0321e2252ebfeecb8bc1a899755084d29bce872953e1a5a3e25ec0860b739098 created=2025-02-16T19:03:06Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer@sha256:115a157b7b2d1d6195fc15ef7b0d73a3e76aed4cd235cf038f5d5a9bad6c96f3 created=2026-07-29T10:56:03.417180338Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts@sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d created=2026-08-21T14:50:22.94556938Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api@sha256:07a2d4484be2a196350eec2c52680667007e6badf8ace9697245705b8c4335bf created=2026-08-21T12:41:15.346723172Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger@sha256:4a931ab33c06b8967097184d9ac7317c5bea44578d5c4248e150a0b838b31d04 created=2026-08-21T12:45:52.483355091Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener@sha256:b855e0444f45281581d79ff19b4a2bf102f0054dabc26a293c2b3fc20c16faf6 created=2026-08-21T12:44:05.057772Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos@sha256:52734b37fa920f29323b96b779cbb39866b85fbdd0ea70a30b2107c16109da5e created=2026-08-21T12:26:12.40034588Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats@sha256:c534333e55890d0c70882bd4092ddb0ece95c3910a285d0b23baf7eb5c9486ba created=2026-07-30T11:46:42.159469967Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl@sha256:375b0f88a3bdcdcaeed130b369c8f5ab618a737ddbb4525693b95c7440d8f1e6 created=2026-07-18T09:13:04.979611301Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub@sha256:a5c7253880470f56a68803ea7c3836d374e8997a8b1baf88253fc9039ad4c953 created=2026-07-30T11:52:59.535066627Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api@sha256:794e6742ac61aa080b202dbc8ebe85e8ed92f62f95ded1c5ae39ff005d93f29a created=2026-08-21T13:04:38.865573584Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer@sha256:cffacd4e5f6ff12716575c6a59716bd78abcac3b7d648d3f4114ae41df075dc4 created=2026-08-21T12:29:26.146607136Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer@sha256:5dce19f7ee2b111d2e684b4893987c1adddb7fa1df210822d94246fe1f751149 created=2026-08-21T12:38:47.323731923Z
+
+### chain ids / heads
+port 8545 chainId=12345 head=1862
+port 8546 chainId=12346 head=1843
+port 8547 chainId=12347 head=1888
+port 3445 chainId=1337 head=1075
+port 8845 chainId=7331 head=1886
+
+### setup (official hardhat tasks in stack-contracts-1, earlier in session): SPYA deploy 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057, register tx 0xe9da70f0a580f75d323428c2e1932c550fcdb5d0b967d0e3b3928b1104982df2, approve-pn, submitTokenToHub, approve-hub, mint 1000, first teleportAtomic A->B 100 = 0xaf13ee4d477d4c267f8592103384fc520db0dd8a641bcb7aadfb2c35e30483a6
+### note: attempt 1 of this script sent one real A->B 42-unit teleport (0xda9b41873180cd664ce65eb32aa7193b980d63376d1fcdd543c58b44e8690fd4, to a different fresh address) then crashed on PNH block decoding (POA extraData); fixed with ExtraDataToPOAMiddleware
+
+$ python3 run_private_network_test.py ...
+Bank A sender (operator): 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Bank B recipient (fresh): 0x668dEB5e79853bb317E3877FbE4f89c2010da29d
+Competitor C recipient (fresh, used only in passing control): 0x797E0B4901319C017E43EEE65a7ccAC8Ff2Ef6da
+
+[a] Bank A -> Bank B teleportAtomic (42 units)
+{"tx_hash": "0x2d535e2506c764247ade5ce3c34dc63de416fe6889ed5bd9ca8c1ba6ed59dddd", "status": 1, "block": 1866, "gas_used": 273917, "latency_A_receipt_s": 1.262, "latency_end_to_end_B_balance_s": 12.753, "mirror_token_on_B": "0x4878638dF091A638e0dF0E5D59E73F639f76499C", "bankB_balance_on_B": 42}
+PNH txs in window: 5 plaintext hits: [{'block': 1081, 'tx': '0x62231b97b56aeac7c2c32cfe960eb5a3275bb0bd3b27d072930ee3f088b26204', 'match': 'amount_word:42'}]
+
+[b] Competitor C spy (target = A->B transfers)
+{"latest_block": 1912, "tx_lookups": {"0x2d535e2506c764247ade5ce3c34dc63de416fe6889ed5bd9ca8c1ba6ed59dddd": {"eth_getTransactionByHash_found": false, "eth_getTransactionReceipt_found": false}, "0xaf13ee4d477d4c267f8592103384fc520db0dd8a641bcb7aadfb2c35e30483a6": {"eth_getTransactionByHash_found": false, "eth_getTransactionReceipt_found": false}}, "endpoint_getAddressByResourceId": "0x0000000000000000000000000000000000000000", "eth_getCode_bytes": {"0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057": 0, "0x4878638dF091A638e0dF0E5D59E73F639f76499C": 0}, "balanceOf_on_local_mirror": {"0x668dEB5e79853bb317E3877FbE4f89c2010da29d": null}, "eth_getLogs_transfer_total": 0, "eth_getLogs_hits_for_watched_addresses": [], "raw_block_scan_txs": 173, "raw_block_scan_hits": [{"block": 249, "tx": "0x5e2898c073825c828c00b3a89c75e8bad380f977cbf5b7dcc854aebbb8839a91", "match": "amount_word:42"}], "detected_anything": true}
+same spy on Bank B detected_anything: True logs hits: 1 raw hits: 18
+
+[c] Passing control: Bank A -> Competitor C (25 units)
+{"endpoint_getAddressByResourceId": "0x4878638dF091A638e0dF0E5D59E73F639f76499C", "balanceOf_on_local_mirror": {"0x797E0B4901319C017E43EEE65a7ccAC8Ff2Ef6da": 0, "0x668dEB5e79853bb317E3877FbE4f89c2010da29d": 0}, "eth_getLogs_hits_for_watched_addresses": [], "raw_block_scan_hits": [{"block": 249, "tx": "0x5e2898c073825c828c00b3a89c75e8bad380f977cbf5b7dcc854aebbb8839a91", "match": "amount_word:42"}, {"block": 1933, "tx": "0x4ac8467835268126fc758a6d6d67cbc103a14e0d27a2f28b3d68949602baf2c4", "match": "addr:0x797E0B4901319C017E43EEE65a7ccAC8Ff2Ef6da"}, {"block": 1933, "tx": "0x4ac8467835268126fc758a6d6d67cbc103a14e0d27a2f28b3d68949602baf2c4", "match": "amount_word:25"}], "detected_anything": true}
+
+[d] Auditor / Governance API view
+{"data": [{"resourceId": "290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563", "name": "SpyTest BankA", "symbol": "SPYA", "metadataURL": "", "decimals": 18, "issuerId": "12345", "status": "active", "ercStandard": "erc20", "totalSupply": "1000", "circulatingSupply": [{"participantId": "12345", "balance": "816"}, {"participantId": "12346", "balance": "184"}], "frozenChainIds": [], "createdAt": "2026-12-12T05:02:38Z", "updatedAt": "2026-12-12T05:03:51Z"}], "total": 1, "limit": 10, "page": 1}
+auditor transactions: 3
+
+[e] Local loopback latency, 5 x A->B
+{'tx_hash': '0xd6cb638fb8f0e44de517f50bd7d2f32c438f50b05184f2fd325789d0fc438b61', 'block': 2232, 'gas_used': 273917, 'A_receipt_s': 0.786, 'end_to_end_B_s': 11.21}
+{'tx_hash': '0xf2480b896c1ee996425ff1c56eaa3e7e18bc104553f8dc6e23f63a8eb6a28f1d', 'block': 2252, 'gas_used': 273917, 'A_receipt_s': 0.633, 'end_to_end_B_s': 12.096}
+{'tx_hash': '0x8e9b7cb9a800a5daed73402294c458d581fba16789519a0500a79fde35fc2766', 'block': 2274, 'gas_used': 273917, 'A_receipt_s': 1.106, 'end_to_end_B_s': 11.672}
+{'tx_hash': '0x81c543e1ec0498e59660a4b7b6f1a846e43a72f99f212f1e2708076203f78251', 'block': 2293, 'gas_used': 273917, 'A_receipt_s': 0.582, 'end_to_end_B_s': 10.943}
+{'tx_hash': '0x747f3a1e5bb0c4b0be52a908ab2d35a1e7740f38b19417835063271ce8fcbe61', 'block': 2310, 'gas_used': 273917, 'A_receipt_s': 0.684, 'end_to_end_B_s': 12.055}
+
+SUMMARY {
+  "bankB_saw_transfer": true,
+  "competitorC_detected_A_to_B": true,
+  "competitorC_mirror_token_before_control": "0x0000000000000000000000000000000000000000",
+  "same_spy_detects_on_bankB": true,
+  "passing_control_C_detected_own_receipt": true,
+  "passing_control_C_still_sees_no_bankB_data": true,
+  "pnh_plaintext_hits_for_bankB_addr_or_amount": 1
+}
+sha256 d733d6fb38f87915ad8516ff53662ef439739412446fdf6780df531a22518e07

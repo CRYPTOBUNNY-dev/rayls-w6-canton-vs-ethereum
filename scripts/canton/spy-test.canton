@@ -1,0 +1,115 @@
+// Competitor Spy Test on a local Canton 3.8.1 network (development setup, in-memory storage).
+// Three participant nodes (bankA, bankB, competitorC) on one synchronizer.
+import java.math.{BigDecimal => JavaBigDecimal}
+import java.nio.file.{Files, Paths}
+import java.nio.charset.StandardCharsets
+import com.digitalasset.canton.examples.java.iou.{Amount, Iou}
+import com.digitalasset.canton.participant.ledger.api.client.JavaDecodeUtil.decodeAllCreated
+import com.digitalasset.canton.participant.util.JavaCodegenUtil.ContractIdSyntax
+import scala.jdk.CollectionConverters._
+
+val outPath = Option(System.getProperty("spy.out")).getOrElse("spy-result.json")
+val passName = Option(System.getProperty("spy.pass")).getOrElse("pass")
+def q(s: String) = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ") + "\""
+def f1(x: Double) = "%.1f".format(x)
+
+nodes.local.start()
+bootstrap.synchronizer_local()
+bankA.synchronizers.connect_local(sequencer1, alias = "da")
+bankB.synchronizers.connect_local(sequencer1, alias = "da")
+competitorC.synchronizers.connect_local(sequencer1, alias = "da")
+utils.retry_until_true { bankA.synchronizers.active("da") && bankB.synchronizers.active("da") && competitorC.synchronizers.active("da") }
+
+val darPath = Option(System.getProperty("spy.dar")).getOrElse("dars/CantonExamples.dar")
+Seq(bankA, bankB, competitorC).foreach(p => p.dars.upload(darPath))
+
+val BankA = bankA.parties.enable("BankA")
+val BankB = bankB.parties.enable("BankB")
+val CompetitorC = competitorC.parties.enable("CompetitorC")
+utils.retry_until_true {
+  Seq(bankA, bankB, competitorC).forall(p => Seq(BankA, BankB, CompetitorC).forall(x => p.parties.list(filterParty = x.filterString).nonEmpty))
+}
+
+val n = Option(System.getProperty("spy.n")).map(_.toInt).getOrElse(10)
+val latSubmit = scala.collection.mutable.ArrayBuffer[Double]()
+val latSeenByB = scala.collection.mutable.ArrayBuffer[Double]()
+val ids = scala.collection.mutable.ArrayBuffer[String]()
+for (i <- 1 to n) {
+  val amt = 25000000.0 + i
+  val cmd = new Iou(BankA.toProtoPrimitive, BankB.toProtoPrimitive, new Amount(JavaBigDecimal.valueOf(amt), "USD"), List.empty[String].asJava).create.commands.asScala.toSeq
+  val t0 = System.nanoTime()
+  val Seq(c) = decodeAllCreated(Iou.COMPANION)(bankA.ledger_api.javaapi.commands.submit(Seq(BankA), cmd))
+  val t1 = System.nanoTime()
+  bankB.ledger_api.state.acs.await_active_contract(BankB, c.id.toLf)
+  val t2 = System.nanoTime()
+  latSubmit += (t1 - t0) / 1e6
+  latSeenByB += (t2 - t0) / 1e6
+  ids += c.id.contractId
+}
+
+val lim = com.digitalasset.canton.config.RequireTypes.PositiveInt.tryCreate(1000)
+val aParty = bankA.ledger_api.state.acs.of_party(BankA, limit = lim)
+val bParty = bankB.ledger_api.state.acs.of_party(BankB, limit = lim)
+val cParty = competitorC.ledger_api.state.acs.of_party(CompetitorC, limit = lim)
+val aAll = bankA.ledger_api.state.acs.of_all(limit = lim)
+val bAll = bankB.ledger_api.state.acs.of_all(limit = lim)
+val cAll = competitorC.ledger_api.state.acs.of_all(limit = lim)
+
+def isIou(t: String) = t.contains("Iou") && !t.contains("Lock")
+val aIou = aParty.filter(e => isIou(e.templateId.toString))
+val bIou = bParty.filter(e => isIou(e.templateId.toString))
+
+val sample = aIou.headOption
+val sampleJson = sample.map(e => "{" + Seq(
+  "\"contractId\":" + q(e.contractId),
+  "\"templateId\":" + q(e.templateId.toString),
+  "\"arguments\":" + q(e.arguments.toString)
+).mkString(",") + "}").getOrElse("null")
+val bSample = sample.flatMap(s => bIou.find(_.contractId == s.contractId))
+val bSampleJson = bSample.map(e => "{" + Seq(
+  "\"contractId\":" + q(e.contractId),
+  "\"templateId\":" + q(e.templateId.toString),
+  "\"arguments\":" + q(e.arguments.toString)
+).mkString(",") + "}").getOrElse("null")
+
+val cSeesId = ids.exists(id => (cParty ++ cAll).exists(_.contractId == id))
+
+
+// Positive control for the competitor query: BankA issues one separate Iou that names CompetitorC as a viewer.
+val ctrlCmd = new Iou(BankA.toProtoPrimitive, BankB.toProtoPrimitive, new Amount(JavaBigDecimal.valueOf(1.0), "USD"), List(CompetitorC.toProtoPrimitive).asJava).create.commands.asScala.toSeq
+val Seq(ctrlC) = decodeAllCreated(Iou.COMPANION)(bankA.ledger_api.javaapi.commands.submit(Seq(BankA), ctrlCmd))
+competitorC.ledger_api.state.acs.await_active_contract(CompetitorC, ctrlC.id.toLf)
+val cPartyAfter = competitorC.ledger_api.state.acs.of_party(CompetitorC, limit = lim)
+val ctrlVisible = cPartyAfter.exists(_.contractId == ctrlC.id.contractId)
+val privateStillHidden = !ids.exists(id => cPartyAfter.exists(_.contractId == id))
+
+def stats(xs: Seq[Double]) = { val s = xs.sorted; "{\"n\":" + s.size + ",\"min_ms\":" + f1(s.head) + ",\"median_ms\":" + f1(s(s.size/2)) + ",\"max_ms\":" + f1(s.last) + ",\"all_ms\":[" + xs.map(f1).mkString(",") + "]}" }
+
+val json = "{" + Seq(
+  "\"pass\":" + q(passName),
+  "\"utc\":" + q(java.time.Instant.now().toString),
+  "\"parties\":{\"BankA\":" + q(BankA.toProtoPrimitive) + ",\"BankB\":" + q(BankB.toProtoPrimitive) + ",\"CompetitorC\":" + q(CompetitorC.toProtoPrimitive) + "}",
+  "\"contracts_created\":" + ids.size,
+  "\"contract_ids\":[" + ids.map(q).mkString(",") + "]",
+  "\"sample_contract_seen_by_bankA\":" + sampleJson,
+  "\"same_contract_seen_by_bankB\":" + bSampleJson,
+  "\"bankA_party_acs_iou_count\":" + aIou.size,
+  "\"bankB_party_acs_iou_count\":" + bIou.size,
+  "\"competitorC_party_acs_count\":" + cParty.size,
+  "\"bankA_node_operator_acs_all_count\":" + aAll.size,
+  "\"bankB_node_operator_acs_all_count\":" + bAll.size,
+  "\"competitorC_node_operator_acs_all_count\":" + cAll.size,
+  "\"competitorC_sees_any_created_contract_id\":" + cSeesId,
+  "\"control_contract_id\":" + q(ctrlC.id.contractId),
+  "\"competitorC_party_acs_count_after_control\":" + cPartyAfter.size,
+  "\"competitorC_sees_control_contract\":" + ctrlVisible,
+  "\"competitorC_still_sees_none_of_private\":" + privateStillHidden,
+  "\"latency_submit_to_commit\":" + stats(latSubmit.toSeq),
+  "\"latency_submit_to_visible_at_bankB\":" + stats(latSeenByB.toSeq),
+  "\"note\":" + q("Local loopback network, in-memory storage, one machine. Excludes WAN latency and production persistence.")
+).mkString(",") + "}"
+Files.write(Paths.get(outPath), json.getBytes(StandardCharsets.UTF_8))
+println("SPY_RESULT_WRITTEN " + outPath)
+println(json)
+nodes.local.stop()
+sys.exit(0)

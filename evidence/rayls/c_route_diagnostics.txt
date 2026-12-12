@@ -1,0 +1,27 @@
+C-route diagnostics (collected after run 2, 2026-12-12T05:24:59.625Z UTC)
+
+1) Auditor detail for message def57251... (first A->B, 100 units), GET /audit/transactions/<id> on governance-api :9100:
+{"id":"3591c8a7-4f88-4e1e-82ff-9af80a4433b2","messageId":"def57251c113b8d3059dc7ba640119163ef6432f4e89eac57ec98f16c609f6eb","destinationTransactionHash":"0xda2cfe82ff1006a218cb013b1283acc19a36ab1aabe703de2a4f3605fd46ba92","status":"executed","sourceChainId":"12345","destinationChainId":"12346","sourceTimestamp":"1797051863","destinationTimestamp":"1797051872","sourceAddress":"0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266","destinationAddress":"0x70997970c51812dc3a010c7d01b50e0d17dc79c8","amount":"100","resourceId":"290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563","messageType":"erc20","tokenName":"SpyTest BankA","tokenSymbol":"SPYA","tokenDecimals":18,"protocol":"ATOMIC","payload":"c0251d5500000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000000000000000000000000000000000000000000064","type":"transaction","createdAt":"2026-12-12 05:06:35.271739 +0000 UTC"}
+
+2) Auditor detail for message ec233a63... (run-2 latency A->B, 1 unit):
+{"id":"4e856c69-43cb-462f-8ffc-f78b9d9c71d7","messageId":"ec233a6335020ffe764082990db75b44f05c488a6daf419837a7541a1f638c7d","destinationTransactionHash":"0x91d29a90b36d9dc7acc3e99827f57272c00835932106f77bb1b9e112d158f631","status":"executed","sourceChainId":"12345","destinationChainId":"12346","sourceTimestamp":"1797052867","destinationTimestamp":"1797052879","sourceAddress":"0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266","destinationAddress":"0x22adc52cbe984f11e528d3d2f6389406d961aac1","amount":"1","resourceId":"290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563","messageType":"erc20","tokenName":"SpyTest BankA","tokenSymbol":"SPYA","tokenDecimals":18,"protocol":"ATOMIC","payload":"c0251d5500000000000000000000000022adc52cbe984f11e528d3d2f6389406d961aac10000000000000000000000000000000000000000000000000000000000000001","type":"transaction","createdAt":"2026-12-12 05:21:11.174323 +0000 UTC"}
+
+3) relayer-c restarted (docker restart stack-relayer-c-1), then one more official-task A->C teleport:
+   npx hardhat tokens:erc20:send --pn-origin A --pn-dest C --symbol SPYA --destination-address 0x00000000000000000000000000000000C0FFEE01 --amount 3
+   Hash: 0xeffbfc91bd3d33cb1b4080c684360c1e02dc4d27946b1ffd1e166348ede63f41
+   C coffee bal 0 locked 0
+   A op 764
+   05:24:19 2026-12-12 app/private-relayer/source/poller/atomic_expired.go:102 INFO Reverting expired transactions |  COUNT=1 
+   05:24:21 2026-12-12 app/private-relayer/source/poller/atomic_finalization.go:166 INFO Finalizing reverted source transactions |  COUNT=1 
+   05:24:21 2026-12-12 app/private-relayer/source/poller/atomic_finalization.go:174 INFO Successfully reverted source transactions |  COUNT=1 
+   => After 75 s: C balance 0, C locked 0, A operator balance back to 764 (relayer-a 'Reverting expired transactions' / 'Successfully reverted source transactions').
+
+4) Only relayer ERROR in the whole stack (relayer-c, 05:10:54 UTC, during run-1 passing control):
+   failed to encrypt additional data: get shared secret for chain 999 (Auditor): no applicable shared secret for block number
+   relayer-a errors: 0, relayer-b errors: 0.
+
+Interpretation (honest):
+- A->B (Bank A -> Bank B) atomic teleports worked every time (1x hardhat + 3x 42-unit + 10x 1-unit; all 'executed' in the Auditor API).
+- A->C in this local demo stack did NOT finalize. Run 1 (the first-ever A->C, which also deployed the SPYA mirror on C) reached C's ledger: C block 1933 tx 0x4ac84678... minted 25 into the mirror token 0x4878638d... and recorded getLockedAmount(competitorC_recipient)=25, then relayer-c failed to mark the batch executed (auditor shared-secret error) and A refunded the 25 (atomic revert). Later A->C attempts (run 2 and the hardhat retry) expired before reaching C and were reverted on A.
+- So the passing-control evidence (spy detects data when C is a party) comes from run 1: run1_rayls_private_network_check.json -> c_passing_control_spy_on_C shows raw_block_scan hit addr:<competitorC_recipient> in C block 1933 plus the locked 25.
+- Run 1's competitor verdict for A->B was 'true' ONLY because of a coincidental 32-byte word 0x...2a (=42) inside contract-creation bytecode at C block 249 (deployed long before any transfer). Run 2 moved small-integer amount matches to 'amount_word_hits_informational' and the Competitor-C verdict for A->B became false with zero tx/log/address/balance hits.

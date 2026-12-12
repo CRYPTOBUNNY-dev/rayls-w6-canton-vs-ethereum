@@ -1,0 +1,291 @@
+PASS hash  claim_ledger.json
+PASS hash  evidence/besu/besu.log
+PASS hash  evidence/besu/private_evm_check.json
+PASS hash  evidence/canton/pass1.json
+PASS hash  evidence/canton/pass1.log
+PASS hash  evidence/canton/pass2.json
+PASS hash  evidence/canton/pass2.log
+PASS hash  evidence/canton/scan_api_check.json
+PASS hash  evidence/ethereum/buidl_spy_test.json
+PASS hash  evidence/ethereum/l2_institutional_check.json
+PASS hash  evidence/rayls/SHA256SUMS.txt
+PASS hash  evidence/rayls/SHA256SUMS_pass2.txt
+PASS hash  evidence/rayls/attempt1_pass2_bridge_gate_revert.json
+PASS hash  evidence/rayls/attempt1_pass2_bridge_gate_revert.log
+PASS hash  evidence/rayls/attempt1_poa_middleware_error.log
+PASS hash  evidence/rayls/c_route_diagnostics.txt
+PASS hash  evidence/rayls/docker-compose.generated.yaml
+PASS hash  evidence/rayls/docker-compose.pass2.generated.yaml
+PASS hash  evidence/rayls/enygma_testnet_check.json
+PASS hash  evidence/rayls/governance-api-tail.log
+PASS hash  evidence/rayls/governance_fix_pass2.log
+PASS hash  evidence/rayls/mainnet_check.json
+PASS hash  evidence/rayls/public_chain_attribution_pass2.txt
+PASS hash  evidence/rayls/rayls_init_attempt1_no_public_chain.log
+PASS hash  evidence/rayls/rayls_init_full_members3.log
+PASS hash  evidence/rayls/rayls_init_pass2.log
+PASS hash  evidence/rayls/rayls_private_network_check.json
+PASS hash  evidence/rayls/rayls_private_network_pass2_bridge.json
+PASS hash  evidence/rayls/rayls_private_network_pass2_bridge.log
+PASS hash  evidence/rayls/rayls_private_network_run.log
+PASS hash  evidence/rayls/relayer-c.log
+PASS hash  evidence/rayls/run1_rayls_private_network_check.json
+PASS hash  evidence/rayls/run1_rayls_private_network_run.log
+PASS hash  evidence/rayls/run_pass2_bridge_test.py
+PASS hash  evidence/rayls/run_private_network_test.py
+PASS hash  evidence/rayls/setup_pass2.log
+PASS hash  evidence/sources.json
+PASS hash  scripts/besu/PrivateBankToken.sol
+PASS hash  scripts/besu_private_evm_test.py
+PASS hash  scripts/canton/spy-test.canton
+PASS hash  scripts/canton/spy-test.conf
+PASS hash  scripts/canton_scan_check.py
+PASS hash  scripts/eth_buidl_spy_test.py
+PASS hash  scripts/eth_l2_spy_test.py
+PASS hash  scripts/keccak.py
+PASS hash  scripts/rayls_enygma_testnet_check.py
+PASS hash  scripts/rayls_mainnet_check.py
+PASS hash  scripts/rpc.py
+PASS claim A1 - Canton pass1: Bank A sees 10 of 10 private IOUs = 10
+PASS claim A2 - Canton pass1: Bank B sees 10 of 10 = 10
+PASS claim A3 - Canton pass1: Competitor C party sees 0 = 0
+PASS claim A4 - Canton pass1: Competitor C node operator sees 0 (all parties) = 0
+PASS claim A5 - Canton pass1 control: C sees a contract it is a party to = True
+PASS claim A6 - Canton pass1 caveat: Bank A node operator reads all 10 = 10
+PASS claim A7 - Canton pass1 median submit-to-commit (local loopback) ms = 946.3
+PASS claim A8 - Canton pass2 (clean rerun): Competitor C sees 0 = 0
+PASS claim A9 - Canton pass2: Bank A/B see 10 = 10
+PASS claim A10 - Canton pass2 control: C sees its own contract = True
+PASS claim A11 - Canton pass2 median submit-to-commit ms = 944.1
+PASS claim A12 - Canton contracts created per pass = 10
+PASS claim B1 - BUIDL pinned block = 26611214
+PASS claim B2 - BUIDL total supply (anyone can read) = 166301746.427549
+PASS claim B3 - BUIDL wallets enumerable by an outsider = 55
+PASS claim B4 - Largest BUIDL wallet balance readable = 55230786.07
+PASS claim B5 - Investor counter readable: total investors = 90
+PASS claim B6 - Investor counter readable: US investors = 32
+PASS claim B7 - Wallet country codes readable: US wallets = 16
+PASS claim B8 - Transfer events visible in ~15k-block window = 31
+PASS claim B9 - Gate blocks non-registered wallet (eth_call reverts) = True
+PASS claim B10 - Blocked reason = Wallet not in registry service
+PASS claim B11 - Passing control to registered holder: reverted is false = False
+PASS claim B12 - Ethereum median latest-finalized gap (blocks) = 82
+PASS claim B13 - Ethereum median latest-finalized gap (seconds) = 984
+PASS claim B14 - BUIDL transfer gas estimate = 1705151
+PASS claim B15 - BUIDL transfer fee USD at measured gas = 0.1371
+PASS claim B16 - BUIDL proxy owner holds MASTER trust role (1) = 1
+PASS claim C1 - Rayls mainnet chainId = 72957
+PASS claim C2 - TKONE02 compliance implementation is verified ComplianceModuleV2 = ComplianceModuleV2
+PASS claim C3 - TKONE02 vault verified as RwaVaultV3 = RwaVaultV3
+PASS claim C4 - Blocked case: pre-gate holder -> attested, canTransfer is false = False
+PASS claim C5 - Blocked case reverts with CannotTransfer selector = 0x0522e404000000000000000000000000a54f6ac333dc33ee1f315b758f...
+PASS claim C6 - Passing control attested -> attested = True
+PASS claim C7 - Passing control eth_call does not revert = False
+PASS claim C8 - Rayls latest-finalized gap, median of 10 samples = 0
+PASS claim C9 - Rayls latest-finalized gap, max of 10 samples = 0
+PASS claim C10 - Rayls gas price gwei (USDr) = 48.0
+PASS claim C11 - Rayls native transfer fee in USDr = 0.001008
+PASS claim C12 - Rayls TKONE02 transfer gas estimate = 73274
+PASS claim C13 - TKONE02 vault admin is the deployer EOA = 0x14f918B1739E325ef588b725F1EE63c6215DB335
+PASS claim C14 - TKONE02 has no AMM pool (redeems via vault) = False
+PASS claim D1 - Canton SV scan direct access returned 403 = 403
+PASS claim D2 - Canton private updates in 24h (contents hidden) = 452139
+PASS claim D3 - Private updates share of all updates (24h, %) = 68.27
+PASS claim D4 - Canton Coin transfers in 24h (public) = 246141
+PASS claim D5 - Validators listed publicly = 1612
+PASS claim D6 - Absence check: no IOU payloads in public data = False
+PASS claim D7 - Control: DSO party present in public data = True
+PASS claim E1 - Rayls Public Testnet chainId (Enygma Public testnet pilot) = 7295799
+PASS claim E2 - Shielded send: known sender, recipient, amount and usernames found anywhere in calldata or logs = False
+PASS claim E3 - Shielded send: recipient B address not in calldata or logs = False
+PASS claim E4 - Shielded send: tx signed by the relayer, not by the sender = True
+PASS claim E5 - Shielded send: USDr Transfer logs (payment token) = 0
+PASS claim E6 - Shielded send: Transfer logs touching sender or recipient = 0
+PASS claim E7 - Shielded send: encrypted/proof calldata size in bytes = 6788
+PASS claim E8 - Control: same byte search finds recipient in a plain USDr transfer = True
+PASS claim E9 - Control: same byte search finds the amount in a plain USDr transfer = True
+PASS claim E10 - Control: decoded plain transfer amount (USDr) = 5.0
+PASS claim E11 - Live: latest EnygmaRelay relay txs checked = 10
+PASS claim E12 - Live: relays with Nullifier+EncryptedNote and zero non-fee Transfer logs = 9
+PASS claim E13 - Live control: fresh plain USDr transfer decoded in plaintext via public RPC = True
+PASS claim F1 - Arbitrum One token symbol via public RPC = BUIDL
+PASS claim F2 - Arbitrum One chainId = 42161
+PASS claim F3 - Arbitrum BUIDL totalSupply read by outsider = 12668117.36
+PASS claim F4 - Arbitrum BUIDL holder wallets enumerated by outsider = 3
+PASS claim F5 - Arbitrum: enumerated balances sum to supply = True
+PASS claim F6 - Arbitrum: recent Transfer events read by outsider = 10
+PASS claim F7 - Arbitrum gate: transfer to unregistered wallet reverts = execution reverted: Wallet not in registry service
+PASS claim F8 - Arbitrum gate control: transfer to registered holder does not revert = False
+PASS claim F9 - Arbitrum median latest-to-safe gap (s) = 750
+PASS claim F10 - Arbitrum median latest-to-finalized gap (s) = 1040
+PASS claim F11 - Arbitrum BUIDL transfer fee (USD) = 0.005354
+PASS claim F12 - OP Mainnet token symbol via public RPC = BUIDL
+PASS claim F13 - OP BUIDL totalSupply read by outsider = 26654714.79
+PASS claim F14 - OP BUIDL holder wallets enumerated by outsider = 2
+PASS claim F15 - OP gate: transfer to unregistered wallet reverts = True
+PASS claim F16 - OP gate control: registered holder passes = False
+PASS claim F17 - OP median latest-to-finalized gap (s) = 1152
+PASS claim F18 - OP BUIDL transfer fee incl. L1 data fee (USD) = 0.002438
+PASS claim G1 - Local Besu client version = besu/v26.11.3/linux-x86_64/openjdk-java-25
+PASS claim G2 - Besu QBFT validators (single local node) = 1
+PASS claim G3 - Passing control Bank A -> Bank B status = 1
+PASS claim G4 - Passing control gas = 56076
+PASS claim G5 - Bank A -> Competitor C eth_call reverts = True
+PASS claim G6 - Bank A -> Competitor C on-chain tx status (0 = reverted) = 0
+PASS claim G7 - Competitor C -> Bank B on-chain tx status (0 = reverted) = 0
+PASS claim G8 - Revert is the NotApproved error = 0x19407d36
+PASS claim G9 - Auditor (with node access) reads Bank A balance = 750000.0
+PASS claim G10 - Auditor reads Bank B balance = 250000.0
+PASS claim G11 - Node RPC not reachable on non-loopback IP = False
+PASS claim G12 - Median submit-to-final receipt, 20 transfers (ms, local loopback, 1 s blocks) = 984.4
+PASS claim G13 - Median transfer gas (warm) = 38952
+PASS claim G14 - Besu process stopped cleanly after archiving = True
+PASS claim S1 - DTCC DTS live date = 2026-10-28
+PASS claim S2 - JPMD on Ethereum date = 2026-10-19
+PASS claim S3 - Uber/HSBC Canton pilot press release date = 2026-10-30
+PASS claim S4 - EF BN254 advisory date = 2026-12-06
+PASS claim H1 - Rayls PN: official CLI version in run log = True
+PASS claim H2 - Rayls PN: init command (3 members, local public chain) = True
+PASS claim H3 - Rayls PN: Bank A Axyl privacy node chainId = 12345
+PASS claim H4 - Rayls PN: Bank B Axyl privacy node chainId = 12346
+PASS claim H5 - Rayls PN: Competitor C Axyl privacy node chainId = 12347
+PASS claim H6 - Rayls PN: Private Network Hub chainId = 1337
+PASS claim H7 - Rayls PN: local public chain 7331 running in-stack = True
+PASS claim H8 - Rayls PN: environment is a local loopback Codespace = GitHub Codespace standardLinux32gb (4 vCPU, 16 GB), local lo...
+PASS claim H9 - Final run A->B teleport tx hash = 0x9745b0708fc145b2031e9112a5ba2b370a325aa4f680d74dbddd5654b2...
+PASS claim H10 - Final run A->B tx status on Bank A = 1
+PASS claim H11 - Final run A->B tx block on Bank A = 2634
+PASS claim H12 - Final run A->B gas used = 273917
+PASS claim H13 - Bank B mirror token address = 0x4878638dF091A638e0dF0E5D59E73F639f76499C
+PASS claim H14 - Bank B balance after A->B (42 SPYA) = 42
+PASS claim H15 - Auditor API: A->B messages executed at check time = 9
+PASS claim H16 - Further A->B latency runs after the auditor check (6 timed incl. main tx) = 6
+PASS claim H17 - A->B total 14 (1 hardhat + 3x42 + 10x1), all executed = True
+PASS claim H18 - relayer-a errors during the run = True
+PASS claim H19 - relayer-b errors during the run = True
+PASS claim H20 - Competitor C spy: raw txs scanned on C node = 174
+PASS claim H21 - Competitor C spy: raw block scan hits = 0
+PASS claim H22 - Competitor C spy: Transfer log hits for watched addresses = 0
+PASS claim H23 - Competitor C spy: eth_getTransactionByHash(A->B tx) found = False
+PASS claim H24 - Competitor C spy: eth_getTransactionReceipt(A->B tx) found = False
+PASS claim H25 - Competitor C spy: Bank B balance on C mirror = 0
+PASS claim H26 - Competitor C spy verdict: detected anything = False
+PASS claim H27 - Private Network Hub: txs in the A->B window = 5
+PASS claim H28 - Private Network Hub: plaintext Bank B address hits = 0
+PASS claim H29 - Private Network Hub: a 32-byte word equal to 42 appears (amount not claimed hidden) = 3
+PASS claim H30 - Control: same spy on Bank B node detects the transfer = True
+PASS claim H31 - Control: Bank B node shows 42 for Bank B = 42
+PASS claim H32 - Control: Bank B Transfer log hits = 1
+PASS claim H33 - Control: Bank B raw address hits = 2
+PASS claim H34 - Run 1: C had no mirror token before the A->C control = 0x0000000000000000000000000000000000000000
+PASS claim H35 - Run 1 control: spy on C finds its own recipient (C block 1933) = addr:0x797E0B4901319C017E43EEE65a7ccAC8Ff2Ef6da
+PASS claim H36 - Run 1 control: block on C = 1933
+PASS claim H37 - Run 1 control: tx on C = 0x4ac8467835268126fc758a6d6d67cbc103a14e0d27a2f28b3d68949602...
+PASS claim H38 - Run 1 control: verdict detected = True
+PASS claim H39 - Run 1 caveat: earlier C verdict came from a block-249 bytecode word, not the transfer = 249
+PASS claim H40 - Auditor: total SPYA supply = 1000
+PASS claim H41 - Auditor: Bank A (12345) balance = 769
+PASS claim H42 - Auditor: Bank B (12346) balance = 231
+PASS claim H43 - Auditor participant chainId = 999
+PASS claim H44 - Auditor participant role = auditor
+PASS claim H45 - Registered parties (auditor + 3 participants) = 4
+PASS claim H46 - Auditor detail: amount of final A->B = 42
+PASS claim H47 - Auditor detail: recipient is Bank B = 0x22adc52cbe984f11e528d3d2f6389406d961aac1
+PASS claim H48 - Auditor detail: destination tx hash = 0xc665eb9f2e4dd1dc557ff811e742f9e9564b698148100f35b93b0525a4...
+PASS claim H49 - Auditor detail: decoded payload (transfer selector + Bank B + 42) = c0251d5500000000000000000000000022adc52cbe984f11e528d3d2f638...
+PASS claim H50 - Auditor detail: status = executed
+PASS claim H51 - Latency label: local loopback, not WAN = Local Codespace loopback (all containers on one VM). Not a W...
+PASS claim H52 - Latency A submit -> B balance, min s (local loopback) = 10.96
+PASS claim H53 - Latency A submit -> B balance, median s (local loopback) = 11.5635
+PASS claim H54 - Latency A submit -> B balance, max s (local loopback) = 12.62
+PASS claim H55 - Bank A local confirmation, min s = 0.579
+PASS claim H56 - Bank A local confirmation, median s = 0.6355
+PASS claim H57 - Bank A local confirmation, max s = 1.103
+PASS claim H58 - A->C finding: relayer-c shared-secret error (chain 999 = Auditor) = True
+PASS claim H59 - A->C finding: exactly 1 ERROR line in relayer-c = 1
+PASS claim H60 - A->C finding: relayer-c errors in run log = True
+PASS claim H61 - A->C finding: final-run 25 SPYA not locked on C after wait = 0
+PASS claim H62 - A->C finding: Bank A balance unchanged at 769 (early revert) = 769
+PASS claim H63 - A->C retry after relayer-c restart reverted on A = True
+PASS claim I1 - Rayls PN #2: Deploy #2: environment (Rayls CLI v2.1.0, local loopback) = GitHub Codespace standardLinux32gb (4 vCPU, 16 GB), Rayls CL...
+PASS claim I2 - Rayls PN #2: Deploy #2: Governance DB password mismatch reproduced = True
+PASS claim I3 - Rayls PN #2: Deploy #2: password aligned locally (ALTER ROLE, no Rayls code change) = True
+PASS claim I4 - Rayls PN #2: Deploy #2: Proof I label = I - 5-Ledger Selective Visibility Boundary Test (clean deplo...
+PASS claim I5 - Rayls PN #2: Deploy #2: chainId A = 12345
+PASS claim I6 - Rayls PN #2: Deploy #2: chainId B = 12346
+PASS claim I7 - Rayls PN #2: Deploy #2: chainId C = 12347
+PASS claim I8 - Rayls PN #2: Deploy #2: chainId PUB = 7331
+PASS claim I9 - Rayls PN #2: Deploy #2: chainId PNH = 1337
+PASS claim I10 - Rayls PN #2: Token minted on Bank A = 1000000
+PASS claim I11 - Rayls PN #2: Private amount per transfer (distinctive) = 137421
+PASS claim I12 - Rayls PN #2: Public bridge amount (distinctive) = 88513
+PASS claim I13 - Rayls PN #2: Attempt 1: 3 private A->B transfers = 3
+PASS claim I14 - Rayls PN #2: Attempt 1: transfer 1 status 1 = 1
+PASS claim I15 - Rayls PN #2: Attempt 1: transfer 2 status 1 = 1
+PASS claim I16 - Rayls PN #2: Attempt 1: transfer 3 status 1 = 1
+PASS claim I17 - Rayls PN #2: Final run: 3 private A->B transfers = 3
+PASS claim I18 - Rayls PN #2: Final run: transfer 1 status 1 = 1
+PASS claim I19 - Rayls PN #2: Final run: transfer 2 status 1 = 1
+PASS claim I20 - Rayls PN #2: Final run: transfer 3 status 1 = 1
+PASS claim I21 - Rayls PN #2: Final run: Bank B balance = 3 x 137,421 = 412263
+PASS claim I22 - Rayls PN #2: Latency A->B min s (local loopback, not WAN) = 11.712
+PASS claim I23 - Rayls PN #2: Latency A->B median s (local loopback) = 11.971
+PASS claim I24 - Rayls PN #2: Latency A->B max s (local loopback) = 13.559
+PASS claim I25 - Rayls PN #2: Bank A local confirm median s = 0.944
+PASS claim I26 - Rayls PN #2: Access check: first bridge tx hash = 0x89f14c9e41cb3cf48a5695fa0e9233fe32044275b025eaa696947bb803...
+PASS claim I27 - Rayls PN #2: Access check: first bridge tx reverted (status 0) = 0
+PASS claim I28 - Rayls PN #2: Access check: reverted gas used = 34846
+PASS claim I29 - Rayls PN #2: Access check: modifier onlyRegisteredUsers = onlyRegisteredUsers (RaylsApp.sol): operator not yet approve...
+PASS claim I30 - Rayls PN #2: Access check: fix via official createUser + approveUser = official createUser + approveUser tasks (same as 'rayls veri...
+PASS claim I31 - Rayls PN #2: Bridge after approval: tx hash = 0xea27c7b3a151a3f290a2a72704e44ee2057d34758c286cc9c65a29ce03...
+PASS claim I32 - Rayls PN #2: Bridge after approval: status 1 = 1
+PASS claim I33 - Rayls PN #2: Bridge: block on Bank A = 2440
+PASS claim I34 - Rayls PN #2: Bridge: gas used = 270114
+PASS claim I35 - Rayls PN #2: Bridge: destination Public Chain = 7331
+PASS claim I36 - Rayls PN #2: Bridge: arrival on 7331, s (local loopback) = 4.572
+PASS claim I37 - Rayls PN #2: Bridge: public recipient balance after = 88513
+PASS claim I38 - Rayls PN #2: Bridge: delivered by relayer 0x0D99...4ef9 = 0x0D99B8F0BD1B1c7228E6FB5167B0A3daE7D64ef9
+PASS claim I39 - Rayls PN #2: Bridge: relayer is not Bank A operator = True
+PASS claim I40 - Rayls PN #2: Public delivery tx input: no Bank B address = True
+PASS claim I41 - Rayls PN #2: Public delivery tx input: no 137,421 word = True
+PASS claim I42 - Rayls PN #2: Public delivery tx input: source chain 12345 word visible (metadata) = True
+PASS claim I43 - Rayls PN #2: Public delivery tx input: private token A address visible (metadata) = True
+PASS claim I44 - Rayls PN #2: Public Chain mirror supply before bridge = 0
+PASS claim I45 - Rayls PN #2: Matrix A: private txs found = 3
+PASS claim I46 - Rayls PN #2: Matrix A: bridge tx found = True
+PASS claim I47 - Rayls PN #2: Matrix B: Bank B balance = 412263
+PASS claim I48 - Rayls PN #2: Matrix B: Bank B self hits (logs + raw) = 9
+PASS claim I49 - Rayls PN #2: Matrix B: public recipient hits = 0
+PASS claim I50 - Rayls PN #2: Matrix C: tx lookups found = 0
+PASS claim I51 - Rayls PN #2: Matrix C: txs scanned = 195
+PASS claim I52 - Rayls PN #2: Matrix C: Bank B address hits = 0
+PASS claim I53 - Rayls PN #2: Matrix C: public recipient hits = 0
+PASS claim I54 - Rayls PN #2: Matrix C: no mirror token on C = 0x0000000000000000000000000000000000000000
+PASS claim I55 - Rayls PN #2: Matrix PUB: mirror supply = bridged amount only = 88513
+PASS claim I56 - Rayls PN #2: Matrix PUB: txs scanned = 165
+PASS claim I57 - Rayls PN #2: Matrix PUB: Bank B address hits = 0
+PASS claim I58 - Rayls PN #2: Matrix PUB: private tx lookups found = 0
+PASS claim I59 - Rayls PN #2: Matrix PUB: hits for 137,421 word = 0
+PASS claim I60 - Rayls PN #2: Matrix PUB: passing control, public recipient hits = 2
+PASS claim I61 - Rayls PN #2: Matrix Hub: txs in window = 18
+PASS claim I62 - Rayls PN #2: Matrix Hub: plaintext Bank B address hits = 0
+PASS claim I63 - Rayls PN #2: Matrix Hub: plaintext public recipient hits = 0
+PASS claim I64 - Rayls PN #2: Matrix Hub: 137,421 word hits = 0
+PASS claim I65 - Rayls PN #2: Auditor: private transfer records = 6
+PASS claim I66 - Rayls PN #2: Auditor: sees Bank B recipient = True
+PASS claim I67 - Rayls PN #2: Auditor: public bridge recipient not in Auditor view = False
+PASS claim I68 - Rayls PN #2: Auditor: total supply = 1000000
+PASS claim I69 - Rayls PN #2: Auditor: Bank A (12345) balance incl. 88,513 locked = 175474
+PASS claim I70 - Rayls PN #2: Auditor: Bank B (12346) balance = 824526
+PASS claim I71 - Rayls PN #2: Auditor: participant 0 chainId = 999
+PASS claim I72 - Rayls PN #2: Auditor: participant 0 role = auditor
+PASS claim I73 - Rayls PN #2: Supply: free on Bank A = 86961
+PASS claim I74 - Rayls PN #2: Supply: Bank A totalSupply (free + locked) = 175474
+PASS claim I75 - Rayls PN #2: Supply: Bank B mirror = 824526
+PASS claim I76 - Rayls PN #2: Supply: public mirror = 88513
+PASS claim I77 - Rayls PN #2: Supply: 86,961 + 88,513 + 824,526 = 1000000
+PASS claim I78 - Rayls PN #2: Supply: conserved = True
+PASS claim I79 - Rayls PN #2: Caveat recorded: local loopback = Local single-host demo stack (Rayls CLI v2.1.0, images :late...
+PASS claim I80 - Rayls PN #2: Caveat recorded: demo dev key = All participants share one Docker host and the demo operator...
+
+RESULT: 289/289 checks passed (100%) -> ALL PASS

@@ -1,0 +1,200 @@
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/app.Execute
+  |   | 	/go/src/app/cmd/api/app/cmd.go:36
+  |   | main.main
+  |   | 	/go/src/app/cmd/api/main.go:9
+  |   | runtime.main
+  |   | 	/usr/local/go/src/runtime/proc.go:290
+  |   | runtime.goexit
+  |   | 	/usr/local/go/src/runtime/asm_amd64.s:1771
+  | Wraps: (2) failed to connect to `user=governance database=governance`
+  | Wraps: (3) 172.18.0.5:5432 (postgres): failed SASL auth: FATAL: password authentication failed for user "governance" (SQLSTATE 28P01)
+  |   └─ Wraps: (4) 172.18.0.5:5432 (postgres)
+  |     └─ Wraps: (5) failed SASL auth
+  |       └─ Wraps: (6) FATAL: password authentication failed for user "governance" (SQLSTATE 28P01)
+  | Error types: (1) *withstack.withStack (2) *pgconn.ConnectError (3) *errors.joinError (4) *pgconn.perDialConnectError (5) *fmt.wrapError (6) *pgconn.PgError
+Wraps: (5) attached stack trace
+  -- stack trace:
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/infrastructure/database.Connect
+  | 	/go/src/app/infrastructure/database/connection.go:38
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/infrastructure.SetupInfrastructure
+  | 	/go/src/app/cmd/api/infrastructure/infrastructure.go:35
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/app.Run
+  | 	/go/src/app/cmd/api/app/app.go:30
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/app.init.func1
+  | 	/go/src/app/cmd/api/app/cmd.go:22
+  | github.com/spf13/cobra.(*Command).execute
+  | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:985
+  | github.com/spf13/cobra.(*Command).ExecuteC
+  | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:1117
+  | github.com/spf13/cobra.(*Command).Execute
+  | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:1041
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/app.Execute
+  | 	/go/src/app/cmd/api/app/cmd.go:36
+  | main.main
+  | 	/go/src/app/cmd/api/main.go:9
+  | runtime.main
+  | 	/usr/local/go/src/runtime/proc.go:290
+  | runtime.goexit
+  | 	/usr/local/go/src/runtime/asm_amd64.s:1771
+Wraps: (6) failed to connect to `user=governance database=governance`
+Wraps: (7) 172.18.0.5:5432 (postgres): failed SASL auth: FATAL: password authentication failed for user "governance" (SQLSTATE 28P01)
+          └─ Wraps: (8) 172.18.0.5:5432 (postgres)
+            └─ Wraps: (9) failed SASL auth
+              └─ Wraps: (10) FATAL: password authentication failed for user "governance" (SQLSTATE 28P01)
+Error types: (1) *withstack.withStack (2) *fmt.wrapError (3) *fmt.wrapError (4) *withstack.WithStackError (5) *withstack.withStack (6) *pgconn.ConnectError (7) *errors.joinError (8) *pgconn.perDialConnectError (9) *fmt.wrapError (10) *pgconn.PgError
+Usage:
+   run [flags]
+
+Flags:
+      --config string   Path to env configuration file
+  -h, --help            help for run
+
+05:05:58 2026-12-12 go/src/app/cmd/api/app/cmd.go:37 ERROR failed to execute root cmd |  error=failed to setup infrastructure: failed to connect to database: failed to connect to `user=governance database=governance`: 172.18.0.5:5432 (postgres): failed SASL auth: FATAL: password authentication failed for user "governance" (SQLSTATE 28P01)
+(1) attached stack trace
+  -- stack trace:
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/app.init.func1
+  | 	/go/src/app/cmd/api/app/cmd.go:23
+  | [...repeated from below...]
+Wraps: (2) failed to setup infrastructure
+Wraps: (3) failed to connect to database
+Wraps: (4) failed to connect to `user=governance database=governance`: 172.18.0.5:5432 (postgres): failed SASL auth: FATAL: password authentication failed for user "governance" (SQLSTATE 28P01)
+  | (1) attached stack trace
+  |   -- stack trace:
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/infrastructure/database.Connect
+  |   | 	/go/src/app/infrastructure/database/connection.go:38
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/infrastructure.SetupInfrastructure
+  |   | 	/go/src/app/cmd/api/infrastructure/infrastructure.go:35
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/app.Run
+  |   | 	/go/src/app/cmd/api/app/app.go:30
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/app.init.func1
+  |   | 	/go/src/app/cmd/api/app/cmd.go:22
+  |   | github.com/spf13/cobra.(*Command).execute
+  |   | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:985
+  |   | github.com/spf13/cobra.(*Command).ExecuteC
+  |   | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:1117
+  |   | github.com/spf13/cobra.(*Command).Execute
+  |   | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:1041
+  |   | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/app.Execute
+  |   | 	/go/src/app/cmd/api/app/cmd.go:36
+  |   | main.main
+  |   | 	/go/src/app/cmd/api/main.go:9
+  |   | runtime.main
+  |   | 	/usr/local/go/src/runtime/proc.go:290
+  |   | runtime.goexit
+  |   | 	/usr/local/go/src/runtime/asm_amd64.s:1771
+  | Wraps: (2) failed to connect to `user=governance database=governance`
+  | Wraps: (3) 172.18.0.5:5432 (postgres): failed SASL auth: FATAL: password authentication failed for user "governance" (SQLSTATE 28P01)
+  |   └─ Wraps: (4) 172.18.0.5:5432 (postgres)
+  |     └─ Wraps: (5) failed SASL auth
+  |       └─ Wraps: (6) FATAL: password authentication failed for user "governance" (SQLSTATE 28P01)
+  | Error types: (1) *withstack.withStack (2) *pgconn.ConnectError (3) *errors.joinError (4) *pgconn.perDialConnectError (5) *fmt.wrapError (6) *pgconn.PgError
+Wraps: (5) attached stack trace
+  -- stack trace:
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/infrastructure/database.Connect
+  | 	/go/src/app/infrastructure/database/connection.go:38
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/infrastructure.SetupInfrastructure
+  | 	/go/src/app/cmd/api/infrastructure/infrastructure.go:35
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/app.Run
+  | 	/go/src/app/cmd/api/app/app.go:30
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/app.init.func1
+  | 	/go/src/app/cmd/api/app/cmd.go:22
+  | github.com/spf13/cobra.(*Command).execute
+  | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:985
+  | github.com/spf13/cobra.(*Command).ExecuteC
+  | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:1117
+  | github.com/spf13/cobra.(*Command).Execute
+  | 	/go/pkg/mod/github.com/spf13/cobra@v1.8.1/command.go:1041
+  | github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/app.Execute
+  | 	/go/src/app/cmd/api/app/cmd.go:36
+  | main.main
+  | 	/go/src/app/cmd/api/main.go:9
+  | runtime.main
+  | 	/usr/local/go/src/runtime/proc.go:290
+  | runtime.goexit
+  | 	/usr/local/go/src/runtime/asm_amd64.s:1771
+Wraps: (6) failed to connect to `user=governance database=governance`
+Wraps: (7) 172.18.0.5:5432 (postgres): failed SASL auth: FATAL: password authentication failed for user "governance" (SQLSTATE 28P01)
+          └─ Wraps: (8) 172.18.0.5:5432 (postgres)
+            └─ Wraps: (9) failed SASL auth
+              └─ Wraps: (10) FATAL: password authentication failed for user "governance" (SQLSTATE 28P01)
+Error types: (1) *withstack.withStack (2) *fmt.wrapError (3) *fmt.wrapError (4) *withstack.WithStackError (5) *withstack.withStack (6) *pgconn.ConnectError (7) *errors.joinError (8) *pgconn.perDialConnectError (9) *fmt.wrapError (10) *pgconn.PgError
+05:06:01 2026-12-12 go/src/app/infrastructure/database/migrations.go:43 INFO Running migrations |  path="/app/migrations"
+05:06:01 2026-12-12 go/src/app/infrastructure/database/migrations.go:70 INFO All pending migrations applied successfully | 
+05:06:01 2026-12-12 go/src/app/infrastructure/database/connection.go:45 INFO Connected to the database successfully | 
+05:06:01 2026-12-12 go/src/app/infrastructure/service.go:91 INFO Loaded contract addresses from registry |  Proofs="0x84eA74d481Ee0A5332c457a4d796187F6Ba67fEB" Teleport="0xE6E340D132b5f46d1e472DebcD681B2aBc16e57E" TokenCore="0x34B40BA116d5Dec75548a9e9A8f15411461E8c70" ParticipantCore="0x922D6956C99E12DFeB3224DEA977D0939758A1Fe"
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /swagger/*any             --> github.com/swaggo/gin-swagger.CustomWrapHandler.func1 (5 handlers)
+[GIN-debug] GET    /audit/transactions/enygma/batch/:batchId --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*TransactionHandler).GetTransactionsByEnygmaBatchId-fm (5 handlers)
+[GIN-debug] GET    /audit/transactions/batch/:batchId --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*TransactionHandler).GetTransactionsByRegularBatchId-fm (5 handlers)
+[GIN-debug] GET    /audit/transactions       --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*TransactionHandler).GetTransactions-fm (6 handlers)
+[GIN-debug] GET    /audit/transactions/:messageId --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*TransactionHandler).GetTransactionByMessageId-fm (5 handlers)
+[GIN-debug] GET    /audit/transactions/dvp/:transactionId --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*TransactionHandler).GetTransactionByTransactionId-fm (5 handlers)
+[GIN-debug] GET    /audit/transactions/dvp/swap/:sharedId --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*TransactionHandler).GetTransactionsBySharedId-fm (5 handlers)
+[GIN-debug] GET    /audit/participants/:chainId --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*ParticipantHandler).GetParticipantByChainId-fm (5 handlers)
+[GIN-debug] GET    /audit/participants       --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*ParticipantHandler).GetParticipantList-fm (6 handlers)
+[GIN-debug] GET    /audit/tokens/:resourceId --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*TokenHandler).GetTokenByResourceId-fm (5 handlers)
+[GIN-debug] GET    /audit/tokens             --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*TokenHandler).GetTokenList-fm (6 handlers)
+[GIN-debug] GET    /audit/header-proofs      --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*HeaderProofHandler).GetHeaderProofsList-fm (6 handlers)
+[GIN-debug] GET    /flagged                  --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*TransactionHandler).GetFlaggedTransactions-fm (5 handlers)
+[GIN-debug] POST   /private-network/signup   --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*AuthHandler).SignUp-fm (5 handlers)
+[GIN-debug] POST   /private-network/login    --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*AuthHandler).Login-fm (5 handlers)
+[GIN-debug] GET    /resources/:chainid/*resourceid --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*BalanceHandler).GetBalancesInChain-fm (6 handlers)
+[GIN-debug] GET    /resource_info_all_chains/:resourceid --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*BalanceHandler).GetBalanceAcrossAllChains-fm (6 handlers)
+[GIN-debug] POST   /resource_info_list_chains --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*BalanceHandler).GetBalanceAcrossSpecificChains-fm (6 handlers)
+[GIN-debug] GET    /participant_info/:chainId --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*ParticipantHandler).GetParticipantByChainId-fm (6 handlers)
+[GIN-debug] GET    /token_status/:resourceid --> github.com/raylsnetwork/rayls-sovereign-pnh-governance/cmd/api/adapters/handlers.(*TokenHandler).GetTokenRegistryStatus-fm (6 handlers)
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://pkg.go.dev/github.com/gin-gonic/gin#readme-don-t-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN] 2026/12/12 - 05:06:27 | 404 |       1.874µs |      172.18.0.1 | GET      "/"
+[GIN] 2026/12/12 - 05:06:46 | 401 |       4.619µs |      172.18.0.1 | GET      "/resource_info_all_chains/0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"
+[GIN] 2026/12/12 - 05:06:46 | 401 |       3.637µs |      172.18.0.1 | GET      "/participant_info/12347"
+[GIN] 2026/12/12 - 05:06:46 | 401 |       3.317µs |      172.18.0.1 | GET      "/token_status/0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"
+[GIN] 2026/12/12 - 05:06:46 | 401 |       2.865µs |      172.18.0.1 | GET      "/resources/12346/0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"
+05:07:07 2026-12-12 go/src/app/cmd/api/core/transaction_service.go:96 DEBUG Fetched aggregated transactions from database |  count=1 total=1 page=1 limit=10
+[GIN] 2026/12/12 - 05:07:07 | 200 |    9.076457ms |      172.18.0.1 | GET      "/audit/transactions"
+[GIN] 2026/12/12 - 05:07:07 | 200 |    1.128828ms |      172.18.0.1 | GET      "/audit/participants"
+[GIN] 2026/12/12 - 05:07:07 | 200 |    4.064652ms |      172.18.0.1 | GET      "/audit/tokens"
+05:07:07 2026-12-12 go/src/app/cmd/api/core/transaction_service.go:116 INFO Fetching all flagged transactions | 
+05:07:07 2026-12-12 go/src/app/cmd/api/core/transaction_service.go:125 INFO Successfully fetched flagged transactions |  count=0
+[GIN] 2026/12/12 - 05:07:07 | 200 |    1.656263ms |      172.18.0.1 | GET      "/flagged"
+[GIN] 2026/12/12 - 05:07:07 | 400 |      77.244µs |      172.18.0.1 | GET      "/audit/header-proofs"
+[GIN] 2026/12/12 - 05:13:58 | 200 |    1.383304ms |      172.18.0.1 | GET      "/audit/tokens"
+05:13:58 2026-12-12 go/src/app/cmd/api/core/transaction_service.go:96 DEBUG Fetched aggregated transactions from database |  count=3 total=3 page=1 limit=50
+[GIN] 2026/12/12 - 05:13:58 | 200 |    2.160355ms |      172.18.0.1 | GET      "/audit/transactions?limit=50"
+[GIN] 2026/12/12 - 05:13:58 | 200 |     335.709µs |      172.18.0.1 | GET      "/audit/participants"
+[GIN] 2026/12/12 - 05:13:58 | 401 |       2.235µs |      172.18.0.1 | GET      "/token_status/0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"
+[GIN] 2026/12/12 - 05:13:58 | 401 |       1.323µs |      172.18.0.1 | GET      "/resource_info_all_chains/0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"
+05:13:58 2026-12-12 go/src/app/cmd/api/core/transaction_service.go:116 INFO Fetching all flagged transactions | 
+05:13:58 2026-12-12 go/src/app/cmd/api/core/transaction_service.go:125 INFO Successfully fetched flagged transactions |  count=0
+[GIN] 2026/12/12 - 05:13:58 | 200 |     231.639µs |      172.18.0.1 | GET      "/flagged"
+[GIN] 2026/12/12 - 05:13:58 | 200 |    1.358467ms |      172.18.0.1 | GET      "/audit/transactions/42d5cc6c63c73220b46effeab46ff4d31b7205be17c8a1ec6be09cba9b58615a"
+[GIN] 2026/12/12 - 05:13:58 | 200 |     747.934µs |      172.18.0.1 | GET      "/audit/transactions/f11c4d25b004c2ba94977e16fb2e4cffcced5862c3b31ed28bd4742643a08ce2"
+[GIN] 2026/12/12 - 05:13:58 | 200 |     766.762µs |      172.18.0.1 | GET      "/audit/transactions/def57251c113b8d3059dc7ba640119163ef6432f4e89eac57ec98f16c609f6eb"
+[GIN] 2026/12/12 - 05:20:21 | 200 |    1.424511ms |      172.18.0.1 | GET      "/audit/tokens"
+05:20:21 2026-12-12 go/src/app/cmd/api/core/transaction_service.go:96 DEBUG Fetched aggregated transactions from database |  count=9 total=9 page=1 limit=50
+[GIN] 2026/12/12 - 05:20:21 | 200 |    1.986159ms |      172.18.0.1 | GET      "/audit/transactions?limit=50"
+[GIN] 2026/12/12 - 05:20:21 | 200 |     309.768µs |      172.18.0.1 | GET      "/audit/participants"
+[GIN] 2026/12/12 - 05:20:21 | 401 |       1.823µs |      172.18.0.1 | GET      "/token_status/0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"
+[GIN] 2026/12/12 - 05:20:21 | 401 |       1.292µs |      172.18.0.1 | GET      "/resource_info_all_chains/0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"
+05:20:21 2026-12-12 go/src/app/cmd/api/core/transaction_service.go:116 INFO Fetching all flagged transactions | 
+05:20:21 2026-12-12 go/src/app/cmd/api/core/transaction_service.go:125 INFO Successfully fetched flagged transactions |  count=0
+[GIN] 2026/12/12 - 05:20:21 | 200 |     237.512µs |      172.18.0.1 | GET      "/flagged"
+[GIN] 2026/12/12 - 05:20:21 | 200 |     870.139µs |      172.18.0.1 | GET      "/audit/transactions/cd11354a250414bbb5f4532ef363f56f01128b99b67619e1afe980a0dd171ce3"
+[GIN] 2026/12/12 - 05:20:21 | 200 |     741.097µs |      172.18.0.1 | GET      "/audit/transactions/f61cc2df9162ab4e473f3c6472f8995760d79884bdb8f407e97fa36686fa4cc7"
+[GIN] 2026/12/12 - 05:20:21 | 200 |      745.87µs |      172.18.0.1 | GET      "/audit/transactions/b70bc4079786993bf8e0943a1e9a0c7165fc418d21130a1db9d316f12680ffee"
+[GIN] 2026/12/12 - 05:20:21 | 200 |     582.388µs |      172.18.0.1 | GET      "/audit/transactions/6acd2a102200399d154678c31cd5c5e0a5def968a8c17b8667f4119e12fee32b"
+[GIN] 2026/12/12 - 05:20:21 | 200 |     689.538µs |      172.18.0.1 | GET      "/audit/transactions/5e8b17ecb96b8f14b49c82c7b5bdd813cc50a1c00590a20bcee331a78cf3fb2d"
+[GIN] 2026/12/12 - 05:20:21 | 200 |     600.782µs |      172.18.0.1 | GET      "/audit/transactions/8d5ef9dcec1de0941db301fbf3b1e07a5b6529fe9a9828f47be522ba6ea64158"
+[GIN] 2026/12/12 - 05:20:21 | 200 |     664.163µs |      172.18.0.1 | GET      "/audit/transactions/42d5cc6c63c73220b46effeab46ff4d31b7205be17c8a1ec6be09cba9b58615a"
+[GIN] 2026/12/12 - 05:20:21 | 200 |      579.87µs |      172.18.0.1 | GET      "/audit/transactions/f11c4d25b004c2ba94977e16fb2e4cffcced5862c3b31ed28bd4742643a08ce2"
+[GIN] 2026/12/12 - 05:20:21 | 200 |     649.644µs |      172.18.0.1 | GET      "/audit/transactions/def57251c113b8d3059dc7ba640119163ef6432f4e89eac57ec98f16c609f6eb"
+05:22:50 2026-12-12 go/src/app/cmd/api/core/transaction_service.go:96 DEBUG Fetched aggregated transactions from database |  count=14 total=14 page=1 limit=20
+[GIN] 2026/12/12 - 05:22:50 | 200 |    3.387661ms |      172.18.0.1 | GET      "/audit/transactions?limit=20"
+[GIN] 2026/12/12 - 05:23:16 | 200 |    1.669582ms |      172.18.0.1 | GET      "/audit/transactions/def57251c113b8d3059dc7ba640119163ef6432f4e89eac57ec98f16c609f6eb"
+[GIN] 2026/12/12 - 05:23:16 | 200 |     737.461µs |      172.18.0.1 | GET      "/audit/transactions/ec233a6335020ffe764082990db75b44f05c488a6daf419837a7541a1f638c7d"

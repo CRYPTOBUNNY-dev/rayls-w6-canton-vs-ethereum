@@ -1,0 +1,13 @@
+Public chain 7331 delivery tx 0x9953c2cb38d253257f85076b63014aee52f5be76a7455852dcaf00232e179690 block 2429 status 1
+submitted by (from): 0x0D99B8F0BD1B1c7228E6FB5167B0A3daE7D64ef9 | to: 0x4b6aB5F819A515382B0dEB6935D793817bB4af28 | input bytes: 1028
+  plaintext in public delivery tx input: bank_a_operator_address    -> False
+  plaintext in public delivery tx input: pub_recip                  -> True
+  plaintext in public delivery tx input: bankB_priv                 -> False
+  plaintext in public delivery tx input: private_token_A_address    -> True
+  plaintext in public delivery tx input: chainId_12345_word         -> True
+  plaintext in public delivery tx input: amount_88513_word          -> True
+  plaintext in public delivery tx input: amount_137421_word         -> False
+  plaintext in public delivery tx input: chainId_12346_word         -> False
+  log 0xC7be7CE8A2D22538DC8a942a08fDd02c2b6F4812 ['0xddf252ad..f523b3ef', '0x00000000..00000000', '0x00000000..bdd8bccb'] data 0x00000000000000000000000000000000000000000000000000000000000159c1
+  log 0xCace1b78160AE76398F486c8a18044da0d66d86D ['0x00769f3f..7e15689a', '0x00000000..00003039', '0x7645699b..fb2bf69c'] data 0x
+relayer key nonce on 7331: 1 | is relayer == bank A operator? False

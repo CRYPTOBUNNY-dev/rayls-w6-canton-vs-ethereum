@@ -1,0 +1,14 @@
+[
+ {
+  "cmd": "python3 show_proofs.py raylspn2",
+  "out": "RAYLS PN #2  clean deploy 2, CLI v2.1.0  private A->B 6/6 ok  B bal 412,263  (11.712/11.971/13.559 s, local loopback)\n  gate onlyRegisteredUsers: 0x89f14c9e... status 0 (34,846 gas) -> approve -> 0xea27c7b3... status 1\n  bridge A->7331: 88,513 arrived in 4.572 s via relayer 0x0D99...4ef9\n  A    12345: private txs 3/3  bridge tx True\n  B    12346: Bank B hits 9  public recipient hits 0\n  C    12347: tx lookups 0  Bank B hits 0/195 txs  public hits 0\n  PUB   7331: mirror supply 88,513  Bank B hits 0/165  137,421 hits 0  control 2\n  Hub   1337: plaintext hits 0+0 in 18 txs (metadata visible)\n  Auditor 999: 6 records  A=175,474  B=824,526  public recipient listed=False\n  supply: 86,961 + 88,513 locked/mirrored + 824,526 = 1,000,000  conserved=True"
+ },
+ {
+  "cmd": "jq -c '.supply_conservation|{A_free:.A_operator_left,PUB:.PUB_mirror_totalSupply,B:.B_mirror_totalSupply,sum:.A_left_plus_B_plus_PUB,conserved}' evidence/rayls/rayls_private_network_pass2_bridge.json",
+  "out": "{\"A_free\":86961,\"PUB\":88513,\"B\":824526,\"sum\":1000000,\"conserved\":true}"
+ },
+ {
+  "cmd": "python3 verify.py | grep -E \"claim I(27|36|52|60|78) |RESULT\"",
+  "out": "PASS claim I27 - Rayls PN #2: Access check: first bridge tx reverted (status 0) = 0\nPASS claim I36 - Rayls PN #2: Bridge: arrival on 7331, s (local loopback) = 4.572\nPASS claim I52 - Rayls PN #2: Matrix C: Bank B address hits = 0\nPASS claim I60 - Rayls PN #2: Matrix PUB: passing control, public recipient hits = 2\nPASS claim I78 - Rayls PN #2: Supply: conserved = True\nRESULT: 289/289 checks passed (100%) -> ALL PASS"
+ }
+]

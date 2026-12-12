@@ -1,0 +1,152 @@
+{
+  "generated_utc": "2026-12-12",
+  "note": "Every URL below was fetched on 12 Dec 2026 and the quote was read from the page itself.",
+  "sources": [
+    {
+      "id": "dtcc_dts_live",
+      "claim": "DTCC Tokenization Service went live, integrated with the Canton Network and DTCC's private Besu network",
+      "date": "2026-10-28",
+      "publisher": "DTCC (press release)",
+      "url": "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live",
+      "quote": "The service is currently integrated with the Canton Network and DTCC’s private Besu network, with additional blockchain networks to be added in 2027."
+    },
+    {
+      "id": "jpmd_ethereum",
+      "claim": "JPM Coin (JPMD) deposit token went live on Ethereum L1 for J.P. Morgan institutional clients (already live on Base)",
+      "date": "2026-10-19",
+      "publisher": "J.P. Morgan / Kinexys (newsroom)",
+      "url": "https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum",
+      "quote": "JPM Coin goes live on Ethereum, extending institutional finance reach on second public blockchain"
+    },
+    {
+      "id": "uber_hsbc_canton",
+      "claim": "HSBC, Franklin Templeton, Tradeweb, Fireblocks and pilot client Uber completed a 24/7 liquidity and settlement pilot on Canton (HSBC Tokenized Deposits buying tokenized MMF via DvP, including weekend liquidation)",
+      "date": "2026-10-30",
+      "date_correction": "Primary press release is dated October 30, 2026, not Dec 11. The Defiant covered it later (secondary).",
+      "publisher": "HSBC Bank USA (press release); mirrored by Canton Network",
+      "url": "https://www.about.us.hsbc.com/newsroom/press-releases/uber-completes-pilot-of-a-first-ever-on-chain-liquidity-and-settlement-solution-on-a-public-network",
+      "mirror_url": "https://www.canton.network/canton-network-press-releases/uber-completes-pilot-of-a-first-ever-on-chain-liquidity-and-settlement-solution-on-a-public-network",
+      "secondary_url": "https://thedefiant.io/converge/tradfi-and-fintech/how-uber-tested-weekend-fund-settlement-on-canton-network",
+      "quote": "New York – October 30, 2026 - HSBC Bank USA, N.A. (“HSBC”), in collaboration with Franklin Templeton, Tradeweb Markets, Fireblocks, and pilot client Uber, today announced the successful demonstration of a 24/7 liquidity and settlement solution on the Canton Network"
+    },
+    {
+      "id": "canton_volume_claim",
+      "claim": "Canton's own marketing figure: \"$9 trillion moves through Canton every month\" (Canton's claim, not independently verified)",
+      "date": "accessed 2026-12-12",
+      "publisher": "Canton Network homepage",
+      "url": "https://www.canton.network/",
+      "quote": "$9 trillion moves through Canton every month",
+      "label": "Canton's claim"
+    },
+    {
+      "id": "guardian_canton_vs_eth",
+      "claim": "Guardian Security: test native Canton first if sensitive fields must stay off a public ledger, prefer Ethereum mainnet if public activity is acceptable; on Canton your participant host can still read your records",
+      "date": "updated 2026-12-02",
+      "publisher": "Guardian Security (Owen Thurm)",
+      "url": "https://guardian.security/blog/canton-vs-ethereum/",
+      "quote": "On Ethereum mainnet, an allowlist can restrict who receives the bond without hiding the transfer. Canton shares trade details selectively, but your participant host can still read your records."
+    },
+    {
+      "id": "guardian_canton_security",
+      "claim": "Guardian Security: Global Synchronizer rule changes need 2/3 of Super Validator operators (13 as of Sep 30, 2026); most remaining risk sits in your validator, Daml apps and keys",
+      "date": "updated 2026-12-02",
+      "publisher": "Guardian Security",
+      "url": "https://guardian.security/blog/canton-network-security/",
+      "quote": "Global Synchronizer rule changes need approval from at least two thirds of Super Validator Node Operators. As of September 30, 2026, there were 13, each with one vote."
+    },
+    {
+      "id": "canton_scan_docs",
+      "claim": "Scan App stores transaction history and ACS as seen by Super Validators (public, read-only reference data)",
+      "date": "accessed 2026-12-12",
+      "publisher": "Canton Network Docs",
+      "url": "https://docs.canton.network/sdks-tools/api-reference/splice-scan-api",
+      "quote": "The Scan App stores the transaction history, and active contract set as seen by SVs, as well as reference data"
+    },
+    {
+      "id": "cantonscan_explorer",
+      "claim": "Public Canton explorer used for Proof D data (rounds, validators, public updates, Canton Coin transfers, private-update counts)",
+      "date": "accessed 2026-12-12",
+      "publisher": "Cantonscan",
+      "url": "https://www.cantonscan.com/"
+    },
+    {
+      "id": "ef_bn254",
+      "claim": "Ethereum Foundation: BN254 should now be treated as insecure, including against classical attackers; Ethereum L1 and ordinary wallets not affected",
+      "date": "2026-12-06",
+      "publisher": "Ethereum Foundation Blog (Justin Drake, Antonio Sanso)",
+      "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+      "quote": "BN254 should now be treated as insecure, including against classical, non-quantum attackers."
+    },
+    {
+      "id": "rayls_enygma_public_pilot",
+      "claim": "Enygma Public is a testnet pilot on Rayls Public Chain Testnet since 12 Nov 2026 (test tokens only); editor's note on BN254; Enygma Sovereign runs in permissioned networks; Rayls is moving Enygma proofs off BN254",
+      "date": "2026-11-12 (editor's note after 2026-12-06)",
+      "publisher": "Rayls blog",
+      "url": "https://www.rayls.com/blog/rayls-enygma-public-testnet-pilot",
+      "quote": "Rayls Enygma Public is on testnet with test tokens, so no funds on the Rayls Public Chain depend on it. Rayls Enygma Sovereign runs in permissioned networks, where only institutions admitted by the network operator can submit transactions."
+    },
+    {
+      "id": "rayls_public_chain_docs",
+      "claim": "Rayls Public Chain intro (EVM public chain)",
+      "publisher": "Rayls Docs",
+      "url": "https://docs.rayls.com/docs/a-warm-intro-do-rayls-public-chain",
+      "http_status": 200
+    },
+    {
+      "id": "rayls_sovereign_to_public",
+      "claim": "Connecting Rayls Sovereign to the Public Chain",
+      "publisher": "Rayls Docs",
+      "url": "https://docs.rayls.com/docs/connecting-rayls-sovereign-to-the-public-chain",
+      "http_status": 200
+    },
+    {
+      "id": "rayls_enygma_public_docs",
+      "claim": "Enygma Public docs",
+      "publisher": "Rayls Docs",
+      "url": "https://docs.rayls.com/docs/enygma-public",
+      "http_status": 200
+    },
+    {
+      "id": "rayls_who_sees_what",
+      "claim": "Who sees what in Enygma Public",
+      "publisher": "Rayls Docs",
+      "url": "https://docs.rayls.com/docs/enygma-public-who-sees-what",
+      "http_status": 200
+    },
+    {
+      "id": "rayls_auditing",
+      "claim": "Auditing (auditor access)",
+      "publisher": "Rayls Docs",
+      "url": "https://docs.rayls.com/docs/auditing",
+      "http_status": 200
+    },
+    {
+      "id": "rayls_tokenone",
+      "claim": "TokenOne tokenised Brazilian credit on Rayls Public Chain (TKONE02 used in Proof C)",
+      "publisher": "Rayls blog",
+      "url": "https://www.rayls.com/blog/tokenone-tokenised-brazilian-credit-rayls-public-chain",
+      "http_status": 200
+    },
+    {
+      "id": "rayls_site_utm",
+      "claim": "rayls.com link with community UTM (swap utm_source per platform)",
+      "url": "https://www.rayls.com/?utm_source=medium&utm_medium=community&utm_campaign=the_rail&utm_content=cryptobunny"
+    },
+    {
+      "id": "rayls_explorer",
+      "claim": "Rayls Public Chain mainnet explorer (chainId 72957)",
+      "url": "https://explorer.rayls.com/"
+    },
+    {
+      "id": "buidl_launch_via_guardian",
+      "claim": "BlackRock announced BUIDL on Ethereum on March 20, 2024 (transfers to pre-approved investors), as cited by Guardian",
+      "url": "https://guardian.security/blog/canton-vs-ethereum/",
+      "quote": "BlackRock announced BUIDL on Ethereum on March 20, 2024."
+    },
+    {
+      "id": "canton_open_source",
+      "claim": "Canton open-source release used for Proof A (3.8.1, run locally)",
+      "url": "https://github.com/digital-asset/canton/releases/tag/v3.8.1"
+    }
+  ]
+}

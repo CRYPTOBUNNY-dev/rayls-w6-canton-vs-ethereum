@@ -1,0 +1,193 @@
+### Rayls Private Network Proof I (final run) - clean deployment #2 - 2026-12-12T06:02:35Z (UTC)
+### host: 4 vCPU, 15Gi RAM, codespace rayls-pass2-bridge-p77rr4wgv6xgh4g4
+### rayls CLI: Rayls CLI v2.1.0 Commit: b6d190c 
+$ ./rayls init --full --members 3 --public-chain local --no-blockscout
+Docker version 29.9.2-2, build a82e528901260c8df6073311379eac65f92db204
+
+$ docker ps
+NAMES                         IMAGE                                                                 STATUS                    PORTS
+stack-pubrelayer-a-1          public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest            Up 17 minutes             127.0.0.1:4050->4050/tcp, 127.0.0.1:9050->9000/tcp
+stack-pubrelayer-c-1          public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest            Up 17 minutes             127.0.0.1:4052->4052/tcp, 127.0.0.1:9052->9000/tcp
+stack-pubrelayer-b-1          public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest            Up 17 minutes             127.0.0.1:4051->4051/tcp, 127.0.0.1:9051->9000/tcp
+stack-audit-explorer-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer:latest        Up 17 minutes             127.0.0.1:8181->80/tcp
+stack-relayer-a-1             public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest               Up 17 minutes             127.0.0.1:4010->4010/tcp, 127.0.0.1:9000->9000/tcp
+stack-relayer-b-1             public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest               Up 17 minutes             127.0.0.1:4011->4011/tcp, 127.0.0.1:9001->9001/tcp
+stack-relayer-c-1             public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest               Up 17 minutes             127.0.0.1:4012->4012/tcp, 127.0.0.1:9002->9002/tcp
+stack-governance-api-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api:latest        Up 16 minutes             127.0.0.1:4030->4030/tcp, 127.0.0.1:9100->8080/tcp
+stack-governance-listener-1   public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener:latest   Up 16 minutes             127.0.0.1:4031->4031/tcp, 127.0.0.1:9101->8081/tcp
+stack-governance-flagger-1    public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger:latest    Up 16 minutes             127.0.0.1:4032->4032/tcp, 127.0.0.1:9102->8082/tcp
+stack-kos-c-1                 public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest                   Up 17 minutes             127.0.0.1:4002->4002/tcp, 127.0.0.1:8082->8080/tcp, 127.0.0.1:8092->8090/tcp
+stack-kos-b-1                 public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest                   Up 17 minutes             127.0.0.1:4001->4001/tcp, 127.0.0.1:8081->8080/tcp, 127.0.0.1:8091->8090/tcp
+stack-kos-a-1                 public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest                   Up 17 minutes             127.0.0.1:4000->4000/tcp, 127.0.0.1:8080->8080/tcp, 127.0.0.1:8090->8090/tcp
+stack-contracts-1             public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest             Up 22 minutes (healthy)   127.0.0.1:7000->7000/tcp
+stack-nats-1                  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats:latest                  Up 22 minutes (healthy)   127.0.0.1:4222->4222/tcp, 127.0.0.1:8222->8222/tcp, 6222/tcp
+stack-privacy-node-c-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest          Up 22 minutes (healthy)   127.0.0.1:8547->8547/tcp
+stack-privacy-node-a-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest          Up 22 minutes (healthy)   127.0.0.1:8545->8545/tcp
+stack-public-chain-1          public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest          Up 22 minutes (healthy)   127.0.0.1:8845->8845/tcp
+stack-privacy-node-b-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest          Up 22 minutes (healthy)   127.0.0.1:8546->8546/tcp
+stack-postgres-1              postgres:17.3-bookworm                                                Up 22 minutes (healthy)   127.0.0.1:5432->5432/tcp
+stack-proofs-api-1            public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api:latest             Up 22 minutes (healthy)   127.0.0.1:3003->3003/tcp
+stack-private-network-hub-1   public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub:latest   Up 22 minutes (healthy)   8545-8547/tcp, 8550-8551/tcp, 127.0.0.1:3445->3445/tcp, 30303/tcp
+
+### image digests
+postgres:17.3-bookworm  postgres@sha256:0321e2252ebfeecb8bc1a899755084d29bce872953e1a5a3e25ec0860b739098 created=2025-02-16T19:03:06Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer@sha256:115a157b7b2d1d6195fc15ef7b0d73a3e76aed4cd235cf038f5d5a9bad6c96f3 created=2026-07-29T10:56:03.417180338Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts@sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d created=2026-08-21T14:50:22.94556938Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api@sha256:07a2d4484be2a196350eec2c52680667007e6badf8ace9697245705b8c4335bf created=2026-08-21T12:41:15.346723172Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger@sha256:4a931ab33c06b8967097184d9ac7317c5bea44578d5c4248e150a0b838b31d04 created=2026-08-21T12:45:52.483355091Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener@sha256:b855e0444f45281581d79ff19b4a2bf102f0054dabc26a293c2b3fc20c16faf6 created=2026-08-21T12:44:05.057772Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos@sha256:52734b37fa920f29323b96b779cbb39866b85fbdd0ea70a30b2107c16109da5e created=2026-08-21T12:26:12.40034588Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats@sha256:c534333e55890d0c70882bd4092ddb0ece95c3910a285d0b23baf7eb5c9486ba created=2026-07-30T11:46:42.159469967Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl@sha256:375b0f88a3bdcdcaeed130b369c8f5ab618a737ddbb4525693b95c7440d8f1e6 created=2026-07-18T09:13:04.979611301Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub@sha256:a5c7253880470f56a68803ea7c3836d374e8997a8b1baf88253fc9039ad4c953 created=2026-07-30T11:52:59.535066627Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api@sha256:794e6742ac61aa080b202dbc8ebe85e8ed92f62f95ded1c5ae39ff005d93f29a created=2026-08-21T13:04:38.865573584Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer@sha256:cffacd4e5f6ff12716575c6a59716bd78abcac3b7d648d3f4114ae41df075dc4 created=2026-08-21T12:29:26.146607136Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer@sha256:5dce19f7ee2b111d2e684b4893987c1adddb7fa1df210822d94246fe1f751149 created=2026-08-21T12:38:47.323731923Z
+
+### chain ids / heads
+port 8545 chainId=12345 head=2362
+port 8546 chainId=12346 head=2348
+port 8547 chainId=12347 head=2355
+port 3445 chainId=1337 head=1348
+port 8845 chainId=7331 head=2341
+
+### setup (official hardhat tasks, full output in setup_pass2.log): SPYB deploy 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057; tokens:register; tokens:approve-pn; submitTokenToHub; tokens:approve-last-hub (resourceId 0x290d...e563 Approved); submitTokenToPublicChain (pubrelayer-a deployed public mirror 0xC7be7CE8A2D22538DC8a942a08fDd02c2b6F4812 on 7331); mint 1000000 SPYB to operator.
+### attempt 1 (attempt1_pass2_bridge_gate_revert.*): 3x A->B 137421 OK; teleportToPublicChain reverted (onlyRegisteredUsers) -> compliance-gate negative control. Then createUser+approveUser (official tasks, as rayls verify public-chain does).
+
+$ python3 run_pass2_bridge_test.py ...
+Bank A operator/sender: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+bankB_priv (fresh): 0xeBC4Ec794BA8D6F96412C2DcCF0B11929B1659F3
+pub_recip (fresh): 0x73f59a0c0E46e5eaB096148D855Ab87BbDD8bcCB
+gate negative control: {"tx_hash": "0x89f14c9e41cb3cf48a5695fa0e9233fe32044275b025eaa696947bb803ef582c", "block_A": 1537, "status": 0, "gas_used": 34846, "reason": "onlyRegisteredUsers (RaylsApp.sol): operator not yet approved in RaylsNodeUserGovernance on A; custom error data 0x7c5e32d0", "fix": "official createUser + approveUser tasks (same as 'rayls verify public-chain' steps 2-3), then checkUserIsApprovedByPrivateAddress == true"}
+t0 {"A_supply": 587737, "A_operator": 587737, "B_mirror": "0x4878638dF091A638e0dF0E5D59E73F639f76499C", "C_mirror": "0x0000000000000000000000000000000000000000", "PUB_mirror_code_bytes": 3860, "PUB_supply": 0}
+
+[Leg 1] private teleportAtomic A->B x3 (137421 each)
+{"tx_hash": "0xdd899d661abcf9114225bc1eae222e54e5ec2a9871f0ea3386f5cfebe3866dd6", "status": 1, "block_A": 2367, "gas_used": 273941, "latency_A_receipt_s": 0.89, "latency_end_to_end_B_s": 11.971, "B_balance_after": 137421}
+{"tx_hash": "0xeff952a61c26d4c341680c142ad2a5e870fb1336821ee7227134181404ab7867", "status": 1, "block_A": 2386, "gas_used": 273941, "latency_A_receipt_s": 1.467, "latency_end_to_end_B_s": 11.712, "B_balance_after": 274842}
+{"tx_hash": "0xb45340df45f5a0ce277d314ed58d195534bc7d96c56b9b86cac1d525ee9dfdda", "status": 1, "block_A": 2404, "gas_used": 273941, "latency_A_receipt_s": 0.944, "latency_end_to_end_B_s": 13.559, "B_balance_after": 412263}
+
+[pre-bridge] scans on C and PUB for bankB_priv
+pre C: {"bankB_priv": {"log_hits": 0, "raw_hits": 0}} lookups found: 0 txs: 195
+pre PUB: {"bankB_priv": {"log_hits": 0, "raw_hits": 0}} lookups found: 0 txs: 164 mirror supply: 0
+
+[Leg 2] teleportToPublicChain A->7331 (88513) to pub_recip
+{"tx_hash": "0xea27c7b3a151a3f290a2a72704e44ee2057d34758c286cc9c65a29ce035ab6c8", "status": 1, "block_A": 2440, "gas_used": 270114, "latency_A_receipt_s": 0.684, "latency_end_to_end_PUB_s": 4.572, "PUB_balance_after": 88513}
+public-chain delivery txs: [{"block": 2429, "tx": "0x9953c2cb38d253257f85076b63014aee52f5be76a7455852dcaf00232e179690", "from": "0x0D99B8F0BD1B1c7228E6FB5167B0A3daE7D64ef9", "to": "0x4b6aB5F819A515382B0dEB6935D793817bB4af28", "status": 1, "selector": "0x37ffde05"}]
+
+[matrix] identical scan on every ledger, watching bankB_priv AND pub_recip
+A {"bankB_priv": {"log_hits": 0, "raw_hits": 3}, "pub_recip": {"log_hits": 0, "raw_hits": 1}, "bankB_priv_attempt1": {"log_hits": 0, "raw_hits": 3}} lookups found: 4 txs scanned: 214
+B {"bankB_priv": {"log_hits": 3, "raw_hits": 6}, "pub_recip": {"log_hits": 0, "raw_hits": 0}, "bankB_priv_attempt1": {"log_hits": 3, "raw_hits": 6}} lookups found: 0 txs scanned: 207
+C {"bankB_priv": {"log_hits": 0, "raw_hits": 0}, "pub_recip": {"log_hits": 0, "raw_hits": 0}, "bankB_priv_attempt1": {"log_hits": 0, "raw_hits": 0}} lookups found: 0 txs scanned: 195
+PUB {"bankB_priv": {"log_hits": 0, "raw_hits": 0}, "pub_recip": {"log_hits": 1, "raw_hits": 1}, "bankB_priv_attempt1": {"log_hits": 0, "raw_hits": 0}} lookups found: 0 txs scanned: 165
+PNH {"bankB_priv": {"log_hits": 0, "raw_hits": 0}, "pub_recip": {"log_hits": 0, "raw_hits": 0}, "bankB_priv_attempt1": {"log_hits": 0, "raw_hits": 0}} lookups found: 0 txs scanned: 18
+balances {"A": {"operator_balance": 86961, "totalSupply": 175474, "bankB_priv_balance": 0, "pub_recip_balance": 0}, "B": {"mirror": "0x4878638dF091A638e0dF0E5D59E73F639f76499C", "bankB_priv_balance": 412263, "totalSupply": 824526, "pub_recip_balance": 0}, "C": {"mirror": "0x0000000000000000000000000000000000000000", "bankB_priv_balance": null, "totalSupply": null, "code_at_B_mirror_addr": 0}, "PUB": {"mirror": "0xC7be7CE8A2D22538DC8a942a08fDd02c2b6F4812", "pub_recip_balance": 88513, "totalSupply": 88513, "bankB_priv_balance": 0, "operator_balance": 0, "code_at_B_mirror_addr": 0}}
+auditor sees {"bankB_priv": true, "pub_recip": false, "leg1_tx_hashes_found": 0, "leg2_tx_hash_found": false, "transactions_total": 6}
+{"data": [{"resourceId": "290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563", "name": "SPYB_Pass2Bridge", "symbol": "SPYB", "metadataURL": "", "decimals": 18, "issuerId": "12345", "status": "active", "ercStandard": "erc20", "totalSupply": "1000000", "circulatingSupply": [{"participantId": "12345", "balance": "175474"}, {"participantId": "12346", "balance": "824526"}], "frozenChainIds": [], "createdAt": "2026-12-12T05:48:55Z", "updatedAt": "2026-12-12T05:49:22Z"}], "total": 1, "limit": 10, "page": 1}
+conservation {"minted_on_A": 1000000, "A_operator_left": 86961, "A_totalSupply": 175474, "B_mirror_totalSupply": 824526, "PUB_mirror_totalSupply": 88513, "expected_B": 824526, "expected_PUB": 88513, "A_left_plus_B_plus_PUB": 1000000, "conserved": true, "PUB_supply_is_exactly_bridged_amount": true, "B_supply_is_exactly_private_amount": true}
+
+MATRIX {
+  "A_12345": {
+    "private_leg_txs_found": 3,
+    "bridge_tx_found": true,
+    "hits_bankB_priv": 3,
+    "hits_pub_recip": 1
+  },
+  "B_12346": {
+    "bankB_priv_balance": 412263,
+    "hits_bankB_priv": 9,
+    "hits_pub_recip": 0,
+    "bridge_tx_found": false
+  },
+  "C_12347": {
+    "tx_lookups_found": 0,
+    "hits_bankB_priv": 0,
+    "hits_pub_recip": 0,
+    "bankB_priv_balance": null,
+    "txs_scanned": 195
+  },
+  "PUB_7331": {
+    "mirror_totalSupply": 88513,
+    "pub_recip_balance": 88513,
+    "hits_bankB_priv": 0,
+    "hits_pub_recip_positive_control": 2,
+    "private_leg_tx_lookups_found": 0,
+    "amount_word_hits_priv_amount": 0,
+    "B_mirror_code_on_PUB": 0,
+    "txs_scanned": 165
+  },
+  "PNH_1337": {
+    "hits_bankB_priv_plaintext": 0,
+    "hits_pub_recip_plaintext": 0,
+    "txs_in_window": 18
+  },
+  "AUDITOR_999": {
+    "bankB_priv": true,
+    "pub_recip": false,
+    "leg1_tx_hashes_found": 0,
+    "leg2_tx_hash_found": false,
+    "transactions_total": 6
+  },
+  "attempt1_bankB_priv_hits": {
+    "A": 3,
+    "B": 9,
+    "C": 0,
+    "PUB": 0,
+    "PNH": 0
+  }
+}
+sha256 c116d47787bf83cbcef7441e45e093521d7b96601b5c271fc1bd9696bd75363b
+
+### relayer / pubrelayer ERROR counts after run
+relayer-a errors: 0
+relayer-b errors: 0
+relayer-c errors: 0
+pubrelayer-a errors: 0
+pubrelayer-b errors: 0
+pubrelayer-c errors: 0
+
+### pubrelayer-a bridge lines
+05:44:46 2026-12-12 app/public-relayer/cmd/run/run.go:182 INFO Public relayer service starting... | 
+05:44:46 2026-12-12 app/public-relayer/app/public-relayer.go:125 INFO Starting Health Check | 
+05:44:46 2026-12-12 app/public-relayer/app/public-relayer.go:130 INFO Starting Public Listener... | 
+05:44:46 2026-12-12 app/public-relayer/app/public-relayer.go:135 INFO Starting Private Listener... | 
+05:44:46 2026-12-12 app/public-relayer/app/public-relayer.go:140 INFO Starting Public Generator Service... | 
+05:44:46 2026-12-12 app/public-relayer/app/public-relayer.go:145 INFO Starting Private Generator Service... | 
+05:44:46 2026-12-12 app/public-relayer/app/public-relayer.go:150 INFO Starting Deployer Service... | 
+05:44:46 2026-12-12 app/public-relayer/app/public-relayer.go:155 INFO Starting publicchain Result Router... | 
+05:44:46 2026-12-12 app/public-relayer/app/public-relayer.go:160 INFO Starting privatechain Result Router... | 
+05:44:46 2026-12-12 app/resultrouter/router.go:93 INFO resultrouter started |  identity="publicchain" 
+05:50:11 2026-12-12 app/public-relayer/service/deployer.go:140 INFO Successfully deployed token |  name="SPYB_Pass2Bridge" 
+05:50:13 2026-12-12 app/public-relayer/service/deployer.go:171 INFO Successfully granted AUTHORIZED_SENDER to token |  name="SPYB_Pass2Bridge"  publicAddress="0xC7be7CE8A2D22538DC8a942a08fDd02c2b6F4812" 
+06:03:24 2026-12-12 app/public-relayer/handler/handler.go:114 INFO Pushed messages to queue |  COUNT=1 
+06:03:25 2026-12-12 app/public-relayer/service/generator.go:165 INFO Successfully published a batch of forward messages |  count=1 
+06:03:28 2026-12-12 app/public-relayer/service/generator.go:254 INFO Received results for forward messages |  successful=1  failed=0 
+
+### Auditor API raw: /audit/tokens
+{"data":[{"resourceId":"290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563","name":"SPYB_Pass2Bridge","symbol":"SPYB","metadataURL":"","decimals":18,"issuerId":"12345","status":"active","ercStandard":"erc20","totalSupply":"1000000","circulatingSupply":[{"participantId":"12345","balance":"175474"},{"participantId":"12346","balance":"824526"}],"frozenChainIds":[],"createdAt":"2026-12-12T05:48:55Z","updatedAt":"2026-12-12T05:49:22Z"}],"total":1,"limit":10,"page":1}
+### /audit/transactions
+{"data":[{"type":"ATOMIC","id":"b7f946f875b0801ce31cd56237d102064742854d23a8a4a7dbee573e5d6aca40","idType":"message_id","createdAt":"2026-12-12 06:03:05.727001 +0000 UTC","sourceChainId":"12345","sourceAddress":"0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"},{"type":"ATOMIC","id":"872e35ca93c481439736e9c21b225cc657453f032ccf3e56d0d27e9d8f98ad78","idType":"message_id","createdAt":"2026-12-12 06:02:53.727024 +0000 UTC","sourceChainId":"12345","sourceAddress":"0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"},{"type":"ATOMIC","id":"2c9ff7e68a4d323273a5b78d6bc735b5fc1b58f820efe8c874d17566099a06d8","idType":"message_id","createdAt":"2026-12-12 06:02:41.727782 +0000 UTC","sourceChainId":"12345","sourceAddress":"0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"},{"type":"ATOMIC","id":"03b08d865990537e23b67f08b5f6dad158295d68b5db3aeda2b708cdbab0df06","idType":"message_id","createdAt":"2026-12-12 05:54:38.729411 +0000 UTC","sourceChainId":"12345","sourceAddress":"0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"},{"type":"ATOMIC","id":"c89c4757261e697398c2226d417078b5fd69c5d58b47cbb22556f0412d8f3440","idType":"message_id","createdAt":"2026-12-12 05:54:26.728283 +0000 UTC","sourceChainId":"12345","sourceAddress":"0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"},{"type":"ATOMIC","id":"3537a377fcbb727770e2a54ee0663ee0ef56740682af91cd58bb15a602f40f02","idType":"message_id","createdAt":"2026-12-12 05:54:16.730124 +0000 UTC","sourceChainId":"12345","sourceAddress":"0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"}],"total":6,"limit":20,"page":1}
+
+$ docker ps (end)
+NAMES                         STATUS
+stack-pubrelayer-a-1          Up 19 minutes
+stack-pubrelayer-c-1          Up 19 minutes
+stack-pubrelayer-b-1          Up 19 minutes
+stack-audit-explorer-1        Up 19 minutes
+stack-relayer-a-1             Up 19 minutes
+stack-relayer-b-1             Up 19 minutes
+stack-relayer-c-1             Up 19 minutes
+stack-governance-api-1        Up 17 minutes
+stack-governance-listener-1   Up 17 minutes
+stack-governance-flagger-1    Up 17 minutes
+stack-kos-c-1                 Up 19 minutes
+stack-kos-b-1                 Up 19 minutes
+stack-kos-a-1                 Up 19 minutes
+stack-contracts-1             Up 23 minutes (healthy)
+stack-nats-1                  Up 23 minutes (healthy)
+stack-privacy-node-c-1        Up 23 minutes (healthy)
+stack-privacy-node-a-1        Up 23 minutes (healthy)
+stack-public-chain-1          Up 23 minutes (healthy)
+stack-privacy-node-b-1        Up 23 minutes (healthy)
+stack-postgres-1              Up 23 minutes (healthy)
+stack-proofs-api-1            Up 23 minutes (healthy)
+stack-private-network-hub-1   Up 23 minutes (healthy)

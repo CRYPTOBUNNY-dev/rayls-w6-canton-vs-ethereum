@@ -1,0 +1,341 @@
+{
+  "rpc": "https://mainnet-rpc.rayls.com",
+  "explorer_api": "https://explorer.rayls.com/api/v2",
+  "started_utc": "2026-12-12T03:08:24Z",
+  "chainId": 72957,
+  "client_version": "1.5.3 (6611b476d571e09b10b7e580a82e218cd68696b0)",
+  "pinned_block": 16285255,
+  "explorer_stats": {
+    "total_blocks": "16284059",
+    "total_transactions": "402724",
+    "total_addresses": "2459",
+    "transactions_today": "1211",
+    "average_block_time": 1263.0,
+    "gas_prices": {
+      "slow": 59.04,
+      "average": 60.48,
+      "fast": 60.48
+    }
+  },
+  "gated_token": {
+    "address": "0x870c2c4cfAf895f55163385813164E5808AE7029",
+    "name": "TokenOne TIDC02",
+    "symbol": "TKONE02",
+    "decimals": 18,
+    "asset": "0xa069d3798feab32994ac5d98a9f011da6024f334",
+    "totalSupply": 254360.09739941874,
+    "paused": false,
+    "compliance_proxy": "0x7aa92401df4c0f52e744bb5c9d96caf5ab07d026",
+    "compliance_implementation": "0x539381daa5012b8e8cf91b79cd21865020cb7518",
+    "compliance_impl_verified": {
+      "name": "ComplianceModuleV2",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "verified_at": "2026-11-20T12:40:18.872784Z",
+      "is_verified": true
+    },
+    "vault_verified": {
+      "name": "RwaVaultV3",
+      "compiler": "v0.8.24+commit.e11b9ed9",
+      "verified_at": "2026-11-07T12:29:38.986029Z"
+    }
+  },
+  "role_holders": {
+    "vault": {
+      "creation_block": 14026999,
+      "scanned_to": 16285255,
+      "log_events": 0,
+      "live_holders": {}
+    },
+    "compliance_proxy": {
+      "creation_block": 10289277,
+      "scanned_to": 16285255,
+      "log_events": 0,
+      "live_holders": {}
+    },
+    "direct_hasRole_checks": {
+      "vault": {
+        "DEFAULT_ADMIN_ROLE": [
+          {
+            "account": "0x14f918B1739E325ef588b725F1EE63c6215DB335",
+            "label": "deployer_and_constructor_admin_oracle_enforcer",
+            "is_contract": false
+          }
+        ],
+        "MANAGER_ROLE": [
+          {
+            "account": "0xc2ffea55357abe49c5ad4d7e8241f033ff4cc342",
+            "label": "constructor_manager",
+            "is_contract": true
+          }
+        ],
+        "ENFORCER_ROLE": [
+          {
+            "account": "0x14f918B1739E325ef588b725F1EE63c6215DB335",
+            "label": "deployer_and_constructor_admin_oracle_enforcer",
+            "is_contract": false
+          }
+        ],
+        "ORACLE_ROLE": [
+          {
+            "account": "0x14f918B1739E325ef588b725F1EE63c6215DB335",
+            "label": "deployer_and_constructor_admin_oracle_enforcer",
+            "is_contract": false
+          }
+        ],
+        "PAUSER_ROLE": [
+          {
+            "account": "0x14f918B1739E325ef588b725F1EE63c6215DB335",
+            "label": "deployer_and_constructor_admin_oracle_enforcer",
+            "is_contract": false
+          }
+        ]
+      },
+      "compliance_proxy": {
+        "DEFAULT_ADMIN_ROLE": [
+          {
+            "account": "0x14f918B1739E325ef588b725F1EE63c6215DB335",
+            "label": "deployer_and_constructor_admin_oracle_enforcer",
+            "is_contract": false
+          }
+        ],
+        "MANAGER_ROLE": [
+          {
+            "account": "0x14f918B1739E325ef588b725F1EE63c6215DB335",
+            "label": "deployer_and_constructor_admin_oracle_enforcer",
+            "is_contract": false
+          }
+        ],
+        "UPGRADER_ROLE": [
+          {
+            "account": "0x14f918B1739E325ef588b725F1EE63c6215DB335",
+            "label": "deployer_and_constructor_admin_oracle_enforcer",
+            "is_contract": false
+          }
+        ]
+      }
+    },
+    "candidates_tested": {
+      "deployer_and_constructor_admin_oracle_enforcer": "0x14f918B1739E325ef588b725F1EE63c6215DB335",
+      "constructor_manager": "0xc2ffea55357abe49c5ad4d7e8241f033ff4cc342"
+    }
+  },
+  "gate_test": {
+    "wallets": {
+      "pre_gate_holder": "0xa54f6ac333dC33EE1F315B758FF0508C756F66e0",
+      "attested_1": "0xE6dfEdc5425EC7F61Af5D334EdDb990581037913",
+      "attested_2": "0x94bD10D7f58d02a4f01b9D45C52f1335df7A7892"
+    },
+    "eligibility": {
+      "pre_gate_holder": {
+        "vault_canSend": false,
+        "vault_canReceive": false,
+        "module_isKycApproved_global_flag": false,
+        "balance": 11068130398872492,
+        "is_contract": false
+      },
+      "attested_1": {
+        "vault_canSend": true,
+        "vault_canReceive": true,
+        "module_isKycApproved_global_flag": false,
+        "balance": 10000000000000000000,
+        "is_contract": false
+      },
+      "attested_2": {
+        "vault_canSend": true,
+        "vault_canReceive": true,
+        "module_isKycApproved_global_flag": false,
+        "balance": 254350086331288333549291,
+        "is_contract": true
+      }
+    },
+    "blocked_case": {
+      "desc": "pre-gate holder -> attested wallet",
+      "canTransfer": false,
+      "eth_call_transfer": {
+        "reverted": true,
+        "detail": "execution reverted",
+        "data": "0x0522e404000000000000000000000000a54f6ac333dc33ee1f315b758ff0508c756f66e0000000000000000000000000e6dfedc5425ec7f61af5d334eddb99058103791300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+      }
+    },
+    "blocked_case_reverse": {
+      "desc": "attested wallet -> pre-gate holder",
+      "canTransfer": false,
+      "eth_call_transfer": {
+        "reverted": true,
+        "detail": "execution reverted",
+        "data": "0x0522e404000000000000000000000000e6dfedc5425ec7f61af5d334eddb990581037913000000000000000000000000a54f6ac333dc33ee1f315b758ff0508c756f66e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+      }
+    },
+    "passing_control": {
+      "desc": "attested -> attested",
+      "canTransfer": true,
+      "eth_call_transfer": {
+        "reverted": false,
+        "detail": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    },
+    "CannotTransfer_selector": "0x0522e404",
+    "passing_transfer_gas_estimate": 73274
+  },
+  "observer_view_public_chain": {
+    "holders_listed_by_explorer": 3,
+    "balances_public": true,
+    "note": "Public Chain is a public EVM: holders and balances of TKONE02 are readable by anyone, like on Ethereum. Shielding is a Private Network / Enygma feature, not a Public Chain feature."
+  },
+  "liquidity": {
+    "algebra_factory": "0x10253594a832f967994b44f33411940533302acb",
+    "tkone02_pools": {
+      "TKONE02/USDr": "0x0000000000000000000000000000000000000000",
+      "TKONE02/USDC.e": "0x0000000000000000000000000000000000000000",
+      "TKONE02/BRL1.p": "0x0000000000000000000000000000000000000000",
+      "TKONE02/RLS": "0x0000000000000000000000000000000000000000"
+    },
+    "vault_redemption_side": {
+      "asset": "0xa069d3798feab32994ac5d98a9f011da6024f334",
+      "asset_symbol": "BRL1.p",
+      "totalAssets": 257701.35961311846
+    },
+    "tkone02_has_any_pool": false,
+    "general_pools": {
+      "USDr/RLS": {
+        "pool": "0x9af549f76db545b77feb12e477fe9313a6d28dde",
+        "liquidity": 3200757794742380022
+      }
+    },
+    "deepest_general_pool": {
+      "address": "0x9af549f76db545b77feb12e477fe9313a6d28dde",
+      "token0": {
+        "token": "0x0000000000000000000000000000000000000400",
+        "symbol": "USDr",
+        "balance": 0.15101092402
+      },
+      "token1": {
+        "token": "0x07e17e17e17e17e17e17e17e17e17e17e17e17ea",
+        "symbol": "RLS",
+        "balance": 0.08424958037160113
+      },
+      "liquidity": 3200757794742380022
+    },
+    "note": "TKONE02 is a gated RWA vault share: it is redeemed against its asset through the vault, not traded on an open AMM. General EVM liquidity (Algebra pools, SwapRouter) exists on the same chain."
+  },
+  "finality_cost": {
+    "samples": [
+      {
+        "utc": "2026-12-12T03:08:51Z",
+        "latest": 16285275,
+        "finalized": 16285275,
+        "gap_blocks": 0,
+        "gap_seconds": 0,
+        "baseFee_gwei": 48.0
+      },
+      {
+        "utc": "2026-12-12T03:08:54Z",
+        "latest": 16285277,
+        "finalized": 16285277,
+        "gap_blocks": 0,
+        "gap_seconds": 0,
+        "baseFee_gwei": 48.0
+      },
+      {
+        "utc": "2026-12-12T03:08:57Z",
+        "latest": 16285279,
+        "finalized": 16285279,
+        "gap_blocks": 0,
+        "gap_seconds": 0,
+        "baseFee_gwei": 48.0
+      },
+      {
+        "utc": "2026-12-12T03:08:59Z",
+        "latest": 16285281,
+        "finalized": 16285282,
+        "gap_blocks": -1,
+        "gap_seconds": -2,
+        "baseFee_gwei": 48.0
+      },
+      {
+        "utc": "2026-12-12T03:09:02Z",
+        "latest": 16285284,
+        "finalized": 16285284,
+        "gap_blocks": 0,
+        "gap_seconds": 0,
+        "baseFee_gwei": 48.0
+      },
+      {
+        "utc": "2026-12-12T03:09:05Z",
+        "latest": 16285286,
+        "finalized": 16285286,
+        "gap_blocks": 0,
+        "gap_seconds": 0,
+        "baseFee_gwei": 48.0
+      },
+      {
+        "utc": "2026-12-12T03:09:07Z",
+        "latest": 16285288,
+        "finalized": 16285288,
+        "gap_blocks": 0,
+        "gap_seconds": 0,
+        "baseFee_gwei": 48.0
+      },
+      {
+        "utc": "2026-12-12T03:09:10Z",
+        "latest": 16285290,
+        "finalized": 16285290,
+        "gap_blocks": 0,
+        "gap_seconds": 0,
+        "baseFee_gwei": 48.0
+      },
+      {
+        "utc": "2026-12-12T03:09:13Z",
+        "latest": 16285292,
+        "finalized": 16285292,
+        "gap_blocks": 0,
+        "gap_seconds": 0,
+        "baseFee_gwei": 48.0
+      },
+      {
+        "utc": "2026-12-12T03:09:16Z",
+        "latest": 16285294,
+        "finalized": 16285294,
+        "gap_blocks": 0,
+        "gap_seconds": 0,
+        "baseFee_gwei": 48.0
+      }
+    ],
+    "median_gap_blocks": 0,
+    "max_gap_blocks": 0,
+    "avg_block_time_s_last20": 1.3,
+    "gasPrice_gwei": 48.0,
+    "gas_token": "USDr (USD-denominated native gas token)",
+    "native_transfer_gas": 21000,
+    "native_transfer_fee_usdr": 0.001008,
+    "tkone02_transfer_gas_estimate": 73274,
+    "tkone02_transfer_fee_usdr": 0.003517152
+  },
+  "product_status": {
+    "Rayls Public Chain": {
+      "status": "mainnet live (measured above, chainId 72957)",
+      "visibility": "public EVM: balances and transfers readable by anyone",
+      "source": "https://docs.rayls.com/docs/a-warm-intro-do-rayls-public-chain"
+    },
+    "Rayls Private Network / Enygma Sovereign": {
+      "status": "live (per Rayls docs and Rayls Rail guidance)",
+      "visibility": "per-institution private EVM ledgers; shielded from the public, not from the auditor",
+      "source": "https://docs.rayls.com/docs/connecting-rayls-sovereign-to-the-public-chain",
+      "measured_here": false
+    },
+    "Enygma Public": {
+      "status": "testnet pilot",
+      "visibility": "shielded payments on the public chain, auditor view",
+      "source": "https://www.rayls.com/blog/rayls-enygma-public-testnet-pilot",
+      "measured_here": false
+    },
+    "BN254_note": "Enygma's zero-knowledge proofs use the BN254 curve. In Dec 2026 an Ethereum Foundation advisory flagged BN254's security margin; Rayls added editor's notes to its Enygma posts. Enygma is not described as post-quantum here. Nothing in this check depends on BN254."
+  },
+  "what_this_does_not_prove": [
+    "KYC quality or who stands behind a wallet (eligibility here is the per-asset allowlist enforced by canTransfer)",
+    "legal/regulatory compliance of the issuer",
+    "anything about Private Network / Enygma confidentiality (not measured here)",
+    "liquidity depth or price of any token"
+  ],
+  "finished_utc": "2026-12-12T03:09:20Z"
+}

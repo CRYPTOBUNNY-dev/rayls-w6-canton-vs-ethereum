@@ -1,0 +1,116 @@
+### Rayls Private Network run - 2026-12-12T05:09:30Z (UTC)
+### host: 4 vCPU, 15Gi RAM
+### rayls CLI: Rayls CLI v2.1.0
+Commit: b6d190c
+Docker version 29.9.2-2, build a82e528901260c8df6073311379eac65f92db204
+Docker Compose version v5.6.1
+
+$ docker ps
+NAMES                         IMAGE                                                                 STATUS                    PORTS
+stack-pubrelayer-b-1          public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest            Up 12 minutes             127.0.0.1:4051->4051/tcp, 127.0.0.1:9051->9000/tcp
+stack-pubrelayer-c-1          public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest            Up 12 minutes             127.0.0.1:4052->4052/tcp, 127.0.0.1:9052->9000/tcp
+stack-pubrelayer-a-1          public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest            Up 12 minutes             127.0.0.1:4050->4050/tcp, 127.0.0.1:9050->9000/tcp
+stack-audit-explorer-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer:latest        Up 12 minutes             127.0.0.1:8181->80/tcp
+stack-relayer-b-1             public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest               Up 12 minutes             127.0.0.1:4011->4011/tcp, 127.0.0.1:9001->9001/tcp
+stack-relayer-c-1             public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest               Up 12 minutes             127.0.0.1:4012->4012/tcp, 127.0.0.1:9002->9002/tcp
+stack-relayer-a-1             public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest               Up 12 minutes             127.0.0.1:4010->4010/tcp, 127.0.0.1:9000->9000/tcp
+stack-governance-flagger-1    public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger:latest    Up 3 minutes              127.0.0.1:4032->4032/tcp, 127.0.0.1:9102->8082/tcp
+stack-governance-listener-1   public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener:latest   Up 3 minutes              127.0.0.1:4031->4031/tcp, 127.0.0.1:9101->8081/tcp
+stack-governance-api-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api:latest        Up 3 minutes              127.0.0.1:4030->4030/tcp, 127.0.0.1:9100->8080/tcp
+stack-kos-b-1                 public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest                   Up 12 minutes             127.0.0.1:4001->4001/tcp, 127.0.0.1:8081->8080/tcp, 127.0.0.1:8091->8090/tcp
+stack-kos-c-1                 public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest                   Up 12 minutes             127.0.0.1:4002->4002/tcp, 127.0.0.1:8082->8080/tcp, 127.0.0.1:8092->8090/tcp
+stack-kos-a-1                 public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest                   Up 12 minutes             127.0.0.1:4000->4000/tcp, 127.0.0.1:8080->8080/tcp, 127.0.0.1:8090->8090/tcp
+stack-contracts-1             public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest             Up 16 minutes (healthy)   127.0.0.1:7000->7000/tcp
+stack-nats-1                  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats:latest                  Up 16 minutes (healthy)   127.0.0.1:4222->4222/tcp, 127.0.0.1:8222->8222/tcp, 6222/tcp
+stack-privacy-node-c-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest          Up 17 minutes (healthy)   127.0.0.1:8547->8547/tcp
+stack-public-chain-1          public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest          Up 17 minutes (healthy)   127.0.0.1:8845->8845/tcp
+stack-privacy-node-b-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest          Up 17 minutes (healthy)   127.0.0.1:8546->8546/tcp
+stack-privacy-node-a-1        public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest          Up 17 minutes (healthy)   127.0.0.1:8545->8545/tcp
+stack-postgres-1              postgres:17.3-bookworm                                                Up 17 minutes (healthy)   127.0.0.1:5432->5432/tcp
+stack-proofs-api-1            public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api:latest             Up 17 minutes (healthy)   127.0.0.1:3003->3003/tcp
+stack-private-network-hub-1   public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub:latest   Up 17 minutes (healthy)   8545-8547/tcp, 8550-8551/tcp, 127.0.0.1:3445->3445/tcp, 30303/tcp
+
+### image digests
+postgres:17.3-bookworm  postgres@sha256:0321e2252ebfeecb8bc1a899755084d29bce872953e1a5a3e25ec0860b739098 created=2025-02-16T19:03:06Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer@sha256:115a157b7b2d1d6195fc15ef7b0d73a3e76aed4cd235cf038f5d5a9bad6c96f3 created=2026-07-29T10:56:03.417180338Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts@sha256:2d11c35434cbea4e5ae606c04f91fbe7518b71c5c65973a429d466291a3b879d created=2026-08-21T14:50:22.94556938Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api@sha256:07a2d4484be2a196350eec2c52680667007e6badf8ace9697245705b8c4335bf created=2026-08-21T12:41:15.346723172Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger@sha256:4a931ab33c06b8967097184d9ac7317c5bea44578d5c4248e150a0b838b31d04 created=2026-08-21T12:45:52.483355091Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener@sha256:b855e0444f45281581d79ff19b4a2bf102f0054dabc26a293c2b3fc20c16faf6 created=2026-08-21T12:44:05.057772Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos@sha256:52734b37fa920f29323b96b779cbb39866b85fbdd0ea70a30b2107c16109da5e created=2026-08-21T12:26:12.40034588Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats@sha256:c534333e55890d0c70882bd4092ddb0ece95c3910a285d0b23baf7eb5c9486ba created=2026-07-30T11:46:42.159469967Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl@sha256:375b0f88a3bdcdcaeed130b369c8f5ab618a737ddbb4525693b95c7440d8f1e6 created=2026-07-18T09:13:04.979611301Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub@sha256:a5c7253880470f56a68803ea7c3836d374e8997a8b1baf88253fc9039ad4c953 created=2026-07-30T11:52:59.535066627Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api@sha256:794e6742ac61aa080b202dbc8ebe85e8ed92f62f95ded1c5ae39ff005d93f29a created=2026-08-21T13:04:38.865573584Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer@sha256:cffacd4e5f6ff12716575c6a59716bd78abcac3b7d648d3f4114ae41df075dc4 created=2026-08-21T12:29:26.146607136Z
+public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest  public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer@sha256:5dce19f7ee2b111d2e684b4893987c1adddb7fa1df210822d94246fe1f751149 created=2026-08-21T12:38:47.323731923Z
+
+### chain ids / heads
+port 8545 chainId=12345 head=1757
+port 8546 chainId=12346 head=1743
+port 8547 chainId=12347 head=1788
+port 3445 chainId=1337 head=1017
+port 8845 chainId=7331 head=1783
+
+### setup tx (official hardhat tasks, earlier in session): first teleportAtomic A->B 100 units = 0xaf13ee4d477d4c267f8592103384fc520db0dd8a641bcb7aadfb2c35e30483a6
+
+$ python3 run_private_network_test.py ...
+Bank A sender (operator): 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Bank B recipient (fresh): 0x9955010F9ADC7A1Ba23e09b2C62753aA8c7f3029
+Competitor C recipient (fresh, used only in passing control): 0x751F10303d8A166F29fFFa96F40e6d948C88ECbb
+
+[a] Bank A -> Bank B teleportAtomic (42 units)
+{"tx_hash": "0xda9b41873180cd664ce65eb32aa7193b980d63376d1fcdd543c58b44e8690fd4", "status": 1, "block": 1761, "gas_used": 273917, "latency_A_receipt_s": 0.632, "latency_end_to_end_B_balance_s": 12.107, "mirror_token_on_B": "0x4878638dF091A638e0dF0E5D59E73F639f76499C", "bankB_balance_on_B": 42}
+Traceback (most recent call last):
+  File "/home/codespace/stack/run_private_network_test.py", line 177, in <module>
+    RESULT["a_pnh_window"] = pnh_window(s["pnh_block_at_submit"], pnh_end, [bankB_user], [42])
+                             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/codespace/stack/run_private_network_test.py", line 150, in pnh_window
+    b = w.eth.get_block(n, full_transactions=True)
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/web3/eth/eth.py", line 404, in get_block
+    return self._get_block(block_identifier, full_transactions)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/web3/module.py", line 106, in caller
+    result = w3.manager.request_blocking(
+        method_str, params, error_formatters, null_result_formatters
+    )
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/web3/manager.py", line 225, in request_blocking
+    response = self._make_request(method, params)
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/web3/manager.py", line 156, in _make_request
+    return request_func(method, params)
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/web3/middleware/base.py", line 53, in middleware
+    return self.response_processor(method, make_request(method, params))
+                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/web3/middleware/base.py", line 53, in middleware
+    return self.response_processor(method, make_request(method, params))
+                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/web3/middleware/base.py", line 53, in middleware
+    return self.response_processor(method, make_request(method, params))
+                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  [Previous line repeated 1 more time]
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/web3/middleware/formatting.py", line 172, in response_processor
+    return _apply_response_formatters(
+        method,
+    ...<2 lines>...
+        response,
+    )
+  File "cytoolz/functoolz.pyx", line 295, in cytoolz.functoolz.curry.__call__
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/web3/middleware/formatting.py", line 84, in _apply_response_formatters
+    return _format_response("result", result_formatters[method])
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/web3/middleware/formatting.py", line 75, in _format_response
+    response, response_type, method_response_formatter(appropriate_response)
+                             ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "cytoolz/functoolz.pyx", line 295, in cytoolz.functoolz.curry.__call__
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/eth_utils/applicators.py", line 87, in apply_formatter_if
+    return formatter(value)
+  File "cytoolz/functoolz.pyx", line 295, in cytoolz.functoolz.curry.__call__
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/eth_utils/functional.py", line 49, in inner
+    return callback(fn(*args, **kwargs))
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/eth_utils/applicators.py", line 115, in apply_formatters_to_dict
+    yield key, formatters[key](item)
+               ~~~~~~~~~~~~~~~^^^^^^
+  File "/home/codespace/.python/current/lib/python3.14/site-packages/web3/middleware/validation.py", line 73, in _check_extradata_length
+    raise ExtraDataLengthError(
+    ...<5 lines>...
+    )
+web3.exceptions.ExtraDataLengthError: The field extraData is 97 bytes, but should be 32. It is quite likely that you are connected to a POA chain. Refer to http://web3py.readthedocs.io/en/stable/middleware.html#proof-of-authority for more details. The full extraData is: HexBytes('0x00000000000000000000000000000000000000000000000000000000000000001ddcbd871b702fe28e0918a74fe6f302d47d726855d91e52ed4a7faad9d40fd97ce2dd2b6cfa2a4780a054cd45e92ec01ed3ea9e4a5aeb07f6c4db95e88c15b600')

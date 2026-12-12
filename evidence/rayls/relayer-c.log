@@ -1,0 +1,309 @@
+04:57:10 2026-12-12 app/private-relayer/cmd/run/run.go:97 INFO Running database migrations | 
+04:57:11 2026-12-12 app/private-relayer/cmd/run/run.go:149 INFO Starting healthcheck | 
+04:58:14 2026-12-12 app/private-relayer/cmd/run/run.go:229 INFO Starting header proof service... | 
+04:58:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1  Ending=51 
+04:58:14 2026-12-12 app/private-relayer/cmd/run/run.go:307 INFO Source private relayer service starting... | 
+04:58:14 2026-12-12 app/private-relayer/source/app/relayer.go:174 INFO Starting Private Node Listener... | 
+04:58:14 2026-12-12 app/private-relayer/source/app/relayer.go:179 INFO Starting Endpoint Log Parser... | 
+04:58:14 2026-12-12 app/private-relayer/source/app/relayer.go:184 INFO Starting Cross Chain Service... | 
+04:58:14 2026-12-12 app/private-relayer/source/app/relayer.go:189 INFO Starting Private Hub Service... | 
+04:58:14 2026-12-12 app/private-relayer/source/app/relayer.go:194 INFO Starting Enygma Log Parser... | 
+04:58:14 2026-12-12 app/private-relayer/source/app/relayer.go:199 INFO Starting Enygma Orchestrator... | 
+04:58:14 2026-12-12 app/private-relayer/source/app/relayer.go:204 INFO Starting Dvp Orchestrator... | 
+04:58:14 2026-12-12 app/private-relayer/source/app/relayer.go:209 INFO Starting Atomic EarlyRevert Poller... | 
+04:58:14 2026-12-12 app/private-relayer/source/app/relayer.go:214 INFO Starting Atomic Expired Poller... | 
+04:58:14 2026-12-12 app/private-relayer/source/app/relayer.go:219 INFO Starting Atomic Source Finalization Poller... | 
+04:58:14 2026-12-12 app/private-relayer/source/service/crosschain.go:102 INFO CrossChainService started |  chain_id="12347" 
+04:58:14 2026-12-12 app/private-relayer/source/service/dvp.go:84 INFO DvpOrchestrator started | 
+04:58:14 2026-12-12 app/private-relayer/shared/service/privatehub.go:67 INFO PrivateHubService started |  endpoint="0xc6e7DF5E7b4f2A278906862b61205850344D4e7d" 
+04:58:14 2026-12-12 app/private-relayer/source/logrouter/logrouter.go:84 INFO Pushed logs to endpoint queue |  count=4 
+04:58:14 2026-12-12 app/private-relayer/source/service/enygma.go:119 INFO EnygmaOrchestrator started | 
+04:58:14 2026-12-12 app/private-relayer/source/logrouter/logrouter.go:84 INFO Pushed logs to endpoint queue |  count=4 
+04:58:14 2026-12-12 app/private-relayer/source/logrouter/logrouter.go:84 INFO Pushed logs to endpoint queue |  count=4 
+04:58:14 2026-12-12 app/private-relayer/source/logrouter/logrouter.go:84 INFO Pushed logs to endpoint queue |  count=4 
+04:58:15 2026-12-12 app/private-relayer/cmd/run/run.go:337 INFO Starting Private Node Result Router... | 
+04:58:15 2026-12-12 app/private-relayer/cmd/run/run.go:327 INFO Dest private relayer service starting... | 
+04:58:15 2026-12-12 app/private-relayer/dest/app/relayer.go:191 INFO Starting Private Hub Listener (listening to source messages)... | 
+04:58:15 2026-12-12 app/private-relayer/dest/app/relayer.go:198 INFO Starting Endpoint Log Parser... | 
+04:58:15 2026-12-12 app/private-relayer/dest/app/relayer.go:203 INFO Starting Enygma Teleport Log Parser... | 
+04:58:15 2026-12-12 app/private-relayer/dest/app/relayer.go:208 INFO Starting Teleport Log Parser (Cross-Chain)... | 
+04:58:15 2026-12-12 app/private-relayer/dest/app/relayer.go:213 INFO Starting Dvp Teleport Log Parser... | 
+04:58:15 2026-12-12 app/private-relayer/dest/app/relayer.go:218 INFO Starting Audit Manager Log Parser... | 
+04:58:15 2026-12-12 app/private-relayer/dest/app/relayer.go:223 INFO Starting PrivateHub Service... | 
+04:58:15 2026-12-12 app/private-relayer/dest/app/relayer.go:228 INFO Starting Cross Chain Service... | 
+04:58:15 2026-12-12 app/private-relayer/dest/app/relayer.go:233 INFO Starting Enygma Orchestrator... | 
+04:58:15 2026-12-12 app/private-relayer/cmd/run/run.go:344 INFO Starting Private Hub Result Router... | 
+04:58:15 2026-12-12 app/resultrouter/router.go:93 INFO resultrouter started |  identity="privatenode" 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:69 INFO EndpointLogParser started | 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/dvp.go:113 INFO DvpTeleportParser started | 
+04:58:15 2026-12-12 app/private-relayer/dest/app/relayer.go:238 INFO Starting Enygma Sync Service... | 
+04:58:15 2026-12-12 app/private-relayer/dest/app/relayer.go:243 INFO Starting Dvp Orchestrator... | 
+04:58:15 2026-12-12 app/private-relayer/dest/app/relayer.go:248 INFO Starting Atomic Dest Finalization Poller... | 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/enygma.go:87 INFO EnygmaTeleportParser started | 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/teleport.go:125 INFO TeleportParser started | 
+04:58:15 2026-12-12 app/private-relayer/dest/service/crosschain.go:195 INFO CrossChainService started | 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/auditmanager.go:69 INFO AuditManagerParser started | 
+04:58:15 2026-12-12 app/private-relayer/shared/service/privatehub.go:67 INFO PrivateHubService started |  endpoint="0x4A679253410272dd5232B3Ff7cF5dbB88f295319" 
+04:58:15 2026-12-12 app/resultrouter/router.go:93 INFO resultrouter started |  identity="privatehub" 
+04:58:15 2026-12-12 app/private-relayer/dest/service/enygma.go:94 INFO EnygmaOrchestrator started | 
+04:58:15 2026-12-12 app/private-relayer/dest/service/dvp.go:86 INFO DvpOrchestrator started | 
+04:58:15 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=6  teleport_blocks=1  enygma_blocks=1  dvp_blocks=1  audit_manager_blocks=2 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=28  log_count=3 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=30  log_count=1 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=56  log_count=1 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=60  log_count=4 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=61  log_count=2 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=61  count=2 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=63  log_count=6 
+04:58:15 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=63  count=6 
+04:58:15 2026-12-12 app/private-relayer/shared/service/privatehub.go:126 INFO Batch published |  count=2 
+04:58:16 2026-12-12 app/private-relayer/shared/service/privatehub.go:126 INFO Batch published |  count=8 
+04:58:16 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=6  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+04:58:16 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=198  log_count=1 
+04:58:16 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=198  count=1 
+04:58:16 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=202  log_count=1 
+04:58:16 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=202  count=1 
+04:58:16 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=206  log_count=1 
+04:58:16 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=206  count=1 
+04:58:16 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=210  log_count=1 
+04:58:16 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=210  count=1 
+04:58:16 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=214  log_count=1 
+04:58:16 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=214  count=1 
+04:58:16 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=219  log_count=1 
+04:58:16 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=219  count=1 
+04:58:17 2026-12-12 app/private-relayer/shared/service/privatehub.go:126 INFO Batch published |  count=6 
+04:58:17 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=6  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=1 
+04:58:17 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=223  log_count=1 
+04:58:17 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=223  count=1 
+04:58:17 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=227  log_count=1 
+04:58:17 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=227  count=1 
+04:58:17 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=231  log_count=1 
+04:58:17 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=231  count=1 
+04:58:17 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=235  log_count=1 
+04:58:17 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=235  count=1 
+04:58:17 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=240  log_count=1 
+04:58:17 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=240  count=1 
+04:58:17 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=244  log_count=1 
+04:58:17 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:125 INFO Processed endpoint messages |  block_number=244  count=1 
+04:58:18 2026-12-12 app/private-relayer/shared/service/privatehub.go:126 INFO Batch published |  count=6 
+04:58:19 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=1 
+04:58:19 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=1 
+04:58:19 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=1 
+04:58:19 2026-12-12 app/private-relayer/dest/logparser/auditmanager.go:123 INFO Completing key agreement |  fromChainId="12346"  blockNumber="339" 
+04:58:19 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=1 
+04:58:19 2026-12-12 app/private-relayer/dest/logparser/auditmanager.go:143 INFO Successfully completed key agreement |  fromChainId="12346"  blockNumber=344 
+04:58:20 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=1 
+04:58:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=52  Ending=102 
+04:58:42 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=1 
+04:58:43 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=1 
+04:58:44 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=1 
+04:58:45 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=1 
+04:58:45 2026-12-12 app/private-relayer/dest/logparser/auditmanager.go:123 INFO Completing key agreement |  fromChainId="12345"  blockNumber="367" 
+04:58:45 2026-12-12 app/private-relayer/dest/logparser/auditmanager.go:143 INFO Successfully completed key agreement |  fromChainId="12345"  blockNumber=371 
+04:58:46 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=1 
+04:58:48 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=1 
+04:58:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=103  Ending=153 
+04:59:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=154  Ending=204 
+04:59:18 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=1  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+04:59:18 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=404  log_count=4 
+04:59:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=205  Ending=255 
+04:59:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=256  Ending=306 
+05:00:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=307  Ending=357 
+05:00:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=358  Ending=408 
+05:00:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=409  Ending=459 
+05:01:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=460  Ending=510 
+05:01:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=511  Ending=561 
+05:01:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=562  Ending=612 
+05:02:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=613  Ending=663 
+05:02:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=664  Ending=714 
+05:02:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=715  Ending=765 
+05:03:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=766  Ending=816 
+05:03:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=817  Ending=867 
+05:03:51 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=1  teleport_blocks=0  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:03:51 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:82 INFO Processing endpoint logs |  block_number=677  log_count=1 
+05:03:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=868  Ending=918 
+05:04:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=919  Ending=969 
+05:04:25 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:04:29 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:04:29 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=715  count=1 
+05:04:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=970  Ending=1020 
+05:04:36 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:04:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1021  Ending=1071 
+05:05:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1072  Ending=1122 
+05:05:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1123  Ending=1173 
+05:05:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1174  Ending=1224 
+05:06:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1225  Ending=1275 
+05:06:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1276  Ending=1326 
+05:06:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1327  Ending=1377 
+05:07:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1378  Ending=1428 
+05:07:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1429  Ending=1479 
+05:07:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1480  Ending=1530 
+05:08:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1531  Ending=1581 
+05:08:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1582  Ending=1632 
+05:08:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1633  Ending=1683 
+05:09:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1684  Ending=1734 
+05:09:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1735  Ending=1785 
+05:09:37 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:09:42 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:09:42 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1028  count=1 
+05:09:47 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:09:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1786  Ending=1827 
+05:10:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1828  Ending=1863 
+05:10:34 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:10:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1864  Ending=1897 
+05:10:39 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:10:39 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1085  count=1 
+05:10:45 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:10:52 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:10:52 2026-12-12 app/private-relayer/dest/logparser/teleport.go:213 INFO Processed teleport batches |  block_number=1098  batch_count=1  message_count=1 
+05:10:53 2026-12-12 app/private-relayer/dest/service/crosschain.go:364 INFO Resource not deployed, attempting deployment |  resource_id="0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"  shared_id="cfabec50-bd6a-4e7b-8fa9-b043407b1767" 
+05:10:54 2026-12-12 app/private-relayer/dest/service/crosschain.go:579 INFO Successfully deployed resource |  resource_id="0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563"  shared_id="cfabec50-bd6a-4e7b-8fa9-b043407b1767" 
+05:10:54 2026-12-12 app/private-relayer/dest/service/crosschain.go:501 ERROR receipt service HandleSuccessfullyMined failed |  error=got error while marking message batch as executed: failed to encrypt additional data: failed to encrypt additional data: rpc error: code = Internal desc = encrypt: get shared secret for chain 999: failed to get shared secret: no applicable shared secret for block number 
+05:10:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1898  Ending=1933 
+05:10:54 2026-12-12 app/private-relayer/source/logrouter/logrouter.go:84 INFO Pushed logs to endpoint queue |  count=1 
+05:11:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1934  Ending=1971 
+05:11:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=1972  Ending=2008 
+05:11:50 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:11:50 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1156  count=1 
+05:11:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2009  Ending=2045 
+05:11:57 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:12:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2046  Ending=2075 
+05:12:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2076  Ending=2108 
+05:12:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2109  Ending=2141 
+05:13:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2142  Ending=2175 
+05:13:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2176  Ending=2209 
+05:13:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2210  Ending=2244 
+05:14:01 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:06 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:06 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1292  count=1 
+05:14:11 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:12 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2245  Ending=2278 
+05:14:18 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:18 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1304  count=1 
+05:14:23 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:25 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:30 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:30 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1316  count=1 
+05:14:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2279  Ending=2312 
+05:14:36 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:36 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:41 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:41 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1327  count=1 
+05:14:46 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:47 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:53 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:14:53 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1339  count=1 
+05:14:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2313  Ending=2344 
+05:14:58 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:15:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2345  Ending=2378 
+05:15:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2379  Ending=2416 
+05:15:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2417  Ending=2449 
+05:16:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2450  Ending=2480 
+05:16:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2481  Ending=2517 
+05:16:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2518  Ending=2551 
+05:17:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2552  Ending=2582 
+05:17:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2583  Ending=2614 
+05:17:53 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:17:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2615  Ending=2651 
+05:17:59 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:17:59 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1525  count=1 
+05:18:05 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:18:14 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:18:14 2026-12-12 app/private-relayer/dest/logparser/teleport.go:213 INFO Processed teleport batches |  block_number=1540  batch_count=1  message_count=1 
+05:18:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2652  Ending=2687 
+05:18:15 2026-12-12 app/private-relayer/dest/service/crosschain.go:418 INFO Published atomic batch |  count=1 
+05:18:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2688  Ending=2720 
+05:18:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2721  Ending=2754 
+05:19:12 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:19:12 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1598  count=1 
+05:19:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2755  Ending=2790 
+05:19:17 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:19:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2791  Ending=2822 
+05:19:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2823  Ending=2857 
+05:20:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2858  Ending=2894 
+05:20:25 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:20:31 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:20:31 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1677  count=1 
+05:20:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2895  Ending=2927 
+05:20:36 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:20:37 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:20:42 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:20:42 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1688  count=1 
+05:20:47 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:20:48 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:20:53 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:20:53 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1699  count=1 
+05:20:54 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2928  Ending=2964 
+05:20:58 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:20:59 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:21:04 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:21:04 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1710  count=1 
+05:21:09 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:21:11 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:21:14 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=2965  Ending=3001 
+05:21:16 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:21:16 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1722  count=1 
+05:21:21 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:21:34 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=3002  Ending=3038 
+05:21:49 2026-12-12 app/private-relayer/cmd/run/run.go:97 INFO Running database migrations | 
+05:21:49 2026-12-12 app/private-relayer/cmd/run/run.go:149 INFO Starting healthcheck | 
+05:21:49 2026-12-12 app/private-relayer/cmd/run/run.go:229 INFO Starting header proof service... | 
+05:21:49 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=3039  Ending=3065 
+05:21:49 2026-12-12 app/private-relayer/cmd/run/run.go:307 INFO Source private relayer service starting... | 
+05:21:49 2026-12-12 app/private-relayer/source/app/relayer.go:174 INFO Starting Private Node Listener... | 
+05:21:49 2026-12-12 app/private-relayer/source/app/relayer.go:179 INFO Starting Endpoint Log Parser... | 
+05:21:49 2026-12-12 app/private-relayer/source/app/relayer.go:184 INFO Starting Cross Chain Service... | 
+05:21:49 2026-12-12 app/private-relayer/source/app/relayer.go:189 INFO Starting Private Hub Service... | 
+05:21:49 2026-12-12 app/private-relayer/source/app/relayer.go:194 INFO Starting Enygma Log Parser... | 
+05:21:49 2026-12-12 app/private-relayer/source/app/relayer.go:199 INFO Starting Enygma Orchestrator... | 
+05:21:49 2026-12-12 app/private-relayer/source/app/relayer.go:204 INFO Starting Dvp Orchestrator... | 
+05:21:49 2026-12-12 app/private-relayer/source/app/relayer.go:209 INFO Starting Atomic EarlyRevert Poller... | 
+05:21:49 2026-12-12 app/private-relayer/source/app/relayer.go:214 INFO Starting Atomic Expired Poller... | 
+05:21:49 2026-12-12 app/private-relayer/source/app/relayer.go:219 INFO Starting Atomic Source Finalization Poller... | 
+05:21:49 2026-12-12 app/private-relayer/source/service/enygma.go:119 INFO EnygmaOrchestrator started | 
+05:21:49 2026-12-12 app/private-relayer/source/service/crosschain.go:102 INFO CrossChainService started |  chain_id="12347" 
+05:21:49 2026-12-12 app/private-relayer/shared/service/privatehub.go:67 INFO PrivateHubService started |  endpoint="0xc6e7DF5E7b4f2A278906862b61205850344D4e7d" 
+05:21:49 2026-12-12 app/private-relayer/source/service/dvp.go:84 INFO DvpOrchestrator started | 
+05:21:49 2026-12-12 app/private-relayer/cmd/run/run.go:337 INFO Starting Private Node Result Router... | 
+05:21:49 2026-12-12 app/private-relayer/cmd/run/run.go:344 INFO Starting Private Hub Result Router... | 
+05:21:49 2026-12-12 app/private-relayer/cmd/run/run.go:327 INFO Dest private relayer service starting... | 
+05:21:49 2026-12-12 app/private-relayer/dest/app/relayer.go:191 INFO Starting Private Hub Listener (listening to source messages)... | 
+05:21:49 2026-12-12 app/private-relayer/dest/app/relayer.go:198 INFO Starting Endpoint Log Parser... | 
+05:21:49 2026-12-12 app/private-relayer/dest/app/relayer.go:203 INFO Starting Enygma Teleport Log Parser... | 
+05:21:49 2026-12-12 app/resultrouter/router.go:93 INFO resultrouter started |  identity="privatehub" 
+05:21:49 2026-12-12 app/private-relayer/dest/app/relayer.go:208 INFO Starting Teleport Log Parser (Cross-Chain)... | 
+05:21:49 2026-12-12 app/private-relayer/dest/app/relayer.go:213 INFO Starting Dvp Teleport Log Parser... | 
+05:21:49 2026-12-12 app/private-relayer/dest/app/relayer.go:218 INFO Starting Audit Manager Log Parser... | 
+05:21:49 2026-12-12 app/private-relayer/dest/app/relayer.go:223 INFO Starting PrivateHub Service... | 
+05:21:49 2026-12-12 app/private-relayer/dest/app/relayer.go:228 INFO Starting Cross Chain Service... | 
+05:21:49 2026-12-12 app/private-relayer/dest/app/relayer.go:233 INFO Starting Enygma Orchestrator... | 
+05:21:49 2026-12-12 app/private-relayer/dest/app/relayer.go:238 INFO Starting Enygma Sync Service... | 
+05:21:49 2026-12-12 app/private-relayer/dest/app/relayer.go:243 INFO Starting Dvp Orchestrator... | 
+05:21:49 2026-12-12 app/private-relayer/dest/app/relayer.go:248 INFO Starting Atomic Dest Finalization Poller... | 
+05:21:49 2026-12-12 app/private-relayer/dest/logparser/dvp.go:113 INFO DvpTeleportParser started | 
+05:21:49 2026-12-12 app/private-relayer/dest/logparser/auditmanager.go:69 INFO AuditManagerParser started | 
+05:21:49 2026-12-12 app/private-relayer/dest/service/enygma.go:94 INFO EnygmaOrchestrator started | 
+05:21:49 2026-12-12 app/private-relayer/dest/service/dvp.go:86 INFO DvpOrchestrator started | 
+05:21:49 2026-12-12 app/private-relayer/dest/service/crosschain.go:195 INFO CrossChainService started | 
+05:21:49 2026-12-12 app/private-relayer/shared/service/privatehub.go:67 INFO PrivateHubService started |  endpoint="0x4A679253410272dd5232B3Ff7cF5dbB88f295319" 
+05:21:49 2026-12-12 app/resultrouter/router.go:93 INFO resultrouter started |  identity="privatenode" 
+05:21:49 2026-12-12 app/private-relayer/dest/logparser/endpoint.go:69 INFO EndpointLogParser started | 
+05:21:49 2026-12-12 app/private-relayer/dest/logparser/enygma.go:87 INFO EnygmaTeleportParser started | 
+05:21:49 2026-12-12 app/private-relayer/dest/logparser/teleport.go:125 INFO TeleportParser started | 
+05:22:09 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=3066  Ending=3102 
+05:22:29 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=3103  Ending=3137 
+05:22:49 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=3138  Ending=3170 
+05:23:09 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=3171  Ending=3207 
+05:23:22 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:23:22 2026-12-12 app/private-relayer/dest/logparser/teleport.go:213 INFO Processed teleport batches |  block_number=1848  batch_count=1  message_count=1 
+05:23:23 2026-12-12 app/private-relayer/dest/service/crosschain.go:418 INFO Published atomic batch |  count=1 
+05:23:29 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=3208  Ending=3240 
+05:23:49 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=3241  Ending=3273 
+05:24:09 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=3274  Ending=3307 
+05:24:20 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:24:20 2026-12-12 app/private-relayer/dest/logparser/teleport.go:192 INFO Creating Status Update Messages |  block_number=1906  count=1 
+05:24:26 2026-12-12 app/private-relayer/dest/logrouter/logrouter.go:124 INFO Log routing summary |  endpoint_blocks=0  teleport_blocks=1  enygma_blocks=0  dvp_blocks=0  audit_manager_blocks=0 
+05:24:29 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=3308  Ending=3341 
+05:24:49 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=3342  Ending=3376 
+05:25:09 2026-12-12 app/private-relayer/proof/header.go:115 INFO Sending Header Proof for blocks |  Beginning=3377  Ending=3406 

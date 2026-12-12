@@ -1,0 +1,130 @@
+### setup pass2 2026-12-12T05:46:32Z
+$ npx hardhat tokens:erc20:deploy --pn A --symbol SPYB --name SPYB_Pass2Bridge
+   2. Artifact conversion:   skipped (cached)
+   3. TypeChain generation:  skipped (cached)
+   ────────────────────────────────────
+   Total:                    1.18s
+
+ i [05:46:40] Stored TOKEN_SPYB_ADDRESS=0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057 in /parfin/rayls-privacy-contracts/.env
+ i [05:46:40] Next step — register the token:
+ i [05:46:40] npx hardhat tokens:register --pn A --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+TOKEN=
+$ npx hardhat tokens:register --pn A --token-address
+Error HH306: The '--token-address' parameter of task 'tokens:register' expects a value, but none was passed.
+
+HardhatError: HH306: The '--token-address' parameter of task 'tokens:register' expects a value, but none was passed.
+    at ArgumentsParser._parseArgumentAt (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/ArgumentsParser.ts:295:15)
+    at ArgumentsParser._parseTaskParamArguments (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/ArgumentsParser.ts:212:16)
+    at ArgumentsParser.parseTaskArguments (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/ArgumentsParser.ts:181:12)
+    at main (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/cli.ts:316:39)
+$ npx hardhat tokens:approve-pn --pn A --token-address
+Error HH306: The '--token-address' parameter of task 'tokens:approve-pn' expects a value, but none was passed.
+
+HardhatError: HH306: The '--token-address' parameter of task 'tokens:approve-pn' expects a value, but none was passed.
+    at ArgumentsParser._parseArgumentAt (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/ArgumentsParser.ts:295:15)
+    at ArgumentsParser._parseTaskParamArguments (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/ArgumentsParser.ts:212:16)
+    at ArgumentsParser.parseTaskArguments (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/ArgumentsParser.ts:181:12)
+    at main (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/cli.ts:316:39)
+$ npx hardhat submitTokenToHub --pn A --token-address
+Error HH306: The '--token-address' parameter of task 'submitTokenToHub' expects a value, but none was passed.
+
+HardhatError: HH306: The '--token-address' parameter of task 'submitTokenToHub' expects a value, but none was passed.
+    at ArgumentsParser._parseArgumentAt (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/ArgumentsParser.ts:295:15)
+    at ArgumentsParser._parseTaskParamArguments (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/ArgumentsParser.ts:212:16)
+    at ArgumentsParser.parseTaskArguments (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/ArgumentsParser.ts:181:12)
+    at main (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/cli.ts:316:39)
+$ npx hardhat tokens:approve-last-hub --pn A
+Error HH305: Unrecognized param --pn
+
+HardhatError: HH305: Unrecognized param --pn
+    at ArgumentsParser._parseTaskParamArguments (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/ArgumentsParser.ts:207:15)
+    at ArgumentsParser.parseTaskArguments (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/ArgumentsParser.ts:181:12)
+    at main (/parfin/rayls-privacy-contracts/node_modules/hardhat/src/internal/cli/cli.ts:316:39)
+$ npx hardhat tokens:check-resource-id --symbol SPYB
+Checking token information on the Private Hub...
+👉 Make sure `submitTokenToHub` was called and the relayer is running, then retry.
+TOKEN=0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057 (parsed from deploy log)
+$ npx hardhat tokens:register --pn A --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [05:48:13] 📄 Transaction Hash: 0xe9da70f0a580f75d323428c2e1932c550fcdb5d0b967d0e3b3928b1104982df2
+ i [05:48:13] 🏪 Private Address: 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [05:48:13] 📛 Token Name: SPYB_Pass2Bridge
+ i [05:48:13] 🔤 Token Symbol: SPYB
+ i [05:48:13] 📊 Token Standard: erc20 (1)
+ i [05:48:13] ✅ Token Exists: true
+$ npx hardhat tokens:approve-pn --pn A --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [05:48:30] ℹ️  Nothing is cross-chain yet — no hub or public-chain action is triggered automatically.
+ i [05:48:30] 📋 Next, depending on the use case (the two paths are independent — pick either or both):
+ i [05:48:30]    • Private cross-chain (PN <-> PNH): `submitTokenToHub`, then the PNH operator approves via `tokens:approve-hub`.
+ i [05:48:30]      $ npx hardhat submitTokenToHub --pn A --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [05:48:30]    • Public-chain bridging: `submitTokenToPublicChain`, then the relayer deploys on the public chain.
+ i [05:48:30]      $ npx hardhat submitTokenToPublicChain --pn A --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+$ npx hardhat submitTokenToHub --pn A --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [05:48:53]    Add the printed TOKEN_SPYB_RESOURCE_ID=0x... line to your .env.
+ i [05:48:53] 
+ i [05:48:53] 2) The PNH operator approves the token on the Private Hub:
+ i [05:48:53]      npx hardhat tokens:approve-hub --symbol SPYB
+ i [05:48:53] 
+ i [05:48:53] Once approved, the PNH callback sets hubStatus = AUTHORIZED (2) and private cross-chain operations are enabled.
+$ npx hardhat tokens:approve-last-hub
+Trying to approve token with symbol: SPYB and name: SPYB_Pass2Bridge and resourceId: 0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563
+The token "SPYB_Pass2Bridge" (SPYB) got approved!
+$ npx hardhat tokens:check-resource-id --symbol SPYB
+Checking token information on the Private Hub...
+Name: "SPYB_Pass2Bridge" | Symbol: "SPYB" | Status: Approved
+
+👉 Add the variable below in .env to interact with this token. Always mention by symbol with flag --token SPYB
+TOKEN_SPYB_RESOURCE_ID=0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563
+PUBLIC_CHAIN_ID=7331
+$ npx hardhat tokens:approve-hub --symbol SPYB
+    type: 0,
+    status: 0,
+    root: undefined
+  },
+  shortMessage: 'transaction execution reverted'
+}
+$ npx hardhat submitTokenToPublicChain --pn A --token-address 0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057
+ i [05:50:12] 📊 publicChainStatus is now PENDING_DEPLOYMENT (1)
+ i [05:50:12] 
+ i [05:50:12] 📋 Next step (public-chain path):
+ i [05:50:12] The relayer deploys the token on the public chain and calls updatePublicTokenAddress,
+ i [05:50:12] which sets publicChainStatus = DEPLOYED (2). Only then is the token bridgeable
+ i [05:50:12] (isTokenActiveForPublicChain == true) and usable for public-chain transfers.
+$ npx hardhat tokens:erc20:mint --pn A --symbol SPYB --to 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --amount 1000000
+Minting token SPYB to address 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+ i [05:50:28] 🌐 Public Token Address: 0xC7be7CE8A2D22538DC8a942a08fDd02c2b6F4812
+ i [05:50:28] 🪙 Token Name: SPYB_Pass2Bridge
+ i [05:50:28] 🎫 Token Symbol: SPYB
+ i [05:50:28] 🎫 Token Standard: 1 => ERC20
+ i [05:50:28] 👤 User Address: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+ i [05:50:28] ⛓️  Chain ID: 7331
+ i [05:50:28] 💰 Balance: 0.0 SPYB
+ i [05:50:28] 🔢 Raw Balance: 0
+selector RaylsApp__UserNotRegistered(address)= 4c1db902cc
+### Leg-2 attempt 1 reverted (onlyRegisteredUsers). Registering the operator exactly as 'rayls verify public-chain' steps 2-3 do (createUser + approveUser, userId 1000)
+$ npx hardhat createUser --pn A --user-id 1000 --public-address  --private-address 
+🔨 Running forge build...
+
+   1. Forge build:           0.42s (no changes)
+
+ ✖ [06:00:43] Error: Invalid parameter combination. Either provide all three parameters (userId, publicAddress, privateAddress) or none for auto-generation.
+$ npx hardhat approveUser --pn A --user-id 1000
+🔨 Running forge build...
+
+   1. Forge build:           0.34s (no changes)
+
+ ✖ [06:00:50] Error: Invalid user ID format. Must be a 32-byte hex string starting with 0x
+### (retry with fixed shell vars) userId 0x5bed3066c5078d6dab3ddbe7ea4bc3b486268142880a24952cff0cdca953a0e3
+$ npx hardhat createUser --pn A --user-id 0x5bed3066c5078d6dab3ddbe7ea4bc3b486268142880a24952cff0cdca953a0e3 --public-address 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --private-address 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+ i [06:01:25] 1. Approve the user to activate all address pairs:
+ i [06:01:25]    npx hardhat approveUser --pn A --user-id 0x5bed3066c5078d6dab3ddbe7ea4bc3b486268142880a24952cff0cdca953a0e3
+ i [06:01:25] 2. After approval, user can participate in cross-chain transfers
+ i [06:01:25] 3. Use the public address for interactions on public chains
+ i [06:01:25] 4. Use the private address for interactions on the privacy node
+$ npx hardhat approveUser --pn A --user-id 0x5bed3066c5078d6dab3ddbe7ea4bc3b486268142880a24952cff0cdca953a0e3
+ i [06:01:36] ⚡ Status: APPROVED & ACTIVE
+ i [06:01:36] 🔗 Affected address pairs: 1
+ i [06:01:36] 
+ i [06:01:36] 📋 Result:
+ i [06:01:36] All pending address pair(s) for this user have been approved and activated
+checkUserIsApprovedByPrivateAddress(operator) on A = True
+re-simulated bridge call now: OK (would succeed)

@@ -1,0 +1,351 @@
+{
+  "official_address_source": "https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses",
+  "started_utc": "2026-12-12T04:22:18Z",
+  "chainlink_eth_usd_l1": 1458.61628381,
+  "chains": {
+    "Arbitrum One": {
+      "rpc": "https://arb1.arbitrum.io/rpc",
+      "token": "0xA6525Ae43eDCd03dC08E775774dCAbd3bb925872",
+      "chainId": 42161,
+      "pinned_block": 532565917,
+      "meta": {
+        "name": "BlackRock USD Institutional Digital Liquidity Fund",
+        "symbol": "BUIDL",
+        "decimals": 6,
+        "totalSupply": 12668117.36
+      },
+      "services": {
+        "TRUST_SERVICE": "0xd06ce4bc952d6003a9847969b0d074ba0499ff5a",
+        "REGISTRY_SERVICE": "0xecc015d2782ae30987d9afe401ab79a3c077f8d0",
+        "COMPLIANCE_SERVICE": "0x92e9122a4e7909470765bbbec9d0ad9b896faea9"
+      },
+      "spy_holders": {
+        "walletCount": 3,
+        "wallets_enumerated": 3,
+        "nonzero_balance_wallets": 3,
+        "sum_of_enumerated_balances": 12668117.36,
+        "sum_matches_supply": true,
+        "top3": [
+          {
+            "wallet": "0x7f4e4384137b6af7732e4e0951832b4152082fbb",
+            "balance": 12664172.23
+          },
+          {
+            "wallet": "0x54fe3425f09854e15081fa5b3276afcb4c46fca2",
+            "balance": 3596.93
+          },
+          {
+            "wallet": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+            "balance": 348.2
+          }
+        ]
+      },
+      "spy_compliance_counters": {
+        "getTotalInvestorsCount()": 4,
+        "getUSInvestorsCount()": 11
+      },
+      "spy_compliance_counters_note": "Raw contract values; on these L2 deployments the US counter exceeds the total counter, so they are archived but not interpreted.",
+      "spy_transfers": {
+        "blocks_scanned": 2000000,
+        "transfer_events": 10,
+        "latest5": [
+          {
+            "tx": "0x1598897e911a06f3b873b4152cd53c23260c908f29687bc11f1bb4f290eba789",
+            "block": 531766209,
+            "utc": "2026-12-09T15:35:18Z",
+            "from": "0x0000000000000000000000000000000000000000",
+            "to": "0x7f4e4384137b6af7732e4e0951832b4152082fbb",
+            "amount": 1215.41
+          },
+          {
+            "tx": "0x09f333f7d8e5d45d2ce4da4ddaa86239e064719a7485f324491c980bfd5f7668",
+            "block": 532087111,
+            "utc": "2026-12-10T15:34:45Z",
+            "from": "0x0000000000000000000000000000000000000000",
+            "to": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+            "amount": 0.03
+          },
+          {
+            "tx": "0x09f333f7d8e5d45d2ce4da4ddaa86239e064719a7485f324491c980bfd5f7668",
+            "block": 532087111,
+            "utc": "2026-12-10T15:34:45Z",
+            "from": "0x0000000000000000000000000000000000000000",
+            "to": "0x7f4e4384137b6af7732e4e0951832b4152082fbb",
+            "amount": 1214.92
+          },
+          {
+            "tx": "0x336ed2bb828e9d9a247989f6aeed250e2a297027dc61cbe0fbec47da73ceaeaf",
+            "block": 532396965,
+            "utc": "2026-12-11T15:38:29Z",
+            "from": "0x0000000000000000000000000000000000000000",
+            "to": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+            "amount": 0.04
+          },
+          {
+            "tx": "0x336ed2bb828e9d9a247989f6aeed250e2a297027dc61cbe0fbec47da73ceaeaf",
+            "block": 532396965,
+            "utc": "2026-12-11T15:38:29Z",
+            "from": "0x0000000000000000000000000000000000000000",
+            "to": "0x7f4e4384137b6af7732e4e0951832b4152082fbb",
+            "amount": 1273.74
+          }
+        ],
+        "errors": [],
+        "source": "public_rpc_eth_getLogs",
+        "first_utc": "2026-12-09T15:35:18Z"
+      },
+      "gate_test": {
+        "from_holder": "0x7f4e4384137b6af7732e4e0951832b4152082fbb",
+        "random_outsider": "0xf0fd2eec5c20147cb50b6e5e804bc62cf4b47c85",
+        "outsider_isWallet": false,
+        "eth_call_transfer_to_outsider": {
+          "reverted": true,
+          "detail": "execution reverted: Wallet not in registry service"
+        },
+        "eth_call_transfer_to_registered_holder": {
+          "to_holder": "0x54fe3425f09854e15081fa5b3276afcb4c46fca2",
+          "reverted": false,
+          "detail": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        }
+      },
+      "finality_cost": {
+        "samples": [
+          {
+            "utc": "2026-12-12T04:22:21Z",
+            "latest_block": 532565944,
+            "safe_block": 532563308,
+            "finalized_block": 532562249,
+            "latest_minus_safe_blocks": 2636,
+            "latest_minus_finalized_blocks": 3695,
+            "latest_minus_safe_seconds": 738,
+            "latest_minus_finalized_seconds": 1028
+          },
+          {
+            "utc": "2026-12-12T04:22:27Z",
+            "latest_block": 532565963,
+            "safe_block": 532563308,
+            "finalized_block": 532562249,
+            "latest_minus_safe_blocks": 2655,
+            "latest_minus_finalized_blocks": 3714,
+            "latest_minus_safe_seconds": 744,
+            "latest_minus_finalized_seconds": 1034
+          },
+          {
+            "utc": "2026-12-12T04:22:33Z",
+            "latest_block": 532565984,
+            "safe_block": 532563308,
+            "finalized_block": 532562249,
+            "latest_minus_safe_blocks": 2676,
+            "latest_minus_finalized_blocks": 3735,
+            "latest_minus_safe_seconds": 750,
+            "latest_minus_finalized_seconds": 1040
+          },
+          {
+            "utc": "2026-12-12T04:22:40Z",
+            "latest_block": 532566007,
+            "safe_block": 532563308,
+            "finalized_block": 532562249,
+            "latest_minus_safe_blocks": 2699,
+            "latest_minus_finalized_blocks": 3758,
+            "latest_minus_safe_seconds": 757,
+            "latest_minus_finalized_seconds": 1047
+          },
+          {
+            "utc": "2026-12-12T04:22:46Z",
+            "latest_block": 532566030,
+            "safe_block": 532563308,
+            "finalized_block": 532562249,
+            "latest_minus_safe_blocks": 2722,
+            "latest_minus_finalized_blocks": 3781,
+            "latest_minus_safe_seconds": 763,
+            "latest_minus_finalized_seconds": 1053
+          }
+        ],
+        "median_latest_minus_safe_blocks": 2676,
+        "median_latest_minus_finalized_blocks": 3735,
+        "median_latest_minus_safe_seconds": 750,
+        "median_latest_minus_finalized_seconds": 1040,
+        "avg_block_time_s_last_1000": 0.282,
+        "gasPrice_gwei": 0.02,
+        "transfer_gas_estimate": 183542,
+        "estimate_error": null,
+        "l2_fee_eth": 3.67084e-06,
+        "total_fee_eth": 3.67084e-06,
+        "total_fee_usd": 0.005354
+      }
+    },
+    "OP Mainnet": {
+      "rpc": "https://mainnet.optimism.io",
+      "token": "0xa1CDAb15bBA75a80dF4089CaFbA013e376957cF5",
+      "chainId": 10,
+      "pinned_block": 160725275,
+      "meta": {
+        "name": "BlackRock USD Institutional Digital Liquidity Fund",
+        "symbol": "BUIDL",
+        "decimals": 6,
+        "totalSupply": 26654714.79
+      },
+      "services": {
+        "TRUST_SERVICE": "0xeed3baeb460ddbe3542cbd66e03dc052c05b70bc",
+        "REGISTRY_SERVICE": "0xcac0569b0f62596e3bd2ee8f3b52ff3afd979e99",
+        "COMPLIANCE_SERVICE": "0x347ac8666f5292354cf817505f46cda034379512"
+      },
+      "spy_holders": {
+        "walletCount": 2,
+        "wallets_enumerated": 2,
+        "nonzero_balance_wallets": 2,
+        "sum_of_enumerated_balances": 26654714.79,
+        "sum_matches_supply": true,
+        "top3": [
+          {
+            "wallet": "0xd06fc8c16fa5ab9e32f1bb5e3a41bc2212342d29",
+            "balance": 26654606.24
+          },
+          {
+            "wallet": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+            "balance": 108.55
+          }
+        ]
+      },
+      "spy_compliance_counters": {
+        "getTotalInvestorsCount()": 4,
+        "getUSInvestorsCount()": 14
+      },
+      "spy_compliance_counters_note": "Raw contract values; on these L2 deployments the US counter exceeds the total counter, so they are archived but not interpreted.",
+      "spy_transfers": {
+        "blocks_scanned": 0,
+        "transfer_events": 10,
+        "latest5": [
+          {
+            "tx": "0xcc53dbc4d7fa8dfa00c4b93114552fac50d0ea82c1f06110d7348a57f682b763",
+            "block": 160615927,
+            "utc": "2026-12-09T15:37:11Z",
+            "from": "0x0000000000000000000000000000000000000000",
+            "to": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+            "amount": 0.01
+          },
+          {
+            "tx": "0x1f9d9189203cf056a0d092a2010d803e2780d2af39681242e2d69b0c7223836a",
+            "block": 160659097,
+            "utc": "2026-12-10T15:36:11Z",
+            "from": "0x0000000000000000000000000000000000000000",
+            "to": "0xd06fc8c16fa5ab9e32f1bb5e3a41bc2212342d29",
+            "amount": 2556.29
+          },
+          {
+            "tx": "0x1f9d9189203cf056a0d092a2010d803e2780d2af39681242e2d69b0c7223836a",
+            "block": 160659097,
+            "utc": "2026-12-10T15:36:11Z",
+            "from": "0x0000000000000000000000000000000000000000",
+            "to": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+            "amount": 0.01
+          },
+          {
+            "tx": "0x1b5802b942cd66c696ba3af5a99e0859ad82d14e20d86b50f60c2a65a74d2e37",
+            "block": 160702326,
+            "utc": "2026-12-11T15:37:09Z",
+            "from": "0x0000000000000000000000000000000000000000",
+            "to": "0xd06fc8c16fa5ab9e32f1bb5e3a41bc2212342d29",
+            "amount": 2680.06
+          },
+          {
+            "tx": "0x1b5802b942cd66c696ba3af5a99e0859ad82d14e20d86b50f60c2a65a74d2e37",
+            "block": 160702326,
+            "utc": "2026-12-11T15:37:09Z",
+            "from": "0x0000000000000000000000000000000000000000",
+            "to": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+            "amount": 0.01
+          }
+        ],
+        "errors": [
+          "{'message': 'HTTP Error 413: Request Entity Too Large'}",
+          "{'message': 'HTTP Error 413: Request Entity Too Large'}",
+          "{'message': 'HTTP Error 413: Request Entity Too Large'}"
+        ],
+        "source": "blockscout_list_then_public_rpc_receipts",
+        "first_utc": "2026-12-09T15:37:11Z"
+      },
+      "gate_test": {
+        "from_holder": "0xd06fc8c16fa5ab9e32f1bb5e3a41bc2212342d29",
+        "random_outsider": "0x7bb2003149bb501789f82e319819199383517c4b",
+        "outsider_isWallet": false,
+        "eth_call_transfer_to_outsider": {
+          "reverted": true,
+          "detail": "execution reverted: Wallet not in registry service"
+        },
+        "eth_call_transfer_to_registered_holder": {
+          "to_holder": "0x1e695a689cf29c8fe0af6848a957e3f84b61fe69",
+          "reverted": false,
+          "detail": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        }
+      },
+      "finality_cost": {
+        "samples": [
+          {
+            "utc": "2026-12-12T04:25:04Z",
+            "latest_block": 160725362,
+            "safe_block": 160725351,
+            "finalized_block": 160724795,
+            "latest_minus_safe_blocks": 11,
+            "latest_minus_finalized_blocks": 567,
+            "latest_minus_safe_seconds": 22,
+            "latest_minus_finalized_seconds": 1134
+          },
+          {
+            "utc": "2026-12-12T04:25:13Z",
+            "latest_block": 160725367,
+            "safe_block": 160725351,
+            "finalized_block": 160724795,
+            "latest_minus_safe_blocks": 16,
+            "latest_minus_finalized_blocks": 572,
+            "latest_minus_safe_seconds": 32,
+            "latest_minus_finalized_seconds": 1144
+          },
+          {
+            "utc": "2026-12-12T04:25:23Z",
+            "latest_block": 160725371,
+            "safe_block": 160725351,
+            "finalized_block": 160724795,
+            "latest_minus_safe_blocks": 20,
+            "latest_minus_finalized_blocks": 576,
+            "latest_minus_safe_seconds": 40,
+            "latest_minus_finalized_seconds": 1152
+          },
+          {
+            "utc": "2026-12-12T04:25:32Z",
+            "latest_block": 160725376,
+            "safe_block": 160725351,
+            "finalized_block": 160724795,
+            "latest_minus_safe_blocks": 25,
+            "latest_minus_finalized_blocks": 581,
+            "latest_minus_safe_seconds": 50,
+            "latest_minus_finalized_seconds": 1162
+          },
+          {
+            "utc": "2026-12-12T04:25:42Z",
+            "latest_block": 160725381,
+            "safe_block": 160725351,
+            "finalized_block": 160724795,
+            "latest_minus_safe_blocks": 30,
+            "latest_minus_finalized_blocks": 586,
+            "latest_minus_safe_seconds": 60,
+            "latest_minus_finalized_seconds": 1172
+          }
+        ],
+        "median_latest_minus_safe_blocks": 20,
+        "median_latest_minus_finalized_blocks": 576,
+        "median_latest_minus_safe_seconds": 40,
+        "median_latest_minus_finalized_seconds": 1152,
+        "avg_block_time_s_last_1000": 2.0,
+        "gasPrice_gwei": 0.001000517,
+        "transfer_gas_estimate": 1669356,
+        "estimate_error": null,
+        "l2_fee_eth": 1.670219057052e-06,
+        "op_l1_fee_upper_bound_eth_200b": 1.543168069e-09,
+        "total_fee_eth": 1.671762225121e-06,
+        "total_fee_usd": 0.002438
+      }
+    }
+  },
+  "finished_utc": "2026-12-12T04:25:48Z"
+}

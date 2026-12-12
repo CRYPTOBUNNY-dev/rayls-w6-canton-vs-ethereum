@@ -1,0 +1,783 @@
+services:
+    audit-explorer:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer:latest
+        ports:
+            - 127.0.0.1:8181:80
+        depends_on:
+            governance-api:
+                condition: service_started
+        environment:
+            RAYLS_API: /api
+        restart: unless-stopped
+    certs-init:
+        image: alpine:3.20
+        volumes:
+            - rayls-certs:/certs
+        entrypoint:
+            - sh
+            - -c
+            - |-
+              set -eu
+              CERTS=/certs
+              if [ -f "$$CERTS/ca.crt" ]; then echo "[certs-init] certs already present; skipping"; exit 0; fi
+              apk add --no-cache openssl >/dev/null
+              cd "$$CERTS"
+              D=825
+              openssl genrsa -out ca.key 4096 >/dev/null 2>&1
+              openssl req -x509 -new -nodes -key ca.key -sha256 -days $$D -subj "/CN=Rayls Dev CA/O=Rayls" -out ca.crt >/dev/null 2>&1
+              gen() {
+                n=$$1; cn=$$2; ext=$$3
+                openssl genrsa -out $$n.key 4096 >/dev/null 2>&1
+                openssl req -new -key $$n.key -subj "/CN=$$cn/O=Rayls" -out $$n.csr >/dev/null 2>&1
+                openssl x509 -req -in $$n.csr -CA ca.crt -CAkey ca.key -CAcreateserial -days $$D -sha256 -extfile $$ext -out $$n.crt >/dev/null 2>&1
+                rm -f $$n.csr
+              }
+              printf '%s\n' 'basicConstraints=CA:FALSE' 'keyUsage=digitalSignature,keyEncipherment' 'extendedKeyUsage=serverAuth' 'subjectAltName=DNS:localhost,DNS:cts,DNS:cts-a,DNS:cts-b,DNS:cts-c,DNS:cts-d,DNS:cts-e,DNS:cts-f,IP:127.0.0.1' > server.ext
+              gen server cts server.ext
+              printf '%s\n' 'basicConstraints=CA:FALSE' 'keyUsage=digitalSignature,keyEncipherment' 'extendedKeyUsage=serverAuth' 'subjectAltName=DNS:localhost,DNS:nats,DNS:nats-a,DNS:nats-b,DNS:nats-c,DNS:nats-d,DNS:nats-e,DNS:nats-f,IP:127.0.0.1' > nats-server.ext
+              gen nats-server nats nats-server.ext
+              printf '%s\n' 'basicConstraints=CA:FALSE' 'keyUsage=digitalSignature,keyEncipherment' 'extendedKeyUsage=clientAuth' > client.ext
+              gen cts cts client.ext
+              gen public-relayer public-relayer client.ext
+              gen private-relayer private-relayer client.ext
+              gen governance governance client.ext
+              chmod 644 *.crt; chmod 600 *.key
+              # NATS server config: TLS with the generated server cert. verify:false keeps the
+              # handshake server-authenticated only, so clients must speak TLS (present the CA)
+              # but are not rejected for lacking a client cert — limits the client cascade.
+              printf '%s\n' 'max_payload: 8388608' 'tls {' '  cert_file: "/certs/nats-server.crt"' '  key_file: "/certs/nats-server.key"' '  ca_file: "/certs/ca.crt"' '  verify: false' '}' > nats.conf
+              echo "[certs-init] generated CA + CTS/NATS/relayer/governance certs + nats.conf in $$CERTS"
+    contracts:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest
+        command: '/bin/bash -c ''if [ -f foundry.toml ] && ! grep -q lint_on_build foundry.toml; then printf "\n[lint]\nlint_on_build = false\n" >> foundry.toml; fi; if ls .openzeppelin/*.json >/dev/null 2>&1 && [ -f docker/dev/contracts_deploy_healthcheck.js ]; then echo "[rayls] Contracts are already deployed on this stack (.openzeppelin manifests present)."; echo "[rayls] Skipping the deploy: the deploy tasks refuse to redeploy over an existing manifest."; echo "[rayls] Run rayls down -v and then rayls init to wipe the stack volumes and deploy from scratch."; echo "1.0,Contracts already deployed (redeploy skipped)" > /tmp/deploy_status; exec node docker/dev/contracts_deploy_healthcheck.js; fi; exec docker/dev/deploy_contracts.sh'''
+        volumes:
+            - shared-config:/parfin
+        ports:
+            - 127.0.0.1:7000:7000
+        healthcheck:
+            test:
+                - CMD-SHELL
+                - curl --fail http://127.0.0.1:7000
+            interval: 10s
+            timeout: 30s
+            retries: 100
+            start_period: 60s
+        depends_on:
+            privacy-node-a:
+                condition: service_healthy
+            privacy-node-b:
+                condition: service_healthy
+            privacy-node-c:
+                condition: service_healthy
+            private-network-hub:
+                condition: service_healthy
+            proofs-api:
+                condition: service_healthy
+            public-chain:
+                condition: service_healthy
+        environment:
+            - RELAYER_PATH=/parfin/rayls-privacy-relayer-api
+            - GOVERNANCE_PATH=/parfin/rayls-privacy-pnh-governance-api
+            - PARTICIPANT_LIST=${PARTICIPANT_LIST:-A,B,C}
+            - CUSTOM_UID=${CUSTOM_UID:-1000}
+            - CUSTOM_GID=${CUSTOM_GID:-1000}
+            - DEV_MODE=${DEV_MODE:-local}
+            - GOVERNANCE_ENABLED=${GOVERNANCE_ENABLED:-true}
+            - OPS_API_ENABLED=false
+            - PNH_ENABLED=true
+            - HUB_ENABLED=true
+            - PNH_CHAIN_ID=1337
+            - PNH_RPC_URL=http://private-hub:3445
+            - PRIVACY_NODE_A_RPC_URL=http://pl-a:8545
+            - CTS_SERVICE_A_URL=http://cts-a:8090
+            - PRIVACY_NODE_B_RPC_URL=http://pl-b:8546
+            - CTS_SERVICE_B_URL=http://cts-b:8090
+            - PRIVACY_NODE_C_RPC_URL=http://pl-c:8547
+            - CTS_SERVICE_C_URL=http://cts-c:8090
+            - PRIVATE_KEY_SYSTEM=${PRIVATE_KEY_SYSTEM:-0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80}
+            - PUBLIC_CHAIN_ENABLED=true
+            - PUBLIC_CHAIN_RPC_URL=http://public-chain:8845
+            - PUBLIC_CHAIN_ID=7331
+            - PUBLIC_RELAYER_FUND_AMOUNT_ETH=0.5
+    governance-api:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api:latest
+        command: ./api run --config /parfin/rayls-privacy-pnh-governance-api/.env
+        volumes:
+            - shared-config:/parfin
+            - rayls-certs:/certs
+        ports:
+            - 127.0.0.1:9100:8080
+            - 127.0.0.1:4030:4030
+        depends_on:
+            certs-init:
+                condition: service_completed_successfully
+            contracts:
+                condition: service_healthy
+            nats:
+                condition: service_healthy
+            postgres:
+                condition: service_healthy
+        environment:
+            GO_DEBUG_PORT: "4030"
+            NATS_TLS_CA_FILE: /certs/ca.crt
+            NATS_TLS_CERT_FILE: /certs/governance.crt
+            NATS_TLS_KEY_FILE: /certs/governance.key
+            OTEL_SERVICE_NAME: governance-api
+        restart: unless-stopped
+    governance-flagger:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger:latest
+        command: ./flagger run --config /parfin/rayls-privacy-pnh-governance-api/.env
+        volumes:
+            - shared-config:/parfin
+            - rayls-certs:/certs
+        ports:
+            - 127.0.0.1:9102:8082
+            - 127.0.0.1:4032:4032
+        depends_on:
+            certs-init:
+                condition: service_completed_successfully
+            contracts:
+                condition: service_healthy
+            postgres:
+                condition: service_healthy
+        environment:
+            GO_DEBUG_PORT: "4032"
+            NATS_TLS_CA_FILE: /certs/ca.crt
+            NATS_TLS_CERT_FILE: /certs/governance.crt
+            NATS_TLS_KEY_FILE: /certs/governance.key
+            OTEL_SERVICE_NAME: governance-flagger
+        restart: unless-stopped
+    governance-listener:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener:latest
+        command: ./listener run --config /parfin/rayls-privacy-pnh-governance-api/.env
+        volumes:
+            - shared-config:/parfin
+            - rayls-certs:/certs
+        ports:
+            - 127.0.0.1:9101:8081
+            - 127.0.0.1:4031:4031
+        depends_on:
+            certs-init:
+                condition: service_completed_successfully
+            contracts:
+                condition: service_healthy
+            nats:
+                condition: service_healthy
+            postgres:
+                condition: service_healthy
+        environment:
+            GO_DEBUG_PORT: "4031"
+            NATS_TLS_CA_FILE: /certs/ca.crt
+            NATS_TLS_CERT_FILE: /certs/governance.crt
+            NATS_TLS_KEY_FILE: /certs/governance.key
+            OTEL_SERVICE_NAME: governance-listener
+        restart: unless-stopped
+    kos-a:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest
+        command: --env /parfin/rayls-privacy-relayer-api/.A.env
+        volumes:
+            - shared-config:/parfin
+            - rayls-certs:/certs
+        networks:
+            default:
+                aliases:
+                    - cts-a
+        ports:
+            - 127.0.0.1:8080:8080
+            - 127.0.0.1:8090:8090
+            - 127.0.0.1:4000:4000
+        depends_on:
+            certs-init:
+                condition: service_completed_successfully
+            contracts:
+                condition: service_healthy
+            postgres:
+                condition: service_healthy
+        environment:
+            OTEL_SDK_DISABLED: "true"
+            OTEL_SERVICE_NAME: kos-a
+        restart: unless-stopped
+    kos-b:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest
+        command: --env /parfin/rayls-privacy-relayer-api/.B.env
+        volumes:
+            - shared-config:/parfin
+            - rayls-certs:/certs
+        networks:
+            default:
+                aliases:
+                    - cts-b
+        ports:
+            - 127.0.0.1:8081:8080
+            - 127.0.0.1:8091:8090
+            - 127.0.0.1:4001:4001
+        depends_on:
+            certs-init:
+                condition: service_completed_successfully
+            contracts:
+                condition: service_healthy
+            postgres:
+                condition: service_healthy
+        environment:
+            OTEL_SDK_DISABLED: "true"
+            OTEL_SERVICE_NAME: kos-b
+        restart: unless-stopped
+    kos-c:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest
+        command: --env /parfin/rayls-privacy-relayer-api/.C.env
+        volumes:
+            - shared-config:/parfin
+            - rayls-certs:/certs
+        networks:
+            default:
+                aliases:
+                    - cts-c
+        ports:
+            - 127.0.0.1:8082:8080
+            - 127.0.0.1:8092:8090
+            - 127.0.0.1:4002:4002
+        depends_on:
+            certs-init:
+                condition: service_completed_successfully
+            contracts:
+                condition: service_healthy
+            postgres:
+                condition: service_healthy
+        environment:
+            OTEL_SDK_DISABLED: "true"
+            OTEL_SERVICE_NAME: kos-c
+        restart: unless-stopped
+    nats:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats:latest
+        command: -js -c /certs/nats.conf -p 4222 -m 8222
+        volumes:
+            - rayls-certs:/certs
+        networks:
+            default:
+                aliases:
+                    - nats-1
+                    - nats-2
+                    - nats-3
+                    - nats-4
+                    - nats-5
+                    - nats-6
+                    - nats-a
+                    - nats-b
+                    - nats-c
+                    - nats-d
+                    - nats-e
+                    - nats-f
+        ports:
+            - 127.0.0.1:4222:4222
+            - 127.0.0.1:8222:8222
+        healthcheck:
+            test:
+                - CMD-SHELL
+                - wget -qO- http://localhost:8222/ || exit 1
+            interval: 5s
+            timeout: 2s
+            retries: 10
+        depends_on:
+            certs-init:
+                condition: service_completed_successfully
+        restart: unless-stopped
+    postgres:
+        image: postgres:17.3-bookworm
+        volumes:
+            - ./docker-init/postgres-init.sh:/docker-entrypoint-initdb.d/postgres-init.sh:ro
+            - postgres-data:/var/lib/postgresql/data
+        ports:
+            - 127.0.0.1:5432:5432
+        healthcheck:
+            test:
+                - CMD-SHELL
+                - pg_isready
+                - -d
+                - governance
+            interval: 10s
+            timeout: 60s
+            retries: 20
+            start_period: 20s
+        environment:
+            DB_NAMES: relayerA,relayerAKms,publicRelayerA,ctsA,relayerB,relayerBKms,publicRelayerB,ctsB,relayerC,relayerCKms,publicRelayerC,ctsC
+            PGPORT: "5432"
+            POSTGRES_DB: governance
+            POSTGRES_PASSWORD: gov-super-pass841
+            POSTGRES_USER: governance
+        restart: unless-stopped
+        shm_size: 128mb
+    privacy-node-a:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest
+        command: /usr/local/bin/rayls node --datadir /home/nonroot/data --http --http.addr 0.0.0.0 --http.port 8545 --http.api all --full --storage.v2 --txpool.pending-max-count 50000 --txpool.pending-max-size 62144000 --txpool.basefee-max-count 50000 --txpool.basefee-max-size 1048556000 --txpool.queued-max-count 50000 --txpool.queued-max-size 1048556000 --txpool.max-pending-txns 50000 --txpool.max-new-txns 50000 --txpool.max-account-slots 50000 --txpool.gas-limit 999999999999 --txpool.max-tx-gas 999999999999 --txpool.max-tx-input-bytes 999999999999 --txpool.minimal-protocol-fee 0 --gpo.default-suggested-fee 0
+        volumes:
+            - privacy-node-a-data:/home/nonroot/data
+        networks:
+            default:
+                aliases:
+                    - pl-a
+                    - pn-a
+        ports:
+            - 127.0.0.1:8545:8545
+        healthcheck:
+            test:
+                - CMD
+                - bash
+                - -c
+                - echo > /dev/tcp/127.0.0.1/8545
+            interval: 10s
+            timeout: 10s
+            retries: 10
+            start_period: 30s
+        depends_on:
+            privacy-node-a-init:
+                condition: service_completed_successfully
+        environment:
+            - RUST_LOG=info
+            - RL_BLS_PASSPHRASE=local
+            - RAYLS_NETWORK=local
+            - PRIMARY_LISTENER_MULTIADDR=/ip4/0.0.0.0/udp/49590/quic-v1
+            - WORKER_LISTENER_MULTIADDR=/ip4/0.0.0.0/udp/49595/quic-v1
+        restart: unless-stopped
+        user: 1101:1101
+    privacy-node-a-init:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest
+        volumes:
+            - privacy-node-a-data:/home/nonroot/data
+        entrypoint:
+            - bash
+            - -c
+            - |-
+              set -euo pipefail
+              DD="$${RL_DATADIR:-/home/nonroot/data}"
+              if [ -f "$$DD/.dev-bootstrap-complete" ]; then echo "[axyl-init] already initialized; skipping"; exit 0; fi
+              echo "[axyl-init] chain-id=$$RL_CHAIN_ID funded=$$RL_DEV_FUNDED_ACCOUNT datadir=$$DD"
+              rayls keytool generate validator --datadir "$$DD" --address "$$RL_DEV_FUNDED_ACCOUNT"
+              mkdir -p "$$DD/genesis/validators"
+              cp "$$DD/node-info.yaml" "$$DD/genesis/validators/validator.yaml"
+              rayls genesis --datadir "$$DD" --chain-id "$$RL_CHAIN_ID" --base-fee 0 --min-base-fee 0 --dev-funded-account "$$RL_DEV_FUNDED_ACCOUNT" --max-header-delay-ms 1000 --min-header-delay-ms 500 --epoch-duration-in-secs 60
+              touch "$$DD/.dev-bootstrap-complete"
+              chown -R 1101:1101 "$$DD"
+              echo "[axyl-init] ceremony complete"
+        environment:
+            - RL_BLS_PASSPHRASE=local
+            - RL_DATADIR=/home/nonroot/data
+            - RL_CHAIN_ID=12345
+            - RL_DEV_FUNDED_ACCOUNT=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+            - RL_EXTERNAL_PRIMARY_ADDR=/ip4/127.0.0.1/udp/49590/quic-v1
+            - RL_EXTERNAL_WORKER_ADDRS=/ip4/127.0.0.1/udp/49595/quic-v1
+        user: root
+    privacy-node-b:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest
+        command: /usr/local/bin/rayls node --datadir /home/nonroot/data --http --http.addr 0.0.0.0 --http.port 8546 --http.api all --full --storage.v2 --txpool.pending-max-count 50000 --txpool.pending-max-size 62144000 --txpool.basefee-max-count 50000 --txpool.basefee-max-size 1048556000 --txpool.queued-max-count 50000 --txpool.queued-max-size 1048556000 --txpool.max-pending-txns 50000 --txpool.max-new-txns 50000 --txpool.max-account-slots 50000 --txpool.gas-limit 999999999999 --txpool.max-tx-gas 999999999999 --txpool.max-tx-input-bytes 999999999999 --txpool.minimal-protocol-fee 0 --gpo.default-suggested-fee 0
+        volumes:
+            - privacy-node-b-data:/home/nonroot/data
+        networks:
+            default:
+                aliases:
+                    - pl-b
+                    - pn-b
+        ports:
+            - 127.0.0.1:8546:8546
+        healthcheck:
+            test:
+                - CMD
+                - bash
+                - -c
+                - echo > /dev/tcp/127.0.0.1/8546
+            interval: 10s
+            timeout: 10s
+            retries: 10
+            start_period: 30s
+        depends_on:
+            privacy-node-b-init:
+                condition: service_completed_successfully
+        environment:
+            - RUST_LOG=info
+            - RL_BLS_PASSPHRASE=local
+            - RAYLS_NETWORK=local
+            - PRIMARY_LISTENER_MULTIADDR=/ip4/0.0.0.0/udp/49590/quic-v1
+            - WORKER_LISTENER_MULTIADDR=/ip4/0.0.0.0/udp/49595/quic-v1
+        restart: unless-stopped
+        user: 1101:1101
+    privacy-node-b-init:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest
+        volumes:
+            - privacy-node-b-data:/home/nonroot/data
+        entrypoint:
+            - bash
+            - -c
+            - |-
+              set -euo pipefail
+              DD="$${RL_DATADIR:-/home/nonroot/data}"
+              if [ -f "$$DD/.dev-bootstrap-complete" ]; then echo "[axyl-init] already initialized; skipping"; exit 0; fi
+              echo "[axyl-init] chain-id=$$RL_CHAIN_ID funded=$$RL_DEV_FUNDED_ACCOUNT datadir=$$DD"
+              rayls keytool generate validator --datadir "$$DD" --address "$$RL_DEV_FUNDED_ACCOUNT"
+              mkdir -p "$$DD/genesis/validators"
+              cp "$$DD/node-info.yaml" "$$DD/genesis/validators/validator.yaml"
+              rayls genesis --datadir "$$DD" --chain-id "$$RL_CHAIN_ID" --base-fee 0 --min-base-fee 0 --dev-funded-account "$$RL_DEV_FUNDED_ACCOUNT" --max-header-delay-ms 1000 --min-header-delay-ms 500 --epoch-duration-in-secs 60
+              touch "$$DD/.dev-bootstrap-complete"
+              chown -R 1101:1101 "$$DD"
+              echo "[axyl-init] ceremony complete"
+        environment:
+            - RL_BLS_PASSPHRASE=local
+            - RL_DATADIR=/home/nonroot/data
+            - RL_CHAIN_ID=12346
+            - RL_DEV_FUNDED_ACCOUNT=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+            - RL_EXTERNAL_PRIMARY_ADDR=/ip4/127.0.0.1/udp/49590/quic-v1
+            - RL_EXTERNAL_WORKER_ADDRS=/ip4/127.0.0.1/udp/49595/quic-v1
+        user: root
+    privacy-node-c:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest
+        command: /usr/local/bin/rayls node --datadir /home/nonroot/data --http --http.addr 0.0.0.0 --http.port 8547 --http.api all --full --storage.v2 --txpool.pending-max-count 50000 --txpool.pending-max-size 62144000 --txpool.basefee-max-count 50000 --txpool.basefee-max-size 1048556000 --txpool.queued-max-count 50000 --txpool.queued-max-size 1048556000 --txpool.max-pending-txns 50000 --txpool.max-new-txns 50000 --txpool.max-account-slots 50000 --txpool.gas-limit 999999999999 --txpool.max-tx-gas 999999999999 --txpool.max-tx-input-bytes 999999999999 --txpool.minimal-protocol-fee 0 --gpo.default-suggested-fee 0
+        volumes:
+            - privacy-node-c-data:/home/nonroot/data
+        networks:
+            default:
+                aliases:
+                    - pl-c
+                    - pn-c
+        ports:
+            - 127.0.0.1:8547:8547
+        healthcheck:
+            test:
+                - CMD
+                - bash
+                - -c
+                - echo > /dev/tcp/127.0.0.1/8547
+            interval: 10s
+            timeout: 10s
+            retries: 10
+            start_period: 30s
+        depends_on:
+            privacy-node-c-init:
+                condition: service_completed_successfully
+        environment:
+            - RUST_LOG=info
+            - RL_BLS_PASSPHRASE=local
+            - RAYLS_NETWORK=local
+            - PRIMARY_LISTENER_MULTIADDR=/ip4/0.0.0.0/udp/49590/quic-v1
+            - WORKER_LISTENER_MULTIADDR=/ip4/0.0.0.0/udp/49595/quic-v1
+        restart: unless-stopped
+        user: 1101:1101
+    privacy-node-c-init:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest
+        volumes:
+            - privacy-node-c-data:/home/nonroot/data
+        entrypoint:
+            - bash
+            - -c
+            - |-
+              set -euo pipefail
+              DD="$${RL_DATADIR:-/home/nonroot/data}"
+              if [ -f "$$DD/.dev-bootstrap-complete" ]; then echo "[axyl-init] already initialized; skipping"; exit 0; fi
+              echo "[axyl-init] chain-id=$$RL_CHAIN_ID funded=$$RL_DEV_FUNDED_ACCOUNT datadir=$$DD"
+              rayls keytool generate validator --datadir "$$DD" --address "$$RL_DEV_FUNDED_ACCOUNT"
+              mkdir -p "$$DD/genesis/validators"
+              cp "$$DD/node-info.yaml" "$$DD/genesis/validators/validator.yaml"
+              rayls genesis --datadir "$$DD" --chain-id "$$RL_CHAIN_ID" --base-fee 0 --min-base-fee 0 --dev-funded-account "$$RL_DEV_FUNDED_ACCOUNT" --max-header-delay-ms 1000 --min-header-delay-ms 500 --epoch-duration-in-secs 60
+              touch "$$DD/.dev-bootstrap-complete"
+              chown -R 1101:1101 "$$DD"
+              echo "[axyl-init] ceremony complete"
+        environment:
+            - RL_BLS_PASSPHRASE=local
+            - RL_DATADIR=/home/nonroot/data
+            - RL_CHAIN_ID=12347
+            - RL_DEV_FUNDED_ACCOUNT=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+            - RL_EXTERNAL_PRIMARY_ADDR=/ip4/127.0.0.1/udp/49590/quic-v1
+            - RL_EXTERNAL_WORKER_ADDRS=/ip4/127.0.0.1/udp/49595/quic-v1
+        user: root
+    private-network-hub:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub:latest
+        volumes:
+            - commit-chain-data:/opt/besu/database
+        networks:
+            default:
+                aliases:
+                    - commit-chain
+                    - private-hub
+        ports:
+            - 127.0.0.1:3445:3445
+        healthcheck:
+            test:
+                - CMD-SHELL
+                - 'curl -X POST -H ''Content-Type: application/json'' --data ''{"jsonrpc":"2.0","method":"eth_getBlockByNumber","params":["latest", true],"id":1}'' 127.0.0.1:3445'
+            interval: 10s
+            timeout: 10s
+            retries: 5
+        environment:
+            - BESU_NODE_PRIVATE_KEY_FILE=/app/besu_node_key
+            - BESU_RPC_HTTP_ENABLED=true
+            - BESU_RPC_HTTP_PORT=3445
+            - BESU_RPC_HTTP_HOST=0.0.0.0
+            - BESU_RPC_HTTP_API=ETH,NET,WEB3,CLIQUE,ADMIN,DEBUG,TXPOOL,TRACE
+            - BESU_HOST_ALLOWLIST=*
+            - BESU_P2P_ENABLED=false
+            - BESU_DISCOVERY_ENABLED=false
+            - BESU_MIN_GAS_PRICE=0
+            - BESU_DATA_STORAGE_FORMAT=FOREST
+            - BESU_REVERT_REASON_ENABLED=true
+            - BESU_TX_POOL=sequenced
+            - BESU_DATA_PATH=/opt/besu/database
+            - BESU_NETWORK_ID=1337
+            - BESU_GENESIS_FILE=/app/var/genesis.json
+            - BESU_TX_POOL_RETENTION_HOURS=999
+            - BESU_TX_POOL_LIMIT_BY_ACCOUNT_PERCENTAGE=1.0
+            - BESU_TX_POOL_MAX_SIZE=20000
+            - BESU_RPC_HTTP_MAX_REQUEST_CONTENT_LENGTH=20971520
+            - BESU_RPC_HTTP_MAX_BATCH_SIZE=-1
+        restart: unless-stopped
+        user: "0:0"
+    proofs-api:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api:latest
+        ports:
+            - 127.0.0.1:3003:3003
+        healthcheck:
+            test:
+                - CMD-SHELL
+                - curl --fail http://127.0.0.1:3003/healthcheck
+            interval: 10s
+            timeout: 30s
+            retries: 20
+            start_period: 30s
+        restart: unless-stopped
+    public-chain:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest
+        command: /usr/local/bin/rayls node --datadir /home/nonroot/data --http --http.addr 0.0.0.0 --http.port 8845 --http.api all --full --storage.v2 --txpool.pending-max-count 50000 --txpool.pending-max-size 62144000 --txpool.basefee-max-count 50000 --txpool.basefee-max-size 1048556000 --txpool.queued-max-count 50000 --txpool.queued-max-size 1048556000 --txpool.max-pending-txns 50000 --txpool.max-new-txns 50000 --txpool.max-account-slots 50000 --txpool.gas-limit 999999999999 --txpool.max-tx-gas 999999999999 --txpool.max-tx-input-bytes 999999999999 --txpool.minimal-protocol-fee 0 --gpo.default-suggested-fee 0
+        volumes:
+            - public-chain-data:/home/nonroot/data
+        ports:
+            - 127.0.0.1:8845:8845
+        healthcheck:
+            test:
+                - CMD
+                - bash
+                - -c
+                - echo > /dev/tcp/127.0.0.1/8845
+            interval: 10s
+            timeout: 10s
+            retries: 10
+            start_period: 30s
+        depends_on:
+            public-chain-init:
+                condition: service_completed_successfully
+        environment:
+            - RUST_LOG=info
+            - RL_BLS_PASSPHRASE=local
+            - RAYLS_NETWORK=local
+            - PRIMARY_LISTENER_MULTIADDR=/ip4/0.0.0.0/udp/49590/quic-v1
+            - WORKER_LISTENER_MULTIADDR=/ip4/0.0.0.0/udp/49595/quic-v1
+        restart: unless-stopped
+        user: 1101:1101
+    public-chain-init:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest
+        volumes:
+            - public-chain-data:/home/nonroot/data
+        entrypoint:
+            - bash
+            - -c
+            - |-
+              set -euo pipefail
+              DD="$${RL_DATADIR:-/home/nonroot/data}"
+              if [ -f "$$DD/.dev-bootstrap-complete" ]; then echo "[axyl-init] already initialized; skipping"; exit 0; fi
+              echo "[axyl-init] chain-id=$$RL_CHAIN_ID funded=$$RL_DEV_FUNDED_ACCOUNT datadir=$$DD"
+              rayls keytool generate validator --datadir "$$DD" --address "$$RL_DEV_FUNDED_ACCOUNT"
+              mkdir -p "$$DD/genesis/validators"
+              cp "$$DD/node-info.yaml" "$$DD/genesis/validators/validator.yaml"
+              rayls genesis --datadir "$$DD" --chain-id "$$RL_CHAIN_ID" --base-fee 0 --min-base-fee 0 --dev-funded-account "$$RL_DEV_FUNDED_ACCOUNT" --max-header-delay-ms 1000 --min-header-delay-ms 500 --epoch-duration-in-secs 60
+              touch "$$DD/.dev-bootstrap-complete"
+              chown -R 1101:1101 "$$DD"
+              echo "[axyl-init] ceremony complete"
+        environment:
+            - RL_BLS_PASSPHRASE=local
+            - RL_DATADIR=/home/nonroot/data
+            - RL_CHAIN_ID=7331
+            - RL_DEV_FUNDED_ACCOUNT=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+            - RL_EXTERNAL_PRIMARY_ADDR=/ip4/127.0.0.1/udp/49590/quic-v1
+            - RL_EXTERNAL_WORKER_ADDRS=/ip4/127.0.0.1/udp/49595/quic-v1
+        user: root
+    pubrelayer-a:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest
+        command: --env /parfin/rayls-privacy-relayer-api/.A.env
+        volumes:
+            - shared-config:/parfin
+            - rayls-certs:/certs
+        ports:
+            - 127.0.0.1:9050:9000
+            - 127.0.0.1:4050:4050
+        depends_on:
+            contracts:
+                condition: service_healthy
+            nats:
+                condition: service_healthy
+            relayer-a:
+                condition: service_started
+        environment:
+            - ENV_FILE=/parfin/rayls-privacy-relayer-api/.A.env
+            - GO_DEBUG_PORT=4050
+            - OTEL_SERVICE_NAME=pubrelayer-a
+            - OTEL_SDK_DISABLED=true
+            - NATS_TLS_CA_FILE=/certs/ca.crt
+            - NATS_TLS_CERT_FILE=/certs/public-relayer.crt
+            - NATS_TLS_KEY_FILE=/certs/public-relayer.key
+            - CTS_CLIENT_TLS_CA_FILE=/certs/ca.crt
+            - CTS_CLIENT_TLS_CERT_FILE=/certs/public-relayer.crt
+            - CTS_CLIENT_TLS_KEY_FILE=/certs/public-relayer.key
+        restart: unless-stopped
+    pubrelayer-b:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest
+        command: --env /parfin/rayls-privacy-relayer-api/.B.env
+        volumes:
+            - shared-config:/parfin
+            - rayls-certs:/certs
+        ports:
+            - 127.0.0.1:9051:9000
+            - 127.0.0.1:4051:4051
+        depends_on:
+            contracts:
+                condition: service_healthy
+            nats:
+                condition: service_healthy
+            relayer-b:
+                condition: service_started
+        environment:
+            - ENV_FILE=/parfin/rayls-privacy-relayer-api/.B.env
+            - GO_DEBUG_PORT=4051
+            - OTEL_SERVICE_NAME=pubrelayer-b
+            - OTEL_SDK_DISABLED=true
+            - NATS_TLS_CA_FILE=/certs/ca.crt
+            - NATS_TLS_CERT_FILE=/certs/public-relayer.crt
+            - NATS_TLS_KEY_FILE=/certs/public-relayer.key
+            - CTS_CLIENT_TLS_CA_FILE=/certs/ca.crt
+            - CTS_CLIENT_TLS_CERT_FILE=/certs/public-relayer.crt
+            - CTS_CLIENT_TLS_KEY_FILE=/certs/public-relayer.key
+        restart: unless-stopped
+    pubrelayer-c:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest
+        command: --env /parfin/rayls-privacy-relayer-api/.C.env
+        volumes:
+            - shared-config:/parfin
+            - rayls-certs:/certs
+        ports:
+            - 127.0.0.1:9052:9000
+            - 127.0.0.1:4052:4052
+        depends_on:
+            contracts:
+                condition: service_healthy
+            nats:
+                condition: service_healthy
+            relayer-c:
+                condition: service_started
+        environment:
+            - ENV_FILE=/parfin/rayls-privacy-relayer-api/.C.env
+            - GO_DEBUG_PORT=4052
+            - OTEL_SERVICE_NAME=pubrelayer-c
+            - OTEL_SDK_DISABLED=true
+            - NATS_TLS_CA_FILE=/certs/ca.crt
+            - NATS_TLS_CERT_FILE=/certs/public-relayer.crt
+            - NATS_TLS_KEY_FILE=/certs/public-relayer.key
+            - CTS_CLIENT_TLS_CA_FILE=/certs/ca.crt
+            - CTS_CLIENT_TLS_CERT_FILE=/certs/public-relayer.crt
+            - CTS_CLIENT_TLS_KEY_FILE=/certs/public-relayer.key
+        restart: unless-stopped
+    relayer-a:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest
+        command: --env /parfin/rayls-privacy-relayer-api/.A.env
+        volumes:
+            - shared-config:/parfin
+            - rayls-certs:/certs
+        ports:
+            - 127.0.0.1:9000:9000
+            - 127.0.0.1:4010:4010
+        depends_on:
+            contracts:
+                condition: service_healthy
+            kos-a:
+                condition: service_started
+            nats:
+                condition: service_healthy
+            privacy-node-a:
+                condition: service_healthy
+            private-network-hub:
+                condition: service_healthy
+        environment:
+            - GO_DEBUG_PORT=4010
+            - OTEL_SERVICE_NAME=relayer-a
+            - OTEL_SDK_DISABLED=true
+            - NATS_TLS_CA_FILE=/certs/ca.crt
+            - NATS_TLS_CERT_FILE=/certs/private-relayer.crt
+            - NATS_TLS_KEY_FILE=/certs/private-relayer.key
+            - CTS_CLIENT_TLS_CA_FILE=/certs/ca.crt
+            - CTS_CLIENT_TLS_CERT_FILE=/certs/private-relayer.crt
+            - CTS_CLIENT_TLS_KEY_FILE=/certs/private-relayer.key
+        restart: unless-stopped
+    relayer-b:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest
+        command: --env /parfin/rayls-privacy-relayer-api/.B.env
+        volumes:
+            - shared-config:/parfin
+            - rayls-certs:/certs
+        ports:
+            - 127.0.0.1:9001:9001
+            - 127.0.0.1:4011:4011
+        depends_on:
+            contracts:
+                condition: service_healthy
+            kos-b:
+                condition: service_started
+            nats:
+                condition: service_healthy
+            privacy-node-b:
+                condition: service_healthy
+            private-network-hub:
+                condition: service_healthy
+        environment:
+            - GO_DEBUG_PORT=4011
+            - OTEL_SERVICE_NAME=relayer-b
+            - OTEL_SDK_DISABLED=true
+            - NATS_TLS_CA_FILE=/certs/ca.crt
+            - NATS_TLS_CERT_FILE=/certs/private-relayer.crt
+            - NATS_TLS_KEY_FILE=/certs/private-relayer.key
+            - CTS_CLIENT_TLS_CA_FILE=/certs/ca.crt
+            - CTS_CLIENT_TLS_CERT_FILE=/certs/private-relayer.crt
+            - CTS_CLIENT_TLS_KEY_FILE=/certs/private-relayer.key
+        restart: unless-stopped
+    relayer-c:
+        image: public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest
+        command: --env /parfin/rayls-privacy-relayer-api/.C.env
+        volumes:
+            - shared-config:/parfin
+            - rayls-certs:/certs
+        ports:
+            - 127.0.0.1:9002:9002
+            - 127.0.0.1:4012:4012
+        depends_on:
+            contracts:
+                condition: service_healthy
+            kos-c:
+                condition: service_started
+            nats:
+                condition: service_healthy
+            privacy-node-c:
+                condition: service_healthy
+            private-network-hub:
+                condition: service_healthy
+        environment:
+            - GO_DEBUG_PORT=4012
+            - OTEL_SERVICE_NAME=relayer-c
+            - OTEL_SDK_DISABLED=true
+            - NATS_TLS_CA_FILE=/certs/ca.crt
+            - NATS_TLS_CERT_FILE=/certs/private-relayer.crt
+            - NATS_TLS_KEY_FILE=/certs/private-relayer.key
+            - CTS_CLIENT_TLS_CA_FILE=/certs/ca.crt
+            - CTS_CLIENT_TLS_CERT_FILE=/certs/private-relayer.crt
+            - CTS_CLIENT_TLS_KEY_FILE=/certs/private-relayer.key
+        restart: unless-stopped
+volumes:
+    commit-chain-data: {}
+    postgres-data: {}
+    privacy-node-a-data: {}
+    privacy-node-b-data: {}
+    privacy-node-c-data: {}
+    public-chain-data: {}
+    rayls-certs: {}
+    shared-config: {}

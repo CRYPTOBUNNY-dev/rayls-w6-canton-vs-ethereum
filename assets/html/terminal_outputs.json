@@ -1,0 +1,30 @@
+{
+ "canton": [
+  {
+   "cmd": "jq -c '{pass,A:.bankA_party_acs_iou_count,B:.bankB_party_acs_iou_count,C:.competitorC_party_acs_count,C_node:.competitorC_node_operator_acs_all_count,C_ctrl:.competitorC_sees_control_contract,A_host:.bankA_node_operator_acs_all_count,ms:.latency_submit_to_commit.median_ms}' evidence/canton/pass{1,2}.json",
+   "out": "{\"pass\":\"pass1\",\"A\":10,\"B\":10,\"C\":0,\"C_node\":0,\"C_ctrl\":true,\"A_host\":10,\"ms\":946.3}\n{\"pass\":\"pass2\",\"A\":10,\"B\":10,\"C\":0,\"C_node\":0,\"C_ctrl\":true,\"A_host\":10,\"ms\":944.1}"
+  },
+  {
+   "cmd": "python3 verify.py | grep -E \"claim A(3|4|5|6|8|10) |RESULT\"",
+   "out": "PASS claim A3 - Canton pass1: Competitor C party sees 0 = 0\nPASS claim A4 - Canton pass1: Competitor C node operator sees 0 (all parties) = 0\nPASS claim A5 - Canton pass1 control: C sees a contract it is a party to = True\nPASS claim A6 - Canton pass1 caveat: Bank A node operator reads all 10 = 10\nPASS claim A8 - Canton pass2 (clean rerun): Competitor C sees 0 = 0\nPASS claim A10 - Canton pass2 control: C sees its own contract = True\nRESULT: 198/198 checks passed (100%) -> ALL PASS"
+  }
+ ],
+ "eth": [
+  {
+   "cmd": "jq -c '{block:.pinned_block,wallets:.spy_holders.walletCount,top:.spy_holders.top5[0].balance,investors:.spy_compliance_counters[\"getTotalInvestorsCount()\"],us:.spy_compliance_counters[\"getUSInvestorsCount()\"]}' evidence/ethereum/buidl_spy_test.json",
+   "out": "{\"block\":26611214,\"wallets\":55,\"top\":55230786.07,\"investors\":90,\"us\":32}"
+  },
+  {
+   "cmd": "jq -c '{outsider:.gate_test.eth_call_transfer_to_outsider.detail,ctrl_reverted:.gate_test.eth_call_transfer_to_control_holder.reverted}' evidence/ethereum/buidl_spy_test.json",
+   "out": "{\"outsider\":\"execution reverted: Wallet not in registry service\",\"ctrl_reverted\":false}"
+  },
+  {
+   "cmd": "jq -c '{chain:.chainId,block:.pinned_block,module:.gated_token.compliance_impl_verified.name,blocked:.gate_test.blocked_case.canTransfer,revert:.gate_test.blocked_case.eth_call_transfer.data[0:10],ctrl:.gate_test.passing_control.canTransfer,gap:.finality_cost.median_gap_blocks}' evidence/rayls/mainnet_check.json",
+   "out": "{\"chain\":72957,\"block\":16285255,\"module\":\"ComplianceModuleV2\",\"blocked\":false,\"revert\":\"0x0522e404\",\"ctrl\":true,\"gap\":0}"
+  },
+  {
+   "cmd": "python3 verify.py | grep -E \"claim (B9|B11|C4|C5|C6|C8) |RESULT\"",
+   "out": "PASS claim B9 - Gate blocks non-registered wallet (eth_call reverts) = True\nPASS claim B11 - Passing control to registered holder: reverted is false = False\nPASS claim C4 - Blocked case: pre-gate holder -> attested, canTransfer is false = False\nPASS claim C5 - Blocked case reverts with CannotTransfer selector = 0x0522e404000000000000000000000000a54f6ac333dc33ee1f315b758f...\nPASS claim C6 - Passing control attested -> attested = True\nPASS claim C8 - Rayls latest-finalized gap, median of 10 samples = 0\nRESULT: 198/198 checks passed (100%) -> ALL PASS"
+  }
+ ]
+}

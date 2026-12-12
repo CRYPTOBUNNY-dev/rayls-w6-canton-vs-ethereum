@@ -1,0 +1,980 @@
+{
+  "generated_at_utc": "2026-12-12T05:54:13.236114+00:00",
+  "proof": "I - 5-Ledger Selective Visibility Boundary Test (clean deployment #2)",
+  "environment": "GitHub Codespace standardLinux32gb (4 vCPU, 16 GB), Rayls CLI v2.1.0, local loopback",
+  "chain_ids": {
+    "A": 12345,
+    "B": 12346,
+    "C": 12347,
+    "PUB": 7331,
+    "PNH": 1337
+  },
+  "token": {
+    "symbol": "SPYB",
+    "private_token_A": "0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057",
+    "resource_id": "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563",
+    "public_mirror_7331": "0xC7be7CE8A2D22538DC8a942a08fDd02c2b6F4812",
+    "minted_on_A": 1000000
+  },
+  "actors": {
+    "bank_a_operator": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "bankB_priv": "0x5Cf369292f5C2357f14702bbf470Efe9e96ec3C6",
+    "pub_recip": "0xc5F44e533A529497ab8e7232EEaC312cAf9f4d92"
+  },
+  "amounts": {
+    "private_A_to_B_each": 137421,
+    "private_repeats": 3,
+    "public_bridge": 88513
+  },
+  "t0_state": {
+    "A_supply": 1000000,
+    "A_operator": 1000000,
+    "B_mirror": "0x0000000000000000000000000000000000000000",
+    "C_mirror": "0x0000000000000000000000000000000000000000",
+    "PUB_mirror_code_bytes": 3860,
+    "PUB_supply": 0
+  },
+  "leg1_private_A_to_B": {
+    "transfers": [
+      {
+        "fn": "teleportAtomic",
+        "tx_hash": "0x76d95d572d9ac6ef8998bb40ce7604be0210e738ba896e12e2bb2b1674be87da",
+        "status": 1,
+        "block_A": 1466,
+        "gas_used": 291041,
+        "to": "0x5Cf369292f5C2357f14702bbf470Efe9e96ec3C6",
+        "amount": 137421,
+        "dest_chain": 12346,
+        "t_submit": 1797054853.3124087,
+        "latency_A_receipt_s": 0.631,
+        "block_marks_at_submit": {
+          "PNH": 844,
+          "PUB": 1471,
+          "B": 1483,
+          "C": 1483
+        },
+        "B_balance_after": 137421,
+        "latency_end_to_end_B_s": 10.023
+      },
+      {
+        "fn": "teleportAtomic",
+        "tx_hash": "0x8c8d89c020582b81caf9ad0fdd477b2c34bac88b395b5f0d0f924b42ef1cec4b",
+        "status": 1,
+        "block_A": 1483,
+        "gas_used": 273941,
+        "to": "0x5Cf369292f5C2357f14702bbf470Efe9e96ec3C6",
+        "amount": 137421,
+        "dest_chain": 12346,
+        "t_submit": 1797054863.3535879,
+        "latency_A_receipt_s": 0.63,
+        "block_marks_at_submit": {
+          "PNH": 854,
+          "PUB": 1488,
+          "B": 1502,
+          "C": 1502
+        },
+        "B_balance_after": 274842,
+        "latency_end_to_end_B_s": 12.041
+      },
+      {
+        "fn": "teleportAtomic",
+        "tx_hash": "0xee68a523a968dd4e6533662796742de5914f97c5f685ecc38afab5caf4455003",
+        "status": 1,
+        "block_A": 1506,
+        "gas_used": 273941,
+        "to": "0x5Cf369292f5C2357f14702bbf470Efe9e96ec3C6",
+        "amount": 137421,
+        "dest_chain": 12346,
+        "t_submit": 1797054875.413378,
+        "latency_A_receipt_s": 0.687,
+        "block_marks_at_submit": {
+          "PNH": 866,
+          "PUB": 1506,
+          "B": 1524,
+          "C": 1524
+        },
+        "B_balance_after": 412263,
+        "latency_end_to_end_B_s": 12.063
+      }
+    ],
+    "mirror_on_B": "0x4878638dF091A638e0dF0E5D59E73F639f76499C",
+    "latency_local_loopback_NOT_WAN": {
+      "end_to_end_B_s": {
+        "min": 10.023,
+        "median": 12.041,
+        "max": 12.063
+      },
+      "A_receipt_s": {
+        "min": 0.63,
+        "median": 0.631,
+        "max": 0.687
+      }
+    }
+  },
+  "pre_bridge": {
+    "C": {
+      "ledger": "C",
+      "chain_id": 12347,
+      "blocks_scanned": [
+        0,
+        1544
+      ],
+      "tx_lookups": {
+        "0x76d95d572d9ac6ef8998bb40ce7604be0210e738ba896e12e2bb2b1674be87da": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0x8c8d89c020582b81caf9ad0fdd477b2c34bac88b395b5f0d0f924b42ef1cec4b": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0xee68a523a968dd4e6533662796742de5914f97c5f685ecc38afab5caf4455003": {
+          "getTransaction": false,
+          "getReceipt": false
+        }
+      },
+      "transfer_logs_total": 0,
+      "log_topic_hits": {
+        "bankB_priv": []
+      },
+      "code_at": {
+        "0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057": 0
+      },
+      "raw_txs_scanned": 195,
+      "raw_addr_hits": {
+        "bankB_priv": []
+      },
+      "raw_amount_word_hits": [],
+      "tx_senders": {
+        "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266": 172,
+        "0xFF930f8E9Fd4d33D8277c9561Dd2346C46305030": 9,
+        "0x7F959d0cA455DfF402D6389af78a484fD924f3B3": 5,
+        "0xE0CfAa4F2e831FBFdF0B94DFbf1E5EBdA8D12Ffb": 7,
+        "0xDb0b7465249B0fd9917D87AEA79095b5203F4189": 2
+      },
+      "counts": {
+        "bankB_priv": {
+          "log_hits": 0,
+          "raw_hits": 0
+        }
+      }
+    },
+    "PUB": {
+      "ledger": "PUB",
+      "chain_id": 7331,
+      "blocks_scanned": [
+        0,
+        1532
+      ],
+      "tx_lookups": {
+        "0x76d95d572d9ac6ef8998bb40ce7604be0210e738ba896e12e2bb2b1674be87da": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0x8c8d89c020582b81caf9ad0fdd477b2c34bac88b395b5f0d0f924b42ef1cec4b": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0xee68a523a968dd4e6533662796742de5914f97c5f685ecc38afab5caf4455003": {
+          "getTransaction": false,
+          "getReceipt": false
+        }
+      },
+      "transfer_logs_total": 15,
+      "log_topic_hits": {
+        "bankB_priv": []
+      },
+      "code_at": {
+        "0xC7be7CE8A2D22538DC8a942a08fDd02c2b6F4812": 3860
+      },
+      "raw_txs_scanned": 164,
+      "raw_addr_hits": {
+        "bankB_priv": []
+      },
+      "raw_amount_word_hits": [],
+      "tx_senders": {
+        "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266": 159,
+        "0xa274d9565e96ab24620551F21Dfa738b40302C4b": 1,
+        "0x2cA3ef9591A0F1aBaBD9e3F9eEb1471b06E1B797": 1,
+        "0x994a942698255345386aeE67a05ee1F9014B4F53": 2,
+        "0x5569919c0B3b8Eb0A0Aa2b0E2114318925E15eeA": 1
+      },
+      "counts": {
+        "bankB_priv": {
+          "log_hits": 0,
+          "raw_hits": 0
+        }
+      },
+      "mirror_supply": 0
+    }
+  },
+  "leg2_private_A_to_public": {
+    "fn": "teleportToPublicChain",
+    "tx_hash": "0x89f14c9e41cb3cf48a5695fa0e9233fe32044275b025eaa696947bb803ef582c",
+    "status": 0,
+    "block_A": 1537,
+    "gas_used": 34846,
+    "to": "0xc5F44e533A529497ab8e7232EEaC312cAf9f4d92",
+    "amount": 88513,
+    "dest_chain": 7331,
+    "t_submit": 1797054892.7256613,
+    "latency_A_receipt_s": 0.943,
+    "block_marks_at_submit": {
+      "PNH": 883,
+      "PUB": 1536,
+      "B": 1553,
+      "C": 1554
+    },
+    "PUB_balance_after": null,
+    "latency_end_to_end_PUB_s": null
+  },
+  "leg2_public_chain_delivery_txs": [],
+  "scans_post_bridge": {
+    "A": {
+      "ledger": "A",
+      "chain_id": 12345,
+      "blocks_scanned": [
+        0,
+        1974
+      ],
+      "tx_lookups": {
+        "0x76d95d572d9ac6ef8998bb40ce7604be0210e738ba896e12e2bb2b1674be87da": {
+          "getTransaction": true,
+          "getReceipt": true
+        },
+        "0x8c8d89c020582b81caf9ad0fdd477b2c34bac88b395b5f0d0f924b42ef1cec4b": {
+          "getTransaction": true,
+          "getReceipt": true
+        },
+        "0xee68a523a968dd4e6533662796742de5914f97c5f685ecc38afab5caf4455003": {
+          "getTransaction": true,
+          "getReceipt": true
+        },
+        "0x89f14c9e41cb3cf48a5695fa0e9233fe32044275b025eaa696947bb803ef582c": {
+          "getTransaction": true,
+          "getReceipt": true
+        }
+      },
+      "transfer_logs_total": 4,
+      "log_topic_hits": {
+        "bankB_priv": [],
+        "pub_recip": []
+      },
+      "code_at": {
+        "0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057": 14072
+      },
+      "raw_txs_scanned": 207,
+      "raw_addr_hits": {
+        "bankB_priv": [
+          {
+            "block": 1466,
+            "tx": "0x76d95d572d9ac6ef8998bb40ce7604be0210e738ba896e12e2bb2b1674be87da",
+            "match": "addr:bankB_priv"
+          },
+          {
+            "block": 1483,
+            "tx": "0x8c8d89c020582b81caf9ad0fdd477b2c34bac88b395b5f0d0f924b42ef1cec4b",
+            "match": "addr:bankB_priv"
+          },
+          {
+            "block": 1506,
+            "tx": "0xee68a523a968dd4e6533662796742de5914f97c5f685ecc38afab5caf4455003",
+            "match": "addr:bankB_priv"
+          }
+        ],
+        "pub_recip": [
+          {
+            "block": 1537,
+            "tx": "0x89f14c9e41cb3cf48a5695fa0e9233fe32044275b025eaa696947bb803ef582c",
+            "match": "addr:pub_recip"
+          }
+        ]
+      },
+      "raw_amount_word_hits": [
+        {
+          "block": 1466,
+          "tx": "0x76d95d572d9ac6ef8998bb40ce7604be0210e738ba896e12e2bb2b1674be87da",
+          "match": "amount_word:137421"
+        },
+        {
+          "block": 1483,
+          "tx": "0x8c8d89c020582b81caf9ad0fdd477b2c34bac88b395b5f0d0f924b42ef1cec4b",
+          "match": "amount_word:137421"
+        },
+        {
+          "block": 1506,
+          "tx": "0xee68a523a968dd4e6533662796742de5914f97c5f685ecc38afab5caf4455003",
+          "match": "amount_word:137421"
+        },
+        {
+          "block": 1537,
+          "tx": "0x89f14c9e41cb3cf48a5695fa0e9233fe32044275b025eaa696947bb803ef582c",
+          "match": "amount_word:88513"
+        }
+      ],
+      "tx_senders": {
+        "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266": 182,
+        "0x3e9D292100EeaB59EA7018484E57056ef1A18c4e": 9,
+        "0xfFCC0454FC2518Dc915f8fd211fbF1d84a9C5031": 5,
+        "0x84950A0571608578742BeB26b80005C8e5d60BCC": 7,
+        "0xc7B2A83f86DF1730F7Da128Dd7767471A5551f15": 2,
+        "0x0756f268161bb9d84b0554E65B2c6bb5B5B54b59": 1,
+        "0x2A1F85e374F120D539Db1b5E95549a44caF9dCbc": 1
+      },
+      "counts": {
+        "bankB_priv": {
+          "log_hits": 0,
+          "raw_hits": 3
+        },
+        "pub_recip": {
+          "log_hits": 0,
+          "raw_hits": 1
+        }
+      }
+    },
+    "B": {
+      "ledger": "B",
+      "chain_id": 12346,
+      "blocks_scanned": [
+        0,
+        1971
+      ],
+      "tx_lookups": {
+        "0x76d95d572d9ac6ef8998bb40ce7604be0210e738ba896e12e2bb2b1674be87da": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0x8c8d89c020582b81caf9ad0fdd477b2c34bac88b395b5f0d0f924b42ef1cec4b": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0xee68a523a968dd4e6533662796742de5914f97c5f685ecc38afab5caf4455003": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0x89f14c9e41cb3cf48a5695fa0e9233fe32044275b025eaa696947bb803ef582c": {
+          "getTransaction": false,
+          "getReceipt": false
+        }
+      },
+      "transfer_logs_total": 6,
+      "log_topic_hits": {
+        "bankB_priv": [
+          {
+            "block": 1502,
+            "tx": "0xce26bc534e991107dd8a4369c0b32874a7215348078b3838eb80080a3beab7d2",
+            "contract": "0x4878638dF091A638e0dF0E5D59E73F639f76499C",
+            "value": 137421
+          },
+          {
+            "block": 1524,
+            "tx": "0x05d5baca0b12b6eb5a0855aaa437062f1c0c4f0513f1bb0e2b15912a3fbf7d75",
+            "contract": "0x4878638dF091A638e0dF0E5D59E73F639f76499C",
+            "value": 137421
+          },
+          {
+            "block": 1545,
+            "tx": "0x223a62d41ced41625fcce4b45f93e75333ce2b493efab218bc5bba6dca30859f",
+            "contract": "0x4878638dF091A638e0dF0E5D59E73F639f76499C",
+            "value": 137421
+          }
+        ],
+        "pub_recip": []
+      },
+      "code_at": {
+        "0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057": 0,
+        "0x4878638dF091A638e0dF0E5D59E73F639f76499C": 14072
+      },
+      "raw_txs_scanned": 201,
+      "raw_addr_hits": {
+        "bankB_priv": [
+          {
+            "block": 1492,
+            "tx": "0x3afabd865479681fd776f9649dd6a3261333313e0ec33a619f9908bfaa7d15f4",
+            "match": "addr:bankB_priv"
+          },
+          {
+            "block": 1502,
+            "tx": "0xce26bc534e991107dd8a4369c0b32874a7215348078b3838eb80080a3beab7d2",
+            "match": "addr:bankB_priv"
+          },
+          {
+            "block": 1515,
+            "tx": "0xf9dcffc16c9580ada086a9e8ccef7efe3b557b6509e7429ad4c35d25b741a15d",
+            "match": "addr:bankB_priv"
+          },
+          {
+            "block": 1524,
+            "tx": "0x05d5baca0b12b6eb5a0855aaa437062f1c0c4f0513f1bb0e2b15912a3fbf7d75",
+            "match": "addr:bankB_priv"
+          },
+          {
+            "block": 1537,
+            "tx": "0x74e765f14bf80bbbb7f5e53a6973082b1fa20284c17e1b5f80d8b7768637232b",
+            "match": "addr:bankB_priv"
+          },
+          {
+            "block": 1545,
+            "tx": "0x223a62d41ced41625fcce4b45f93e75333ce2b493efab218bc5bba6dca30859f",
+            "match": "addr:bankB_priv"
+          }
+        ],
+        "pub_recip": []
+      },
+      "raw_amount_word_hits": [
+        {
+          "block": 1492,
+          "tx": "0x3afabd865479681fd776f9649dd6a3261333313e0ec33a619f9908bfaa7d15f4",
+          "match": "amount_word:137421"
+        },
+        {
+          "block": 1502,
+          "tx": "0xce26bc534e991107dd8a4369c0b32874a7215348078b3838eb80080a3beab7d2",
+          "match": "amount_word:137421"
+        },
+        {
+          "block": 1515,
+          "tx": "0xf9dcffc16c9580ada086a9e8ccef7efe3b557b6509e7429ad4c35d25b741a15d",
+          "match": "amount_word:137421"
+        },
+        {
+          "block": 1524,
+          "tx": "0x05d5baca0b12b6eb5a0855aaa437062f1c0c4f0513f1bb0e2b15912a3fbf7d75",
+          "match": "amount_word:137421"
+        },
+        {
+          "block": 1537,
+          "tx": "0x74e765f14bf80bbbb7f5e53a6973082b1fa20284c17e1b5f80d8b7768637232b",
+          "match": "amount_word:137421"
+        },
+        {
+          "block": 1545,
+          "tx": "0x223a62d41ced41625fcce4b45f93e75333ce2b493efab218bc5bba6dca30859f",
+          "match": "amount_word:137421"
+        }
+      ],
+      "tx_senders": {
+        "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266": 172,
+        "0x331B538430A5604D256245D26C4f4096ad71C24b": 3,
+        "0x2FAee60e648f713f10804732470391C63A357A1f": 14,
+        "0xB43edFad2A35600B7E91A761802e15944D6041b1": 8,
+        "0x0114B45D73b3C7Bdd315523d30Ec0fa7FD99a881": 3,
+        "0xd19BecB54923a8633797882656d8D79b76fbB897": 1
+      },
+      "counts": {
+        "bankB_priv": {
+          "log_hits": 3,
+          "raw_hits": 6
+        },
+        "pub_recip": {
+          "log_hits": 0,
+          "raw_hits": 0
+        }
+      }
+    },
+    "C": {
+      "ledger": "C",
+      "chain_id": 12347,
+      "blocks_scanned": [
+        0,
+        1985
+      ],
+      "tx_lookups": {
+        "0x76d95d572d9ac6ef8998bb40ce7604be0210e738ba896e12e2bb2b1674be87da": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0x8c8d89c020582b81caf9ad0fdd477b2c34bac88b395b5f0d0f924b42ef1cec4b": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0xee68a523a968dd4e6533662796742de5914f97c5f685ecc38afab5caf4455003": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0x89f14c9e41cb3cf48a5695fa0e9233fe32044275b025eaa696947bb803ef582c": {
+          "getTransaction": false,
+          "getReceipt": false
+        }
+      },
+      "transfer_logs_total": 0,
+      "log_topic_hits": {
+        "bankB_priv": [],
+        "pub_recip": []
+      },
+      "code_at": {
+        "0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057": 0,
+        "0x4878638dF091A638e0dF0E5D59E73F639f76499C": 0
+      },
+      "raw_txs_scanned": 195,
+      "raw_addr_hits": {
+        "bankB_priv": [],
+        "pub_recip": []
+      },
+      "raw_amount_word_hits": [],
+      "tx_senders": {
+        "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266": 172,
+        "0xFF930f8E9Fd4d33D8277c9561Dd2346C46305030": 9,
+        "0x7F959d0cA455DfF402D6389af78a484fD924f3B3": 5,
+        "0xE0CfAa4F2e831FBFdF0B94DFbf1E5EBdA8D12Ffb": 7,
+        "0xDb0b7465249B0fd9917D87AEA79095b5203F4189": 2
+      },
+      "counts": {
+        "bankB_priv": {
+          "log_hits": 0,
+          "raw_hits": 0
+        },
+        "pub_recip": {
+          "log_hits": 0,
+          "raw_hits": 0
+        }
+      }
+    },
+    "PUB": {
+      "ledger": "PUB",
+      "chain_id": 7331,
+      "blocks_scanned": [
+        0,
+        1975
+      ],
+      "tx_lookups": {
+        "0x76d95d572d9ac6ef8998bb40ce7604be0210e738ba896e12e2bb2b1674be87da": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0x8c8d89c020582b81caf9ad0fdd477b2c34bac88b395b5f0d0f924b42ef1cec4b": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0xee68a523a968dd4e6533662796742de5914f97c5f685ecc38afab5caf4455003": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0x89f14c9e41cb3cf48a5695fa0e9233fe32044275b025eaa696947bb803ef582c": {
+          "getTransaction": false,
+          "getReceipt": false
+        }
+      },
+      "transfer_logs_total": 15,
+      "log_topic_hits": {
+        "bankB_priv": [],
+        "pub_recip": []
+      },
+      "code_at": {
+        "0xC7be7CE8A2D22538DC8a942a08fDd02c2b6F4812": 3860,
+        "0xaB7B4c595d3cE8C85e16DA86630f2fc223B05057": 0
+      },
+      "raw_txs_scanned": 164,
+      "raw_addr_hits": {
+        "bankB_priv": [],
+        "pub_recip": []
+      },
+      "raw_amount_word_hits": [],
+      "tx_senders": {
+        "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266": 159,
+        "0xa274d9565e96ab24620551F21Dfa738b40302C4b": 1,
+        "0x2cA3ef9591A0F1aBaBD9e3F9eEb1471b06E1B797": 1,
+        "0x994a942698255345386aeE67a05ee1F9014B4F53": 2,
+        "0x5569919c0B3b8Eb0A0Aa2b0E2114318925E15eeA": 1
+      },
+      "counts": {
+        "bankB_priv": {
+          "log_hits": 0,
+          "raw_hits": 0
+        },
+        "pub_recip": {
+          "log_hits": 0,
+          "raw_hits": 0
+        }
+      }
+    },
+    "PNH": {
+      "ledger": "PNH",
+      "chain_id": 1337,
+      "blocks_scanned": [
+        844,
+        1140
+      ],
+      "tx_lookups": {
+        "0x76d95d572d9ac6ef8998bb40ce7604be0210e738ba896e12e2bb2b1674be87da": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0x8c8d89c020582b81caf9ad0fdd477b2c34bac88b395b5f0d0f924b42ef1cec4b": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0xee68a523a968dd4e6533662796742de5914f97c5f685ecc38afab5caf4455003": {
+          "getTransaction": false,
+          "getReceipt": false
+        },
+        "0x89f14c9e41cb3cf48a5695fa0e9233fe32044275b025eaa696947bb803ef582c": {
+          "getTransaction": false,
+          "getReceipt": false
+        }
+      },
+      "transfer_logs_total": 0,
+      "log_topic_hits": {
+        "bankB_priv": [],
+        "pub_recip": []
+      },
+      "code_at": {},
+      "raw_txs_scanned": 54,
+      "raw_addr_hits": {
+        "bankB_priv": [],
+        "pub_recip": []
+      },
+      "raw_amount_word_hits": [],
+      "tx_senders": {
+        "0x76049fa49034ca9800D726c8753303F7aB8d909b": 4,
+        "0x876e65821387eA54E0E7439242A30003E7CB6293": 5,
+        "0x54b157d0Eb678FC4D4286440CB64dc53be5e327d": 5,
+        "0xE31CABe7223F131b95C6A31A13001b88DF6B40cA": 4,
+        "0xB263f0b5E8CB91FA0e000CeAA1AbBa7DeC3E8bD8": 4,
+        "0x7cfA51b7cA71d16703D4F1bFaE75D4418c00597f": 3,
+        "0xc6Ad9D04ca11e5399530C46C166C21d2a166c7fa": 4,
+        "0xd03F24b7277c9a4bC662E24100Ee4C5aBEa802c3": 4,
+        "0xde67Db1A4400cF841e7cC4698d81f46A6D3E8855": 3,
+        "0x19DF19a6FB953EA60D170bbe03eC79c06CE23D4b": 3,
+        "0xCc182858Faa19586498df5C911211824AF0C0b6E": 3,
+        "0x1c48CAcBCB9C9617A5F81299645482fa51D88f87": 3,
+        "0x8a0f8bcF09F87EfDA6E4DD79bbF09e43Fd518641": 3,
+        "0x73Ce26Ba604912ffb1f4398bd914eA11bA2809B6": 3,
+        "0xF0FEc113de70Cf093cB1b61514B8503249Ba3B62": 3
+      },
+      "counts": {
+        "bankB_priv": {
+          "log_hits": 0,
+          "raw_hits": 0
+        },
+        "pub_recip": {
+          "log_hits": 0,
+          "raw_hits": 0
+        }
+      }
+    }
+  },
+  "balances_post_bridge": {
+    "A": {
+      "operator_balance": 587737,
+      "totalSupply": 587737,
+      "bankB_priv_balance": 0,
+      "pub_recip_balance": 0
+    },
+    "B": {
+      "mirror": "0x4878638dF091A638e0dF0E5D59E73F639f76499C",
+      "bankB_priv_balance": 412263,
+      "totalSupply": 412263,
+      "pub_recip_balance": 0
+    },
+    "C": {
+      "mirror": "0x0000000000000000000000000000000000000000",
+      "bankB_priv_balance": null,
+      "totalSupply": null,
+      "code_at_B_mirror_addr": 0
+    },
+    "PUB": {
+      "mirror": "0xC7be7CE8A2D22538DC8a942a08fDd02c2b6F4812",
+      "pub_recip_balance": 0,
+      "totalSupply": 0,
+      "bankB_priv_balance": 0,
+      "operator_balance": 0,
+      "code_at_B_mirror_addr": 0
+    }
+  },
+  "auditor_view": {
+    "audit_tokens": {
+      "data": [
+        {
+          "resourceId": "290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563",
+          "name": "SPYB_Pass2Bridge",
+          "symbol": "SPYB",
+          "metadataURL": "",
+          "decimals": 18,
+          "issuerId": "12345",
+          "status": "active",
+          "ercStandard": "erc20",
+          "totalSupply": "1000000",
+          "circulatingSupply": [
+            {
+              "participantId": "12345",
+              "balance": "587737"
+            },
+            {
+              "participantId": "12346",
+              "balance": "412263"
+            }
+          ],
+          "frozenChainIds": [],
+          "createdAt": "2026-12-12T05:48:55Z",
+          "updatedAt": "2026-12-12T05:49:22Z"
+        }
+      ],
+      "total": 1,
+      "limit": 10,
+      "page": 1
+    },
+    "audit_transactions": {
+      "data": [
+        {
+          "type": "ATOMIC",
+          "id": "03b08d865990537e23b67f08b5f6dad158295d68b5db3aeda2b708cdbab0df06",
+          "idType": "message_id",
+          "createdAt": "2026-12-12 05:54:38.729411 +0000 UTC",
+          "sourceChainId": "12345",
+          "sourceAddress": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        },
+        {
+          "type": "ATOMIC",
+          "id": "c89c4757261e697398c2226d417078b5fd69c5d58b47cbb22556f0412d8f3440",
+          "idType": "message_id",
+          "createdAt": "2026-12-12 05:54:26.728283 +0000 UTC",
+          "sourceChainId": "12345",
+          "sourceAddress": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        },
+        {
+          "type": "ATOMIC",
+          "id": "3537a377fcbb727770e2a54ee0663ee0ef56740682af91cd58bb15a602f40f02",
+          "idType": "message_id",
+          "createdAt": "2026-12-12 05:54:16.730124 +0000 UTC",
+          "sourceChainId": "12345",
+          "sourceAddress": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+        }
+      ],
+      "total": 3,
+      "limit": 50,
+      "page": 1
+    },
+    "audit_participants": [
+      {
+        "id": "08f158f5-43ec-406f-9040-6d75ad47e859",
+        "createdAt": "2026-12-12T05:41:10Z",
+        "updatedAt": "2026-12-12T05:46:07.755695Z",
+        "chainId": 999,
+        "name": "Auditor",
+        "ownerId": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "status": "active",
+        "role": "auditor",
+        "allowedToBroadcast": true,
+        "isFlagged": false
+      },
+      {
+        "id": "7d5ff16d-31e0-45ce-bbc3-fe5fe051a861",
+        "createdAt": "2026-12-12T05:41:12Z",
+        "updatedAt": "2026-12-12T05:46:07.784572Z",
+        "chainId": 12345,
+        "name": "Participant-12345",
+        "ownerId": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "status": "active",
+        "role": "issuer",
+        "allowedToBroadcast": true,
+        "isFlagged": false
+      },
+      {
+        "id": "040d610e-70fa-45aa-bb5a-279bbe785b5f",
+        "createdAt": "2026-12-12T05:41:12Z",
+        "updatedAt": "2026-12-12T05:46:07.787894Z",
+        "chainId": 12346,
+        "name": "Participant-12346",
+        "ownerId": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "status": "active",
+        "role": "issuer",
+        "allowedToBroadcast": true,
+        "isFlagged": false
+      },
+      {
+        "id": "7f4150ae-7e60-4f44-b071-c6635c840894",
+        "createdAt": "2026-12-12T05:41:12Z",
+        "updatedAt": "2026-12-12T05:46:07.791407Z",
+        "chainId": 12347,
+        "name": "Participant-12347",
+        "ownerId": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "status": "active",
+        "role": "issuer",
+        "allowedToBroadcast": true,
+        "isFlagged": false
+      }
+    ],
+    "token_status": {
+      "error": "HTTP Error 401: Unauthorized"
+    },
+    "resource_info_all_chains": {
+      "error": "HTTP Error 401: Unauthorized"
+    },
+    "audit_transaction_details": [
+      {
+        "id": "03b08d865990537e23b67f08b5f6dad158295d68b5db3aeda2b708cdbab0df06",
+        "detail": {
+          "id": "7c774bcb-3923-4191-9107-9b5e2a15abe6",
+          "messageId": "03b08d865990537e23b67f08b5f6dad158295d68b5db3aeda2b708cdbab0df06",
+          "destinationTransactionHash": "0x223a62d41ced41625fcce4b45f93e75333ce2b493efab218bc5bba6dca30859f",
+          "status": "executed",
+          "sourceChainId": "12345",
+          "destinationChainId": "12346",
+          "sourceTimestamp": "1797054876",
+          "destinationTimestamp": "1797054887",
+          "sourceAddress": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "destinationAddress": "0x5cf369292f5c2357f14702bbf470efe9e96ec3c6",
+          "amount": "137421",
+          "resourceId": "290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563",
+          "messageType": "erc20",
+          "tokenName": "SPYB_Pass2Bridge",
+          "tokenSymbol": "SPYB",
+          "tokenDecimals": 18,
+          "protocol": "ATOMIC",
+          "payload": "c0251d550000000000000000000000005cf369292f5c2357f14702bbf470efe9e96ec3c600000000000000000000000000000000000000000000000000000000000218cd",
+          "type": "transaction",
+          "createdAt": "2026-12-12 05:54:38.729411 +0000 UTC"
+        }
+      },
+      {
+        "id": "c89c4757261e697398c2226d417078b5fd69c5d58b47cbb22556f0412d8f3440",
+        "detail": {
+          "id": "4758f9fa-f2f6-4a0f-b1e4-17dbff97061c",
+          "messageId": "c89c4757261e697398c2226d417078b5fd69c5d58b47cbb22556f0412d8f3440",
+          "destinationTransactionHash": "0x05d5baca0b12b6eb5a0855aaa437062f1c0c4f0513f1bb0e2b15912a3fbf7d75",
+          "status": "executed",
+          "sourceChainId": "12345",
+          "destinationChainId": "12346",
+          "sourceTimestamp": "1797054863",
+          "destinationTimestamp": "1797054875",
+          "sourceAddress": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "destinationAddress": "0x5cf369292f5c2357f14702bbf470efe9e96ec3c6",
+          "amount": "137421",
+          "resourceId": "290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563",
+          "messageType": "erc20",
+          "tokenName": "SPYB_Pass2Bridge",
+          "tokenSymbol": "SPYB",
+          "tokenDecimals": 18,
+          "protocol": "ATOMIC",
+          "payload": "c0251d550000000000000000000000005cf369292f5c2357f14702bbf470efe9e96ec3c600000000000000000000000000000000000000000000000000000000000218cd",
+          "type": "transaction",
+          "createdAt": "2026-12-12 05:54:26.728283 +0000 UTC"
+        }
+      },
+      {
+        "id": "3537a377fcbb727770e2a54ee0663ee0ef56740682af91cd58bb15a602f40f02",
+        "detail": {
+          "id": "6d1b831f-df67-4414-a524-9f69e56da80a",
+          "messageId": "3537a377fcbb727770e2a54ee0663ee0ef56740682af91cd58bb15a602f40f02",
+          "destinationTransactionHash": "0xce26bc534e991107dd8a4369c0b32874a7215348078b3838eb80080a3beab7d2",
+          "status": "executed",
+          "sourceChainId": "12345",
+          "destinationChainId": "12346",
+          "sourceTimestamp": "1797054853",
+          "destinationTimestamp": "1797054863",
+          "sourceAddress": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+          "destinationAddress": "0x5cf369292f5c2357f14702bbf470efe9e96ec3c6",
+          "amount": "137421",
+          "resourceId": "290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563",
+          "messageType": "erc20",
+          "tokenName": "SPYB_Pass2Bridge",
+          "tokenSymbol": "SPYB",
+          "tokenDecimals": 18,
+          "protocol": "ATOMIC",
+          "payload": "c0251d550000000000000000000000005cf369292f5c2357f14702bbf470efe9e96ec3c600000000000000000000000000000000000000000000000000000000000218cd",
+          "type": "transaction",
+          "createdAt": "2026-12-12 05:54:16.730124 +0000 UTC"
+        }
+      }
+    ]
+  },
+  "auditor_sees": {
+    "bankB_priv": true,
+    "pub_recip": false,
+    "leg1_tx_hashes_found": 0,
+    "leg2_tx_hash_found": false,
+    "transactions_total": 3
+  },
+  "supply_conservation": {
+    "minted_on_A": 1000000,
+    "A_operator_left": 587737,
+    "A_totalSupply": 587737,
+    "B_mirror_totalSupply": 412263,
+    "PUB_mirror_totalSupply": 0,
+    "expected_B": 412263,
+    "expected_PUB": 88513,
+    "A_left_plus_B_plus_PUB": 1000000,
+    "conserved": true,
+    "PUB_supply_is_exactly_bridged_amount": false,
+    "B_supply_is_exactly_private_amount": true
+  },
+  "selective_visibility_matrix": {
+    "A_12345": {
+      "private_leg_txs_found": 3,
+      "bridge_tx_found": true,
+      "hits_bankB_priv": 3,
+      "hits_pub_recip": 1
+    },
+    "B_12346": {
+      "bankB_priv_balance": 412263,
+      "hits_bankB_priv": 9,
+      "hits_pub_recip": 0,
+      "bridge_tx_found": false
+    },
+    "C_12347": {
+      "tx_lookups_found": 0,
+      "hits_bankB_priv": 0,
+      "hits_pub_recip": 0,
+      "bankB_priv_balance": null,
+      "txs_scanned": 195
+    },
+    "PUB_7331": {
+      "mirror_totalSupply": 0,
+      "pub_recip_balance": 0,
+      "hits_bankB_priv": 0,
+      "hits_pub_recip_positive_control": 0,
+      "private_leg_tx_lookups_found": 0,
+      "amount_word_hits_priv_amount": 0,
+      "B_mirror_code_on_PUB": 0,
+      "txs_scanned": 164
+    },
+    "PNH_1337": {
+      "hits_bankB_priv_plaintext": 0,
+      "hits_pub_recip_plaintext": 0,
+      "txs_in_window": 54
+    },
+    "AUDITOR_999": {
+      "bankB_priv": true,
+      "pub_recip": false,
+      "leg1_tx_hashes_found": 0,
+      "leg2_tx_hash_found": false,
+      "transactions_total": 3
+    }
+  },
+  "caveats": [
+    "Local single-host demo stack (Rayls CLI v2.1.0, images :latest) - not production or multi-host; latencies are local loopback incl. 100 ms polling.",
+    "All participants share one Docker host and the demo operator key (PRIVATE_KEY_SYSTEM = public Anvil dev account #0); isolation shown is per-ledger RPC data.",
+    "Spy scans search plaintext 20-byte fresh addresses in tx input/from/to and Transfer-log topics, plus 32-byte amount words (informational). Absence of plaintext is not proof that encrypted payloads/metadata reveal nothing; PNH sees source chain, timing and message size.",
+    "The public bridge is public by design: pub_recip, the amount and the mirror token are visible to anyone on 7331 - the test shows ONLY that leg is visible, not the private A->B leg.",
+    "Governance DB password mismatch reproduced on this clean deploy; fixed with ALTER USER governance PASSWORD matching the generated .env (no Rayls code changed).",
+    "teleportAtomic / teleportToPublicChain are marked @deprecated ('Decommissioning Teleport') in the contracts task sources but are the paths the v2.1.0 image and 'rayls verify public-chain' use.",
+    "Deterministic dev genesis: token, resourceId and setup tx hashes repeat exactly across clean deployments 1 and 2 (same deployer nonces) - expected, and shows a reproducible clean start, not reuse of the old stack."
+  ],
+  "log": [
+    "Bank A operator/sender: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "bankB_priv (fresh): 0x5Cf369292f5C2357f14702bbf470Efe9e96ec3C6",
+    "pub_recip (fresh): 0xc5F44e533A529497ab8e7232EEaC312cAf9f4d92",
+    "t0 {\"A_supply\": 1000000, \"A_operator\": 1000000, \"B_mirror\": \"0x0000000000000000000000000000000000000000\", \"C_mirror\": \"0x0000000000000000000000000000000000000000\", \"PUB_mirror_code_bytes\": 3860, \"PUB_supply\": 0}",
+    "\n[Leg 1] private teleportAtomic A->B x3 (137421 each)",
+    "{\"tx_hash\": \"0x76d95d572d9ac6ef8998bb40ce7604be0210e738ba896e12e2bb2b1674be87da\", \"status\": 1, \"block_A\": 1466, \"gas_used\": 291041, \"latency_A_receipt_s\": 0.631, \"latency_end_to_end_B_s\": 10.023, \"B_balance_after\": 137421}",
+    "{\"tx_hash\": \"0x8c8d89c020582b81caf9ad0fdd477b2c34bac88b395b5f0d0f924b42ef1cec4b\", \"status\": 1, \"block_A\": 1483, \"gas_used\": 273941, \"latency_A_receipt_s\": 0.63, \"latency_end_to_end_B_s\": 12.041, \"B_balance_after\": 274842}",
+    "{\"tx_hash\": \"0xee68a523a968dd4e6533662796742de5914f97c5f685ecc38afab5caf4455003\", \"status\": 1, \"block_A\": 1506, \"gas_used\": 273941, \"latency_A_receipt_s\": 0.687, \"latency_end_to_end_B_s\": 12.063, \"B_balance_after\": 412263}",
+    "\n[pre-bridge] scans on C and PUB for bankB_priv",
+    "pre C: {\"bankB_priv\": {\"log_hits\": 0, \"raw_hits\": 0}} lookups found: 0 txs: 195",
+    "pre PUB: {\"bankB_priv\": {\"log_hits\": 0, \"raw_hits\": 0}} lookups found: 0 txs: 164 mirror supply: 0",
+    "\n[Leg 2] teleportToPublicChain A->7331 (88513) to pub_recip",
+    "{\"tx_hash\": \"0x89f14c9e41cb3cf48a5695fa0e9233fe32044275b025eaa696947bb803ef582c\", \"status\": 0, \"block_A\": 1537, \"gas_used\": 34846, \"latency_A_receipt_s\": 0.943, \"latency_end_to_end_PUB_s\": null, \"PUB_balance_after\": null}",
+    "public-chain delivery txs: []",
+    "\n[matrix] identical scan on every ledger, watching bankB_priv AND pub_recip",
+    "A {\"bankB_priv\": {\"log_hits\": 0, \"raw_hits\": 3}, \"pub_recip\": {\"log_hits\": 0, \"raw_hits\": 1}} lookups found: 4 txs scanned: 207",
+    "B {\"bankB_priv\": {\"log_hits\": 3, \"raw_hits\": 6}, \"pub_recip\": {\"log_hits\": 0, \"raw_hits\": 0}} lookups found: 0 txs scanned: 201",
+    "C {\"bankB_priv\": {\"log_hits\": 0, \"raw_hits\": 0}, \"pub_recip\": {\"log_hits\": 0, \"raw_hits\": 0}} lookups found: 0 txs scanned: 195",
+    "PUB {\"bankB_priv\": {\"log_hits\": 0, \"raw_hits\": 0}, \"pub_recip\": {\"log_hits\": 0, \"raw_hits\": 0}} lookups found: 0 txs scanned: 164",
+    "PNH {\"bankB_priv\": {\"log_hits\": 0, \"raw_hits\": 0}, \"pub_recip\": {\"log_hits\": 0, \"raw_hits\": 0}} lookups found: 0 txs scanned: 54",
+    "balances {\"A\": {\"operator_balance\": 587737, \"totalSupply\": 587737, \"bankB_priv_balance\": 0, \"pub_recip_balance\": 0}, \"B\": {\"mirror\": \"0x4878638dF091A638e0dF0E5D59E73F639f76499C\", \"bankB_priv_balance\": 412263, \"totalSupply\": 412263, \"pub_recip_balance\": 0}, \"C\": {\"mirror\": \"0x0000000000000000000000000000000000000000\", \"bankB_priv_balance\": null, \"totalSupply\": null, \"code_at_B_mirror_addr\": 0}, \"PUB\": {\"mirror\": \"0xC7be7CE8A2D22538DC8a942a08fDd02c2b6F4812\", \"pub_recip_balance\": 0, \"totalSupply\": 0, \"bankB_priv_balance\": 0, \"operator_balance\": 0, \"code_at_B_mirror_addr\": 0}}",
+    "auditor sees {\"bankB_priv\": true, \"pub_recip\": false, \"leg1_tx_hashes_found\": 0, \"leg2_tx_hash_found\": false, \"transactions_total\": 3}",
+    "{\"data\": [{\"resourceId\": \"290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563\", \"name\": \"SPYB_Pass2Bridge\", \"symbol\": \"SPYB\", \"metadataURL\": \"\", \"decimals\": 18, \"issuerId\": \"12345\", \"status\": \"active\", \"ercStandard\": \"erc20\", \"totalSupply\": \"1000000\", \"circulatingSupply\": [{\"participantId\": \"12345\", \"balance\": \"587737\"}, {\"participantId\": \"12346\", \"balance\": \"412263\"}], \"frozenChainIds\": [], \"createdAt\": \"2026-12-12T05:48:55Z\", \"updatedAt\": \"2026-12-12T05:49:22Z\"}], \"total\": 1, \"limit\": 10, \"page\": 1}",
+    "conservation {\"minted_on_A\": 1000000, \"A_operator_left\": 587737, \"A_totalSupply\": 587737, \"B_mirror_totalSupply\": 412263, \"PUB_mirror_totalSupply\": 0, \"expected_B\": 412263, \"expected_PUB\": 88513, \"A_left_plus_B_plus_PUB\": 1000000, \"conserved\": true, \"PUB_supply_is_exactly_bridged_amount\": false, \"B_supply_is_exactly_private_amount\": true}"
+  ]
+}

@@ -1,0 +1,137 @@
+Setting logging level to INFO
+2026-12-12 09:34:38.993+0530 | main | INFO  | Besu | Starting Besu
+2026-12-12 09:34:39.597+0530 | main | INFO  | Besu | RPC HTTP JSON-RPC config: JsonRpcConfiguration{enabled=true, port=18545, host=127.0.0.1, corsAllowedDomains=[], hostsAllowlist=[*], rpcApis=[ETH, NET, WEB3, QBFT], authenticationEnabled=false, authenticationCredentialsFile=null, authenticationPublicKeyFile=null, tlsConfiguration=Optional.empty, httpTimeoutSec=30, maxActiveConnections=80, maxBatchSize=1024}
+2026-12-12 09:34:39.604+0530 | main | INFO  | Besu | Bonsai cross-block cache enabled for BAL prefetch reading
+2026-12-12 09:34:39.606+0530 | main | WARN  | Besu | Forcing --bonsai-limit-trie-logs-enabled=false, since it cannot be enabled with --sync-mode=FULL and --data-storage-format=BONSAI.
+2026-12-12 09:34:39.607+0530 | main | INFO  | Besu | Connecting to 0 static nodes.
+2026-12-12 09:34:39.618+0530 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+2026-12-12 09:34:39.619+0530 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+2026-12-12 09:34:39.620+0530 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+2026-12-12 09:34:39.641+0530 | main | INFO  | Besu | jemalloc library not found, memory usage may be reduced by installing it
+2026-12-12 09:34:39.688+0530 | main | INFO  | Besu | 
+####################################################################################################
+#                                                                                                  #
+# Besu version 26.11.3                                                                             #
+#                                                                                                  #
+# Configuration:                                                                                   #
+# Network: Custom genesis file                                                                     #
+# /workspace/rayls-w6-feasibility/besu-proofG-run/net/genesis.json                                 #
+# Network Id: 2026121                                                                              #
+# Data storage: Bonsai                                                                             #
+# RocksDB max open files: 1024 (derived from available resources)                                  #
+# Sync mode: Full                                                                                  #
+# Sync min peers: 5                                                                                #
+# P2P Discovery: disabled                                                                          #
+# RPC HTTP APIs: ETH,NET,WEB3,QBFT                                                                 #
+# RPC HTTP port: 18545                                                                             #
+# Using LAYERED transaction pool implementation                                                    #
+# Using STACKED worldstate update mode                                                             #
+# Opcode optimizations enabled                                                                     #
+# Parallel transaction processing enabled                                                          #
+# Mempool prewarming disabled                                                                      #
+# BAL pruning enabled (retained BALs: 457568)                                                      #
+#                                                                                                  #
+# Host:                                                                                            #
+# Java: openjdk-java-25                                                                            #
+# Maximum heap size: 3.91 GB                                                                       #
+# OS: linux-x86_64                                                                                 #
+# glibc: 2.41                                                                                      #
+# Total memory: 15.63 GB                                                                           #
+# CPU cores: 8                                                                                     #
+#                                                                                                  #
+# Plugin Registration Summary:                                                                     #
+# No plugins have been registered.                                                                 #
+# TOTAL = 0 of 0 plugins successfully registered.                                                  #
+#                                                                                                  #
+####################################################################################################
+2026-12-12 09:34:39.689+0530 | main | INFO  | Besu | Security Module: localfile
+2026-12-12 09:34:39.689+0530 | main | INFO  | VersionMetadata | Lookup version metadata file in data directory: /workspace/rayls-w6-feasibility/besu-proofG-run/data
+2026-12-12 09:34:39.690+0530 | main | INFO  | VersionMetadata | No version data detected. Writing Besu version 26.11.3 to metadata file
+2026-12-12 09:34:39.730+0530 | main | INFO  | Besu | Using the native implementation of alt bn128
+2026-12-12 09:34:39.731+0530 | main | INFO  | Besu | Using the Java implementation of modexp
+2026-12-12 09:34:39.742+0530 | main | INFO  | Besu | Using the native implementation of the signature algorithm
+2026-12-12 09:34:39.744+0530 | main | INFO  | Besu | Using the native implementation of the blake2bf algorithm
+2026-12-12 09:34:39.847+0530 | main | INFO  | Besu | Using the native BoringSSL implementation of p256verify
+2026-12-12 09:34:39.928+0530 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since we are on a zero basefee network
+2026-12-12 09:34:39.929+0530 | main | WARN  | Besu | Forcing price bump for transaction replacement to 0, since min-gas-price is set to 0
+2026-12-12 09:34:39.930+0530 | main | WARN  | Besu | Forcing tx-pool-min-gas-price=0, since it cannot be greater than the value of min-gas-price
+2026-12-12 09:34:39.931+0530 | main | INFO  | KeyPairUtil | Attempting to load public key from /workspace/rayls-w6-feasibility/besu-proofG-run/data/key
+2026-12-12 09:34:39.941+0530 | main | INFO  | KeyPairUtil | Loaded public key 0x1b3741dd4097e7ddf4545376e0f99b000b49402c84ce9eff061405959ea616c6ed0c31e95734cb09280de0c1d5e64735296e93134f67b967f277ea5ad4f22ef3 from /workspace/rayls-w6-feasibility/besu-proofG-run/data/key
+2026-12-12 09:34:40.045+0530 | main | INFO  | ProtocolScheduleBuilder | Protocol schedule created with milestones: [Shanghai:0]
+2026-12-12 09:34:40.048+0530 | main | INFO  | RocksDBKeyValueStorageFactory | No existing database at /workspace/rayls-w6-feasibility/besu-proofG-run/data. Using default metadata for new db versionedStorageFormat=BaseVersionedStorageFormat{format=BONSAI, version=4}
+2026-12-12 09:34:40.227+0530 | main | INFO  | VersionedFlatDbCacheManager | Cache maintenance will trigger asynchronously after 1000 pending tasks
+2026-12-12 09:34:40.233+0530 | main | INFO  | FlatDbStrategyProvider | Flat db mode found FULL
+2026-12-12 09:34:40.235+0530 | main | INFO  | FlatDbStrategyProvider | DB mode with code stored using code hash enabled = true
+2026-12-12 09:34:40.246+0530 | main | INFO  | FlatDbStrategyProvider | Flat db mode found FULL
+2026-12-12 09:34:40.247+0530 | main | INFO  | FlatDbStrategyProvider | DB mode with code stored using code hash enabled = true
+2026-12-12 09:34:40.343+0530 | main | INFO  | BesuControllerBuilder | Adding ChainDataPruner to observe block added events
+2026-12-12 09:34:40.345+0530 | main | INFO  | BesuControllerBuilder | BAL pruning enabled | BALs retained: 457568 | Frequency: 256
+2026-12-12 09:34:40.369+0530 | main | INFO  | TransactionPoolFactory | Enabling transaction pool
+2026-12-12 09:34:40.388+0530 | main | INFO  | BesuControllerBuilder | QBFT is configured, creating initial sync for BFT
+2026-12-12 09:34:40.389+0530 | main | INFO  | BFTPivotSelectorFromPeers | Creating pivot block selector for BFT node
+2026-12-12 09:34:40.426+0530 | main | INFO  | RunnerBuilder | Detecting NAT service.
+2026-12-12 09:34:40.450+0530 | main | INFO  | CompositePeerDiscoveryAgentFactory | Peer discovery mode: BOTH (requested=BOTH, V4=true, V5=true)
+2026-12-12 09:34:40.565+0530 | main | INFO  | Runner | Starting external services ... 
+2026-12-12 09:34:40.565+0530 | main | INFO  | JsonRpcHttpService | Starting JSON-RPC service on 127.0.0.1:18545
+2026-12-12 09:34:40.655+0530 | vert.x-eventloop-thread-1 | INFO  | JsonRpcHttpService | JSON-RPC service started and listening on 127.0.0.1:18545
+2026-12-12 09:34:40.659+0530 | main | INFO  | AutoTransactionLogBloomCachingService | Starting auto transaction log bloom caching service.
+2026-12-12 09:34:40.660+0530 | main | INFO  | LogBloomCacheMetadata | Lookup cache metadata file in data directory: /workspace/rayls-w6-feasibility/besu-proofG-run/data/caches
+2026-12-12 09:34:40.669+0530 | main | INFO  | Runner | Starting Ethereum main loop ... 
+2026-12-12 09:34:40.669+0530 | main | INFO  | NatService | No NAT environment detected so no service could be started
+2026-12-12 09:34:40.669+0530 | main | INFO  | NetworkRunner | Starting Network.
+2026-12-12 09:34:40.677+0530 | nioEventLoopGroup-2-1 | INFO  | RlpxAgent | P2P RLPx agent started and listening on /[0:0:0:0:0:0:0:0]:30399.
+2026-12-12 09:34:40.678+0530 | main | INFO  | DefaultP2PNetwork | Enode URL enode://1b3741dd4097e7ddf4545376e0f99b000b49402c84ce9eff061405959ea616c6ed0c31e95734cb09280de0c1d5e64735296e93134f67b967f277ea5ad4f22ef3@127.0.0.1:30399?discport=0
+2026-12-12 09:34:40.679+0530 | main | INFO  | DefaultP2PNetwork | Node address 0x70b6f18155c912aa3c7c8d167576467756c8fb48
+2026-12-12 09:34:40.683+0530 | main | INFO  | NetworkRunner | Supported capabilities: [eth/68, eth/69, eth/70, eth/71], [istanbul/100], [snap/1]
+2026-12-12 09:34:40.684+0530 | main | INFO  | DefaultSynchronizer | Starting synchronizer.
+2026-12-12 09:34:40.685+0530 | main | INFO  | TransactionPoolFactory | Enabling transaction handling following initial sync
+2026-12-12 09:34:40.691+0530 | main | INFO  | BftMiningCoordinator | Starting BFT mining coordinator following initial sync
+2026-12-12 09:34:40.702+0530 | main | INFO  | FullSyncDownloader | Starting full sync.
+2026-12-12 09:34:40.702+0530 | main | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+2026-12-12 09:34:40.705+0530 | main | INFO  | Runner | Ethereum main loop is up.
+2026-12-12 09:34:40.778+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #1  (1ed2d.....7e446)|    0 tx | 0 pending | 0 (0.0%) gas in 0.066s | Timing(started at 2026-12-12T04:04:40.709656718Z, duplicateWorldState=3ms, preTxsSelection=2ms, txsSelection=12ms, selectedTxsEvaluation=0ms, blockAssembled=4ms, blockImported=43ms)
+2026-12-12 09:34:42.045+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #2  (cc7d2.....e0070)|    1 tx | 0 pending | 459,845 (0.0%) gas in 0.043s | Timing(started at 2026-12-12T04:04:42.001591443Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=22ms, selectedTxsEvaluation=15ms, blockAssembled=7ms, trieLogSaved=1ms, blockImported=11ms)
+2026-12-12 09:34:43.017+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #3  (5a7fe.....dade4)|    1 tx | 0 pending | 45,664 (0.0%) gas in 0.016s | Timing(started at 2026-12-12T04:04:43.001144131Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=6ms, selectedTxsEvaluation=4ms, blockAssembled=2ms, trieLogSaved=0ms, blockImported=6ms)
+2026-12-12 09:34:44.014+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #4  (8e5d9.....e9cc1)|    1 tx | 0 pending | 45,664 (0.0%) gas in 0.012s | Timing(started at 2026-12-12T04:04:44.001408378Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=3ms, selectedTxsEvaluation=1ms, blockAssembled=1ms, trieLogSaved=0ms, blockImported=6ms)
+2026-12-12 09:34:45.015+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #5  (e74a1.....cc09e)|    1 tx | 0 pending | 70,631 (0.0%) gas in 0.013s | Timing(started at 2026-12-12T04:04:45.001875765Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=3ms, selectedTxsEvaluation=1ms, blockAssembled=1ms, trieLogSaved=0ms, blockImported=7ms)
+2026-12-12 09:34:46.015+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #6  (1b0c4.....f78f8)|    1 tx | 0 pending | 56,076 (0.0%) gas in 0.013s | Timing(started at 2026-12-12T04:04:46.001446951Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=3ms, selectedTxsEvaluation=1ms, blockAssembled=1ms, trieLogSaved=1ms, blockImported=7ms)
+2026-12-12 09:34:47.011+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #7  (74423.....774c2)|    1 tx | 0 pending | 26,598 (0.0%) gas in 0.009s | Timing(started at 2026-12-12T04:04:47.001805128Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=1ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:34:48.010+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #8  (8acd8.....a8794)|    1 tx | 0 pending | 24,401 (0.0%) gas in 0.008s | Timing(started at 2026-12-12T04:04:48.001163241Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=1ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:34:49.012+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #9  (226ce.....a3c72)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.009s | Timing(started at 2026-12-12T04:04:49.001758661Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=1ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:34:50.014+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #10  (1b390.....2a881)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.012s | Timing(started at 2026-12-12T04:04:50.001690852Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=1ms, trieLogSaved=0ms, blockImported=7ms)
+2026-12-12 09:34:50.706+0530 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+2026-12-12 09:34:51.012+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #11  (53bfc.....e9480)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.009s | Timing(started at 2026-12-12T04:04:51.001692944Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=3ms, selectedTxsEvaluation=1ms, blockAssembled=1ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:34:52.013+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #12  (d8b7e.....2f696)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.011s | Timing(started at 2026-12-12T04:04:52.001561775Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=2ms, trieLogSaved=0ms, blockImported=5ms)
+2026-12-12 09:34:53.012+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #13  (85df5.....91b75)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.010s | Timing(started at 2026-12-12T04:04:53.001519434Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=3ms, selectedTxsEvaluation=1ms, blockAssembled=1ms, trieLogSaved=0ms, blockImported=5ms)
+2026-12-12 09:34:54.012+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #14  (82bde.....20212)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.010s | Timing(started at 2026-12-12T04:04:54.001554175Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=1ms, trieLogSaved=0ms, blockImported=5ms)
+2026-12-12 09:34:55.012+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #15  (1168f.....74427)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.010s | Timing(started at 2026-12-12T04:04:55.001378901Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=3ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:34:56.010+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #16  (bdd5b.....c8d15)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.008s | Timing(started at 2026-12-12T04:04:56.001396800Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:34:57.009+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #17  (6f6c7.....40c4b)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.008s | Timing(started at 2026-12-12T04:04:57.001112385Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:34:58.010+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #18  (6c6a1.....3a95c)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.008s | Timing(started at 2026-12-12T04:04:58.001228499Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:34:59.008+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #19  (2ad3a.....de9e1)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.007s | Timing(started at 2026-12-12T04:04:59.000835929Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=1ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:35:00.015+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #20  (00041.....3574e)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.012s | Timing(started at 2026-12-12T04:05:00.001794245Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=8ms)
+2026-12-12 09:35:00.708+0530 | ForkJoinPool.commonPool-delayScheduler | INFO  | FullSyncTargetManager | Unable to find sync target. Waiting for 5 peers minimum. Currently checking 0 peers for usefulness
+2026-12-12 09:35:01.011+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #21  (9cf70.....7b9ea)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.008s | Timing(started at 2026-12-12T04:05:01.001686716Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:35:02.010+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #22  (7d30e.....6f1ed)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.008s | Timing(started at 2026-12-12T04:05:02.001585445Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:35:03.009+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #23  (15d0b.....0852f)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.008s | Timing(started at 2026-12-12T04:05:03.001112185Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=1ms, selectedTxsEvaluation=1ms, blockAssembled=1ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:35:04.012+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #24  (75f13.....f4196)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.010s | Timing(started at 2026-12-12T04:05:04.001232652Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=6ms)
+2026-12-12 09:35:05.011+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #25  (39fc0.....3aceb)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.008s | Timing(started at 2026-12-12T04:05:05.002093355Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=4ms)
+2026-12-12 09:35:06.010+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #26  (05457.....34a1b)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.008s | Timing(started at 2026-12-12T04:05:06.001004340Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=1ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=5ms)
+2026-12-12 09:35:07.012+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #27  (23e34.....d4bf2)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.010s | Timing(started at 2026-12-12T04:05:07.001452733Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=6ms)
+2026-12-12 09:35:08.009+0530 | EthScheduler-Services-0 | INFO  | QbftBesuControllerBuilder | Produced #28  (f6495.....07858)|    1 tx | 0 pending | 38,952 (0.0%) gas in 0.008s | Timing(started at 2026-12-12T04:05:08.001131450Z, duplicateWorldState=0ms, preTxsSelection=0ms, txsSelection=2ms, selectedTxsEvaluation=1ms, blockAssembled=0ms, trieLogSaved=0ms, blockImported=3ms)
+2026-12-12 09:35:08.510+0530 | BftProcessorExecutor-QBFT-0 | INFO  | BftProcessor | Shutting down BFT event processor
+2026-12-12 09:35:08.513+0530 | BesuCommand-Shutdown-Hook | INFO  | DefaultSynchronizer | Stopping synchronizer
+2026-12-12 09:35:08.515+0530 | BesuCommand-Shutdown-Hook | INFO  | NetworkRunner | Stopping Network.
+2026-12-12 09:35:08.516+0530 | BesuCommand-Shutdown-Hook | INFO  | CompositePeerDiscoveryAgent | Stopping discovery ...
+2026-12-12 09:35:08.516+0530 | BesuCommand-Shutdown-Hook | INFO  | NettyPeerDiscoveryAgent | Stopping peer discovery agent
+2026-12-12 09:35:08.516+0530 | BesuCommand-Shutdown-Hook | INFO  | NettyTransport | Stopping DiscV4 UDP transport
+2026-12-12 09:35:08.517+0530 | BesuCommand-Shutdown-Hook | INFO  | NettyTransport | DiscV4 UDP transport was never started; nothing to stop
+2026-12-12 09:35:08.517+0530 | BesuCommand-Shutdown-Hook | INFO  | NettyPeerDiscoveryAgent | DiscV4 transport stopped
+2026-12-12 09:35:08.517+0530 | BesuCommand-Shutdown-Hook | INFO  | NettyPeerDiscoveryAgent | Peer discovery controller stopped; shutting down executors
+2026-12-12 09:35:08.517+0530 | BesuCommand-Shutdown-Hook | INFO  | NettyPeerDiscoveryAgent | Peer discovery agent stopped
+2026-12-12 09:35:08.517+0530 | BesuCommand-Shutdown-Hook | INFO  | PeerDiscoveryAgentV5 | Stopping DiscV5 Peer Discovery Agent
+2026-12-12 09:35:08.524+0530 | BesuCommand-Shutdown-Hook | INFO  | EthProtocolManager | Stopping eth Subprotocol.
+2026-12-12 09:35:08.525+0530 | BesuCommand-Shutdown-Hook | INFO  | EthProtocolManager | eth Subprotocol stopped.
+2026-12-12 09:35:08.525+0530 | BesuCommand-Shutdown-Hook | INFO  | NetworkRunner | Network stopped.
+2026-12-12 09:35:08.525+0530 | BesuCommand-Shutdown-Hook | INFO  | AutoTransactionLogBloomCachingService | Shutting down Auto transaction logs caching service.
+2026-12-12 09:35:08.526+0530 | BesuCommand-Shutdown-Hook | INFO  | NatService | No NAT environment detected so no service could be stopped

@@ -1,0 +1,127 @@
+{
+  "label": "LOCAL single-node Hyperledger Besu 26.11.3 (QBFT, 1 validator, loopback only). NOT Rayls's proprietary Private Network binary.",
+  "started_utc": "2026-12-12T04:04:36Z",
+  "roles": {
+    "admin": "0x7E6F220E56505392fB23a0e4f8D6a86AEAF9259c",
+    "bankA": "0x37838b7Ff46eD47334E7955EE507B576B30fb7Cc",
+    "bankB": "0x9EF126D658db7337b14683C5ff58Ec1743117aa0",
+    "competitorC": "0x5F78c0417CdfBE638618D04cE8Bd5085A8D61714",
+    "auditor": "0xe8Da871B3B0A77fD08BC6bD77Ce7DcA0Eae6e433"
+  },
+  "besu_cmd": "<feas>/besu-26.11.3/bin/besu --data-path=<run>/data --genesis-file=<run>/net/genesis.json --rpc-http-enabled --rpc-http-host=127.0.0.1 --rpc-http-port=18545 --rpc-http-api=ETH,NET,WEB3,QBFT --host-allowlist=* --min-gas-price=0 --discovery-enabled=false --p2p-port=30399 --p2p-host=127.0.0.1 --data-storage-format=BONSAI --logging=INFO",
+  "client_version": "besu/v26.11.3/linux-x86_64/openjdk-java-25",
+  "startup_seconds": 3.2,
+  "chainId": 2026121,
+  "solc": "Version: 0.8.24+commit.e11b9ed9.Linux.g++",
+  "contract": {
+    "address": "0xd03d4d500b8225bf70ea1a094a6977a596263ae8",
+    "deploy_status": 1,
+    "deploy_gas": 459845
+  },
+  "gate_test": {
+    "passing_control_bankA_to_bankB": {
+      "status": 1,
+      "gasUsed": 56076,
+      "tx": "0x91aa87053a5a20eac8eee9b922c9536dceab28652185bc0eb32d6347d2104b66",
+      "canTransfer": true
+    },
+    "blocked_bankA_to_competitorC": {
+      "canTransfer": false,
+      "eth_call_reverted": true,
+      "revert_selector": "0x19407d36",
+      "onchain_status": 0,
+      "onchain_gasUsed": 26598,
+      "tx": "0x78d540989140ef017df1c74d1cdf395e2186f1690d6b731adeb43d3839a1752e"
+    },
+    "blocked_competitorC_to_bankB": {
+      "canTransfer": false,
+      "eth_call_reverted": true,
+      "revert_selector": "0x19407d36",
+      "onchain_status": 0,
+      "onchain_gasUsed": 24401,
+      "tx": "0x9527451398082a3dae6387f258b2df2c38b64aa7d0ef2a4b842c8ad89db4ae13"
+    },
+    "NotApproved_selector": "0x19407d36"
+  },
+  "auditor_view_with_node_access": {
+    "balances": {
+      "bankA": 750000.0,
+      "bankB": 250000.0,
+      "competitorC": 0.0
+    },
+    "auditor_address_onchain": "0xe8da871b3b0a77fd08bc6bd77ce7dca0eae6e433",
+    "transfer_events_visible": 2
+  },
+  "network_access": {
+    "rpc_bound_to": "127.0.0.1",
+    "reachable_on_loopback": true,
+    "box_non_loopback_ip_tested": true,
+    "reachable_on_non_loopback_ip": false,
+    "note": "Private Besu privacy here comes from who can reach the node (network access control), not from encryption: anyone with node RPC access, like the auditor, reads everything."
+  },
+  "finality_cost": {
+    "transfers": 20,
+    "median_submit_to_receipt_ms": 984.4,
+    "min_ms": 922.9,
+    "max_ms": 1026.2,
+    "blockperiodseconds": 1,
+    "transfer_gasUsed_median": 38952,
+    "gasPrice": 0,
+    "fee_per_transfer": 0,
+    "finalized_tag_supported_by_besu_qbft": false,
+    "tx_included_in_latest_block_when_receipt_returned": 20,
+    "qbft_validators": 1,
+    "finality_model": "QBFT is a BFT protocol with immediate finality: a block is final once the validators commit it (no reorgs), so the receipt time is the finality time. Besu does not serve the 'finalized' block tag on this QBFT chain (returns Unknown block), recorded in samples.",
+    "samples": [
+      {
+        "tx_block": 9,
+        "latest": 9,
+        "finalized": null,
+        "finalized_error": {
+          "code": -39001,
+          "message": "Unknown block"
+        }
+      },
+      {
+        "tx_block": 10,
+        "latest": 10,
+        "finalized": null,
+        "finalized_error": {
+          "code": -39001,
+          "message": "Unknown block"
+        }
+      },
+      {
+        "tx_block": 11,
+        "latest": 11,
+        "finalized": null,
+        "finalized_error": {
+          "code": -39001,
+          "message": "Unknown block"
+        }
+      },
+      {
+        "tx_block": 12,
+        "latest": 12,
+        "finalized": null,
+        "finalized_error": {
+          "code": -39001,
+          "message": "Unknown block"
+        }
+      },
+      {
+        "tx_block": 13,
+        "latest": 13,
+        "finalized": null,
+        "finalized_error": {
+          "code": -39001,
+          "message": "Unknown block"
+        }
+      }
+    ],
+    "note": "Local loopback, 1 validator, 1 s block period: latency is mostly waiting for the next block. Not a WAN or multi-validator number. Gas is free (min-gas-price 0), typical for private networks."
+  },
+  "besu_stopped_cleanly": true,
+  "besu_exit_code": 143,
+  "finished_utc": "2026-12-12T04:05:08Z"
+}

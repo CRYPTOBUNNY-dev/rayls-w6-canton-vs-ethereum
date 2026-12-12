@@ -1,0 +1,6 @@
+### governance DB password mismatch reproduced on clean deploy 2 at 2026-12-12T05:46:03Z
+              └─ Wraps: (10) FATAL: password authentication failed for user "governance" (SQLSTATE 28P01)
+ALTER ROLE
+stack-governance-api-1
+stack-governance-listener-1
+stack-governance-flagger-1

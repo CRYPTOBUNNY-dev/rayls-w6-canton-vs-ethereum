@@ -1,0 +1,14 @@
+[
+ {
+  "cmd": "python3 show_proofs.py raylspn",
+  "out": "RAYLS PN  CLI v2.1.0  Axyl A=12345 B=12346 C=12347  Hub=1337  public=7331 (local)\n  A->B  tx 0x9745b070...e8e3  block 2634  B mirror 0x4878638d...499C  B bal 42\n  Competitor C node: 174 txs scanned, 0 hits, tx found=False, detected=False\n  Hub: 5 txs in window, 0 plaintext Bank B address hits\n  control: Bank B node detected=True (bal 42); run1 C block 1933 tx 0x4ac84678... own addr\n  Auditor chain 999 (auditor): supply 1000  A=769  B=231  parties=4\n  latency (local loopback, not WAN): A->B 10.96/11.56/12.62 s  A confirm 0.58-1.10 s"
+ },
+ {
+  "cmd": "jq -c '.d_auditor_view.audit_transaction_details[0].detail|{status,src:.sourceChainId,dst:.destinationChainId,to:.destinationAddress,amount}' evidence/rayls/rayls_private_network_check.json",
+  "out": "{\"status\":\"executed\",\"src\":\"12345\",\"dst\":\"12346\",\"to\":\"0x22adc52cbe984f11e528d3d2f6389406d961aac1\",\"amount\":\"42\"}"
+ },
+ {
+  "cmd": "python3 verify.py | grep -E \"claim H(20|21|26|28|30|36|42|43|59) |RESULT\"",
+  "out": "PASS claim H20 - Competitor C spy: raw txs scanned on C node = 174\nPASS claim H21 - Competitor C spy: raw block scan hits = 0\nPASS claim H26 - Competitor C spy verdict: detected anything = False\nPASS claim H28 - Private Network Hub: plaintext Bank B address hits = 0\nPASS claim H30 - Control: same spy on Bank B node detects the transfer = True\nPASS claim H36 - Run 1 control: block on C = 1933\nPASS claim H42 - Auditor: Bank B (12346) balance = 231\nPASS claim H43 - Auditor participant chainId = 999\nPASS claim H59 - A->C finding: exactly 1 ERROR line in relayer-c = 1\nRESULT: 198/198 checks passed (100%) -> ALL PASS"
+ }
+]

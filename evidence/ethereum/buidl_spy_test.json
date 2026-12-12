@@ -1,0 +1,231 @@
+{
+  "rpc": "https://ethereum-rpc.publicnode.com",
+  "token": "0x7712c34205737192402172409a8F7ccef8aA2AEc",
+  "started_utc": "2026-12-12T02:39:34Z",
+  "pinned_block": 26611214,
+  "meta": {
+    "name": "BlackRock USD Institutional Digital Liquidity Fund",
+    "symbol": "BUIDL",
+    "decimals": 6,
+    "totalSupply_raw": 166301746427549,
+    "isPaused": false,
+    "totalSupply": 166301746.427549
+  },
+  "admin": {
+    "proxy_owner": "0xe01605f6b6dc593b7d2917f4a0940db2a625b09e",
+    "proxy_owner_is_contract": false,
+    "implementation": "0x603bb6909be14f83282e03632280d91be7fb83b2",
+    "contractOwner": "0xe01605f6b6dc593b7d2917f4a0940db2a625b09e",
+    "implementation_sourcify": {
+      "name": "contracts/token/DSToken.sol:DSToken",
+      "match": "match"
+    },
+    "trust_role_of_proxy_owner": 1,
+    "trust_role_codes_doc": {
+      "NONE": 0,
+      "MASTER": 1,
+      "ISSUER": 2,
+      "EXCHANGE": 4,
+      "TRANSFER_AGENT": 8
+    }
+  },
+  "services": {
+    "TRUST_SERVICE": "0x3a68756d0335e75c909ba1e8fefc1d4832c36c60",
+    "REGISTRY_SERVICE": "0x0dac900f26de70336f2320f7ccedee70ff6a1a5b",
+    "COMPLIANCE_SERVICE": "0x07a1ebfb9a9a421249ddc71bddb8860cc077e3a9"
+  },
+  "spy_holders": {
+    "walletCount": 55,
+    "wallets_enumerated": 55,
+    "nonzero_balance_wallets": 55,
+    "sum_of_enumerated_balances": 166301746.427549,
+    "top5": [
+      {
+        "index": 5,
+        "wallet": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+        "balance": 55230786.07,
+        "investor_id_present": true
+      },
+      {
+        "index": 53,
+        "wallet": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+        "balance": 31775131.82,
+        "investor_id_present": true
+      },
+      {
+        "index": 43,
+        "wallet": "0xe827abf9f462ac4f147753d86bc5f91e186e4e9c",
+        "balance": 15939031.54,
+        "investor_id_present": true
+      },
+      {
+        "index": 3,
+        "wallet": "0xa318d9af160110330d7e3b56cb7da0d9f7d6d67b",
+        "balance": 10778415.21,
+        "investor_id_present": true
+      },
+      {
+        "index": 50,
+        "wallet": "0xb48cfe40ab635f6875b570d391dff805cf3acc32",
+        "balance": 8708884.18,
+        "investor_id_present": true
+      }
+    ]
+  },
+  "spy_compliance_counters": {
+    "getTotalInvestorsCount()": 90,
+    "getUSInvestorsCount()": 32,
+    "getUSAccreditedInvestorsCount()": 32,
+    "getAccreditedInvestorsCount()": 92,
+    "getJPInvestorsCount()": 0
+  },
+  "spy_registry_country_of_wallets": {
+    "KY": 8,
+    "HK": 2,
+    "VG": 6,
+    "BM": 1,
+    "US": 16,
+    "GB": 3,
+    "SG": 3,
+    "AE": 4,
+    "IL": 1,
+    "DE": 2,
+    "PT": 3,
+    "IE": 1,
+    "CH": 3,
+    "FR": 2
+  },
+  "log_errors": [
+    {
+      "message": "HTTP Error 403: Forbidden"
+    },
+    {
+      "message": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "spy_transfers": {
+    "window_blocks": [
+      26596215,
+      26611214
+    ],
+    "transfer_events": 31,
+    "latest5": [
+      {
+        "tx": "0x7c73eecde87be07f86b843ad97ced24e17b6d8a50fe87f95028830804ec9f866",
+        "block": 26607906,
+        "utc": "2026-12-11T15:35:23Z",
+        "from": "0x0000000000000000000000000000000000000000",
+        "to": "0xa318d9af160110330d7e3b56cb7da0d9f7d6d67b",
+        "amount": 1083.71
+      },
+      {
+        "tx": "0x7c73eecde87be07f86b843ad97ced24e17b6d8a50fe87f95028830804ec9f866",
+        "block": 26607906,
+        "utc": "2026-12-11T15:35:23Z",
+        "from": "0x0000000000000000000000000000000000000000",
+        "to": "0x939962ff324d6dfd0fe2266d98f35e596c4a2648",
+        "amount": 38.66
+      },
+      {
+        "tx": "0x7c73eecde87be07f86b843ad97ced24e17b6d8a50fe87f95028830804ec9f866",
+        "block": 26607906,
+        "utc": "2026-12-11T15:35:23Z",
+        "from": "0x0000000000000000000000000000000000000000",
+        "to": "0xdbefb887662ca19cd485381f3386fe5f8537b910",
+        "amount": 2.15
+      },
+      {
+        "tx": "0xdc86a71620d12d19e09117ef49675ef47a98ca6447ec5d7a985954a0be668aef",
+        "block": 26607912,
+        "utc": "2026-12-11T15:36:35Z",
+        "from": "0x026baf4fc586f86e277e593464e4269a6195b1d2",
+        "to": "0x77021d475e36b3ab1921a0e3a8380f069d3263de",
+        "amount": 253.3
+      },
+      {
+        "tx": "0xba13d1e1262dd83f184d9ac49bd90dd77df055bc31687bbf15d7d335bc44d981",
+        "block": 26608429,
+        "utc": "2026-12-11T17:20:23Z",
+        "from": "0xa53c718b5a14369434d84cef5bb83d110a0a005e",
+        "to": "0xf79afe03e24a80b767e48fe6fbdb3b8d9fe40a95",
+        "amount": 14351.33
+      }
+    ]
+  },
+  "gate_test": {
+    "from_holder": "0xed71aa0da4fdba512ffa398fcff9db8c49a5cf72",
+    "random_outsider": "0xf06f4b6a43d1a2e8c8f52c9c575963f8b535394a",
+    "outsider_isWallet": false,
+    "blocked_case": {
+      "code": 20,
+      "reason": "Wallet not in registry service"
+    },
+    "passing_control": {
+      "to_holder": "0x713742701e5aec2e31c272705d85aa8c3a51a258",
+      "to_isWallet": true,
+      "code": 0,
+      "reason": "Valid"
+    },
+    "eth_call_transfer_to_outsider": {
+      "reverted": true,
+      "detail": "execution reverted: Wallet not in registry service"
+    },
+    "eth_call_transfer_to_control_holder": {
+      "reverted": false,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    }
+  },
+  "finality_cost": {
+    "samples": [
+      {
+        "utc": "2026-12-12T02:40:26Z",
+        "latest": 26611219,
+        "finalized": 26611139,
+        "gap_blocks": 80,
+        "gap_seconds": 960,
+        "baseFee_gwei": 0.057668427
+      },
+      {
+        "utc": "2026-12-12T02:40:38Z",
+        "latest": 26611220,
+        "finalized": 26611139,
+        "gap_blocks": 81,
+        "gap_seconds": 972,
+        "baseFee_gwei": 0.062672262
+      },
+      {
+        "utc": "2026-12-12T02:40:50Z",
+        "latest": 26611221,
+        "finalized": 26611139,
+        "gap_blocks": 82,
+        "gap_seconds": 984,
+        "baseFee_gwei": 0.064179518
+      },
+      {
+        "utc": "2026-12-12T02:41:02Z",
+        "latest": 26611222,
+        "finalized": 26611139,
+        "gap_blocks": 83,
+        "gap_seconds": 996,
+        "baseFee_gwei": 0.061100937
+      },
+      {
+        "utc": "2026-12-12T02:41:15Z",
+        "latest": 26611223,
+        "finalized": 26611139,
+        "gap_blocks": 84,
+        "gap_seconds": 1008,
+        "baseFee_gwei": 0.055105112
+      }
+    ],
+    "gasPrice_gwei": 0.055105119,
+    "buidl_transfer_gas_estimate": 1705151,
+    "estimate_error": null,
+    "fee_eth": 9.3962548767969e-05,
+    "chainlink_eth_usd": 1459.12950031,
+    "fee_usd": 0.1371,
+    "median_gap_blocks": 82,
+    "median_gap_seconds": 984
+  },
+  "finished_utc": "2026-12-12T02:41:15Z"
+}

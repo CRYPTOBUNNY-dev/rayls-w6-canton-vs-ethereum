@@ -1,0 +1,359 @@
+
+______            _      
+| ___ \          | |     
+| |_/ /__ _ _   _| |___  
+|    // _` | | | | / __| 
+| |\ \ (_| | |_| | \__ \ 
+\_| \_\__,_|\__, |_|___/ 
+             __/ |       
+            |___/        
+
+!!! SECURITY WARNING !!!
+This is a DEMO stack. The in-stack chains and databases use well-known development
+keys and passwords identical for every install. Do NOT use in a real environment.
+Only for testing purposes and presentations.
+
+Public chain: local Axyl node inside the stack (service public-chain, chain id 7331) — no external connectivity needed.
+Generating docker-compose.yaml for 3 participants...
+✓ docker-compose.yaml generated successfully
+
+Checking Docker environment...
+✓ Using Docker Compose V2
+
+Pulling container images sequentially (this may take a few minutes)...
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api:latest Pulling 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-proof-api:latest Pulled 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest Pulling 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-privacy-axyl:latest Pulled 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest Pulling 
+ 4a625cb3d6c1 Pulling fs layer 0B
+ 2f935659a191 Pulling fs layer 0B
+ cd2ab9a1f696 Pulling fs layer 0B
+ 61310e13ab21 Pulling fs layer 0B
+ ca17c9b0c8a5 Pulling fs layer 0B
+ 61310e13ab21 Already exists 0B
+ 4a625cb3d6c1 Download complete 0B
+ cd2ab9a1f696 Downloading 10.21MB
+ cd2ab9a1f696 Downloading 22.52MB
+ cd2ab9a1f696 Downloading 22.52MB
+ cd2ab9a1f696 Downloading 22.52MB
+ cd2ab9a1f696 Download complete 0B
+ ca17c9b0c8a5 Download complete 0B
+ cd2ab9a1f696 Extracting 1B
+ cd2ab9a1f696 Extracting 1B
+ cd2ab9a1f696 Pull complete 0B
+ ca17c9b0c8a5 Extracting 1B
+ ca17c9b0c8a5 Pull complete 0B
+ 2f935659a191 Download complete 0B
+ 4a625cb3d6c1 Pull complete 0B
+ 2f935659a191 Pull complete 0B
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-pubrelayer:latest Pulled 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api:latest Pulling 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-api:latest Pulled 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest Pulling 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-relayer:latest Pulled 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest Pulling 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-kos:latest Pulled 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub:latest Pulling 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-private-network-hub:latest Pulled 
+ Image postgres:17.3-bookworm Pulling 
+ Image postgres:17.3-bookworm Pulled 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger:latest Pulling 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-flagger:latest Pulled 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest Pulling 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-contracts:latest Pulled 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener:latest Pulling 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-governance-listener:latest Pulled 
+ Image alpine:3.20 Pulling 
+ Image alpine:3.20 Pulled 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer:latest Pulling 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-audit-explorer:latest Pulled 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats:latest Pulling 
+ Image public.ecr.aws/w0k9o1t3/rayls-demo/rayls-nats:latest Pulled 
+✓ All images pulled successfully
+
+Starting services...
+ Volume stack_privacy-node-b-data Creating 
+ Volume stack_privacy-node-c-data Creating 
+ Volume stack_privacy-node-a-data Creating 
+ Volume stack_privacy-node-c-data Creating 
+ Volume stack_privacy-node-b-data Creating 
+ Volume stack_privacy-node-a-data Creating 
+ Network stack_default Creating 
+ Volume stack_rayls-certs Creating 
+ Volume stack_rayls-certs Creating 
+ Network stack_default Creating 
+ Volume stack_shared-config Creating 
+ Volume stack_shared-config Creating 
+ Volume stack_commit-chain-data Creating 
+ Volume stack_commit-chain-data Creating 
+ Volume stack_postgres-data Creating 
+ Volume stack_postgres-data Creating 
+ Volume stack_public-chain-data Creating 
+ Volume stack_public-chain-data Creating 
+ Volume stack_shared-config Created 
+ Volume stack_shared-config Created 
+ Volume stack_commit-chain-data Created 
+ Volume stack_commit-chain-data Created 
+ Volume stack_privacy-node-c-data Created 
+ Volume stack_privacy-node-c-data Created 
+ Volume stack_privacy-node-a-data Created 
+ Volume stack_privacy-node-a-data Created 
+ Volume stack_privacy-node-b-data Created 
+ Volume stack_privacy-node-b-data Created 
+ Volume stack_postgres-data Created 
+ Volume stack_postgres-data Created 
+ Volume stack_rayls-certs Created 
+ Volume stack_rayls-certs Created 
+ Volume stack_public-chain-data Created 
+ Volume stack_public-chain-data Created 
+ Network stack_default Created 
+ Network stack_default Created 
+ Container stack-postgres-1 Creating 
+ Container stack-certs-init-1 Creating 
+ Container stack-privacy-node-b-init-1 Creating 
+ Container stack-public-chain-init-1 Creating 
+ Container stack-private-network-hub-1 Creating 
+ Container stack-proofs-api-1 Creating 
+ Container stack-privacy-node-c-init-1 Creating 
+ Container stack-privacy-node-a-init-1 Creating 
+ Container stack-private-network-hub-1 Created 
+ Container stack-privacy-node-a-init-1 Created 
+ Container stack-privacy-node-a-1 Creating 
+ Container stack-privacy-node-b-init-1 Created 
+ Container stack-privacy-node-b-1 Creating 
+ Container stack-public-chain-init-1 Created 
+ Container stack-public-chain-1 Creating 
+ Container stack-privacy-node-c-init-1 Created 
+ Container stack-privacy-node-c-1 Creating 
+ Container stack-proofs-api-1 Created 
+ Container stack-postgres-1 Created 
+ Container stack-certs-init-1 Created 
+ Container stack-nats-1 Creating 
+ Container stack-privacy-node-a-1 Created 
+ Container stack-privacy-node-b-1 Created 
+ Container stack-public-chain-1 Created 
+ Container stack-privacy-node-c-1 Created 
+ Container stack-contracts-1 Creating 
+ Container stack-nats-1 Created 
+ Container stack-contracts-1 Created 
+ Container stack-governance-flagger-1 Creating 
+ Container stack-kos-a-1 Creating 
+ Container stack-kos-c-1 Creating 
+ Container stack-kos-b-1 Creating 
+ Container stack-governance-api-1 Creating 
+ Container stack-governance-listener-1 Creating 
+ Container stack-kos-a-1 Created 
+ Container stack-relayer-a-1 Creating 
+ Container stack-kos-c-1 Created 
+ Container stack-relayer-c-1 Creating 
+ Container stack-kos-b-1 Created 
+ Container stack-relayer-b-1 Creating 
+ Container stack-governance-api-1 Created 
+ Container stack-audit-explorer-1 Creating 
+ Container stack-governance-listener-1 Created 
+ Container stack-governance-flagger-1 Created 
+ Container stack-relayer-a-1 Created 
+ Container stack-pubrelayer-a-1 Creating 
+ Container stack-relayer-c-1 Created 
+ Container stack-pubrelayer-c-1 Creating 
+ Container stack-relayer-b-1 Created 
+ Container stack-pubrelayer-b-1 Creating 
+ Container stack-audit-explorer-1 Created 
+ Container stack-pubrelayer-a-1 Created 
+ Container stack-pubrelayer-c-1 Created 
+ Container stack-pubrelayer-b-1 Created 
+ Container stack-proofs-api-1 Starting 
+ Container stack-privacy-node-c-init-1 Starting 
+ Container stack-private-network-hub-1 Starting 
+ Container stack-privacy-node-a-init-1 Starting 
+ Container stack-public-chain-init-1 Starting 
+ Container stack-certs-init-1 Starting 
+ Container stack-postgres-1 Starting 
+ Container stack-privacy-node-b-init-1 Starting 
+ Container stack-proofs-api-1 Started 
+ Container stack-privacy-node-c-init-1 Started 
+ Container stack-privacy-node-c-init-1 Waiting 
+ Container stack-private-network-hub-1 Started 
+ Container stack-privacy-node-a-init-1 Started 
+ Container stack-privacy-node-a-init-1 Waiting 
+ Container stack-privacy-node-c-init-1 Exited 
+ Container stack-privacy-node-c-1 Starting 
+ Container stack-public-chain-init-1 Started 
+ Container stack-public-chain-init-1 Waiting 
+ Container stack-privacy-node-a-init-1 Exited 
+ Container stack-privacy-node-a-1 Starting 
+ Container stack-certs-init-1 Started 
+ Container stack-certs-init-1 Waiting 
+ Container stack-public-chain-init-1 Exited 
+ Container stack-public-chain-1 Starting 
+ Container stack-postgres-1 Started 
+ Container stack-privacy-node-b-init-1 Started 
+ Container stack-privacy-node-b-init-1 Waiting 
+ Container stack-privacy-node-c-1 Started 
+ Container stack-privacy-node-b-init-1 Exited 
+ Container stack-privacy-node-b-1 Starting 
+ Container stack-privacy-node-a-1 Started 
+ Container stack-public-chain-1 Started 
+ Container stack-privacy-node-b-1 Started 
+ Container stack-privacy-node-b-1 Waiting 
+ Container stack-privacy-node-c-1 Waiting 
+ Container stack-private-network-hub-1 Waiting 
+ Container stack-proofs-api-1 Waiting 
+ Container stack-public-chain-1 Waiting 
+ Container stack-privacy-node-a-1 Waiting 
+ Container stack-proofs-api-1 Healthy 
+ Container stack-privacy-node-c-1 Healthy 
+ Container stack-privacy-node-a-1 Healthy 
+ Container stack-public-chain-1 Healthy 
+ Container stack-privacy-node-b-1 Healthy 
+ Container stack-certs-init-1 Exited 
+ Container stack-nats-1 Starting 
+ Container stack-nats-1 Started 
+ Container stack-private-network-hub-1 Healthy 
+ Container stack-contracts-1 Starting 
+ Container stack-contracts-1 Started 
+ Container stack-postgres-1 Waiting 
+ Container stack-certs-init-1 Waiting 
+ Container stack-contracts-1 Waiting 
+ Container stack-postgres-1 Waiting 
+ Container stack-postgres-1 Waiting 
+ Container stack-postgres-1 Waiting 
+ Container stack-certs-init-1 Waiting 
+ Container stack-postgres-1 Waiting 
+ Container stack-certs-init-1 Waiting 
+ Container stack-certs-init-1 Waiting 
+ Container stack-contracts-1 Waiting 
+ Container stack-contracts-1 Waiting 
+ Container stack-certs-init-1 Waiting 
+ Container stack-contracts-1 Waiting 
+ Container stack-contracts-1 Waiting 
+ Container stack-nats-1 Waiting 
+ Container stack-nats-1 Waiting 
+ Container stack-postgres-1 Waiting 
+ Container stack-certs-init-1 Waiting 
+ Container stack-contracts-1 Waiting 
+ Container stack-certs-init-1 Exited 
+ Container stack-postgres-1 Healthy 
+ Container stack-postgres-1 Healthy 
+ Container stack-certs-init-1 Exited 
+ Container stack-certs-init-1 Exited 
+ Container stack-certs-init-1 Exited 
+ Container stack-postgres-1 Healthy 
+ Container stack-postgres-1 Healthy 
+ Container stack-postgres-1 Healthy 
+ Container stack-certs-init-1 Exited 
+ Container stack-certs-init-1 Exited 
+ Container stack-postgres-1 Healthy 
+ Container stack-nats-1 Healthy 
+ Container stack-nats-1 Healthy 
+ Container stack-contracts-1 Healthy 
+ Container stack-kos-a-1 Starting 
+ Container stack-contracts-1 Healthy 
+ Container stack-governance-listener-1 Starting 
+ Container stack-contracts-1 Healthy 
+ Container stack-governance-flagger-1 Starting 
+ Container stack-contracts-1 Healthy 
+ Container stack-kos-c-1 Starting 
+ Container stack-contracts-1 Healthy 
+ Container stack-kos-b-1 Starting 
+ Container stack-contracts-1 Healthy 
+ Container stack-governance-api-1 Starting 
+ Container stack-kos-a-1 Started 
+ Container stack-privacy-node-a-1 Waiting 
+ Container stack-private-network-hub-1 Waiting 
+ Container stack-contracts-1 Waiting 
+ Container stack-nats-1 Waiting 
+ Container stack-governance-listener-1 Started 
+ Container stack-privacy-node-a-1 Healthy 
+ Container stack-contracts-1 Healthy 
+ Container stack-private-network-hub-1 Healthy 
+ Container stack-nats-1 Healthy 
+ Container stack-relayer-a-1 Starting 
+ Container stack-governance-flagger-1 Started 
+ Container stack-kos-c-1 Started 
+ Container stack-private-network-hub-1 Waiting 
+ Container stack-contracts-1 Waiting 
+ Container stack-nats-1 Waiting 
+ Container stack-privacy-node-c-1 Waiting 
+ Container stack-kos-b-1 Started 
+ Container stack-private-network-hub-1 Waiting 
+ Container stack-contracts-1 Waiting 
+ Container stack-nats-1 Waiting 
+ Container stack-privacy-node-b-1 Waiting 
+ Container stack-nats-1 Healthy 
+ Container stack-contracts-1 Healthy 
+ Container stack-private-network-hub-1 Healthy 
+ Container stack-privacy-node-c-1 Healthy 
+ Container stack-relayer-c-1 Starting 
+ Container stack-governance-api-1 Started 
+ Container stack-audit-explorer-1 Starting 
+ Container stack-private-network-hub-1 Healthy 
+ Container stack-privacy-node-b-1 Healthy 
+ Container stack-contracts-1 Healthy 
+ Container stack-nats-1 Healthy 
+ Container stack-relayer-b-1 Starting 
+ Container stack-audit-explorer-1 Started 
+ Container stack-relayer-a-1 Started 
+ Container stack-contracts-1 Waiting 
+ Container stack-nats-1 Waiting 
+ Container stack-relayer-c-1 Started 
+ Container stack-contracts-1 Waiting 
+ Container stack-nats-1 Waiting 
+ Container stack-nats-1 Healthy 
+ Container stack-contracts-1 Healthy 
+ Container stack-pubrelayer-a-1 Starting 
+ Container stack-relayer-b-1 Started 
+ Container stack-contracts-1 Waiting 
+ Container stack-nats-1 Waiting 
+ Container stack-contracts-1 Healthy 
+ Container stack-nats-1 Healthy 
+ Container stack-pubrelayer-c-1 Starting 
+ Container stack-pubrelayer-a-1 Started 
+ Container stack-contracts-1 Healthy 
+ Container stack-nats-1 Healthy 
+ Container stack-pubrelayer-b-1 Starting 
+ Container stack-pubrelayer-c-1 Started 
+ Container stack-pubrelayer-b-1 Started 
+
+✓ Stack initialized successfully!
+
+Access Endpoints:
+-----------------
+Shared Services:
+- Block Explorer:      http://localhost:8181
+- Private Network Hub: http://localhost:3445
+- Governance API:      http://localhost:9100
+- Public Chain RPC:    http://localhost:8845 (chain id 7331, local Axyl)
+
+Participant Services:
+[A]
+- Privacy Node:        http://localhost:8545
+- Relayer:             http://localhost:9000
+- KOS (CTS):           http://localhost:8080
+- PubRelayer:          http://localhost:9050
+
+[B]
+- Privacy Node:        http://localhost:8546
+- Relayer:             http://localhost:9001
+- KOS (CTS):           http://localhost:8081
+- PubRelayer:          http://localhost:9051
+
+[C]
+- Privacy Node:        http://localhost:8547
+- Relayer:             http://localhost:9002
+- KOS (CTS):           http://localhost:8082
+- PubRelayer:          http://localhost:9052
+
+Useful commands:
+----------------
+  rayls ps   # Show service status
+  rayls logs -f   # Follow logs from all services
+  rayls logs -f <service>   # Follow logs from one service (e.g. kos-a)
+  rayls verify contracts   # Run the contracts E2E test suite
+  rayls verify public-chain   # Smoke-test the private -> public chain bridge
+
+  rayls stop   # Stop services (data is preserved)
+  rayls start   # Start services again (honors dependency ordering; reuses the deployed contracts)
+  rayls down   # Remove containers/networks, keep volumes (data preserved)
+  rayls down -v   # Remove everything including volumes (wipes all data; needed to redeploy contracts)

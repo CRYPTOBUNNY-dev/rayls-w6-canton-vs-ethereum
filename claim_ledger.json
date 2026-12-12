@@ -1,0 +1,1933 @@
+{
+  "description": "Every key number in the Q4 piece mapped to the evidence file and JSON path it comes from. verify.py re-reads each value and compares.",
+  "claims": [
+    {
+      "id": "A1",
+      "claim": "Canton pass1: Bank A sees 10 of 10 private IOUs",
+      "file": "evidence/canton/pass1.json",
+      "path": "bankA_party_acs_iou_count",
+      "op": "eq",
+      "expected": 10
+    },
+    {
+      "id": "A2",
+      "claim": "Canton pass1: Bank B sees 10 of 10",
+      "file": "evidence/canton/pass1.json",
+      "path": "bankB_party_acs_iou_count",
+      "op": "eq",
+      "expected": 10
+    },
+    {
+      "id": "A3",
+      "claim": "Canton pass1: Competitor C party sees 0",
+      "file": "evidence/canton/pass1.json",
+      "path": "competitorC_party_acs_count",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "A4",
+      "claim": "Canton pass1: Competitor C node operator sees 0 (all parties)",
+      "file": "evidence/canton/pass1.json",
+      "path": "competitorC_node_operator_acs_all_count",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "A5",
+      "claim": "Canton pass1 control: C sees a contract it is a party to",
+      "file": "evidence/canton/pass1.json",
+      "path": "competitorC_sees_control_contract",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "A6",
+      "claim": "Canton pass1 caveat: Bank A node operator reads all 10",
+      "file": "evidence/canton/pass1.json",
+      "path": "bankA_node_operator_acs_all_count",
+      "op": "eq",
+      "expected": 10
+    },
+    {
+      "id": "A7",
+      "claim": "Canton pass1 median submit-to-commit (local loopback) ms",
+      "file": "evidence/canton/pass1.json",
+      "path": "latency_submit_to_commit.median_ms",
+      "op": "eq",
+      "expected": 946.3
+    },
+    {
+      "id": "A8",
+      "claim": "Canton pass2 (clean rerun): Competitor C sees 0",
+      "file": "evidence/canton/pass2.json",
+      "path": "competitorC_party_acs_count",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "A9",
+      "claim": "Canton pass2: Bank A/B see 10",
+      "file": "evidence/canton/pass2.json",
+      "path": "bankB_party_acs_iou_count",
+      "op": "eq",
+      "expected": 10
+    },
+    {
+      "id": "A10",
+      "claim": "Canton pass2 control: C sees its own contract",
+      "file": "evidence/canton/pass2.json",
+      "path": "competitorC_sees_control_contract",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "A11",
+      "claim": "Canton pass2 median submit-to-commit ms",
+      "file": "evidence/canton/pass2.json",
+      "path": "latency_submit_to_commit.median_ms",
+      "op": "eq",
+      "expected": 944.1
+    },
+    {
+      "id": "A12",
+      "claim": "Canton contracts created per pass",
+      "file": "evidence/canton/pass2.json",
+      "path": "contracts_created",
+      "op": "eq",
+      "expected": 10
+    },
+    {
+      "id": "B1",
+      "claim": "BUIDL pinned block",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "pinned_block",
+      "op": "eq",
+      "expected": 26611214
+    },
+    {
+      "id": "B2",
+      "claim": "BUIDL total supply (anyone can read)",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "meta.totalSupply",
+      "op": "eq",
+      "expected": 166301746.427549
+    },
+    {
+      "id": "B3",
+      "claim": "BUIDL wallets enumerable by an outsider",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "spy_holders.walletCount",
+      "op": "eq",
+      "expected": 55
+    },
+    {
+      "id": "B4",
+      "claim": "Largest BUIDL wallet balance readable",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "spy_holders.top5.0.balance",
+      "op": "eq",
+      "expected": 55230786.07
+    },
+    {
+      "id": "B5",
+      "claim": "Investor counter readable: total investors",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "spy_compliance_counters.getTotalInvestorsCount()",
+      "op": "eq",
+      "expected": 90
+    },
+    {
+      "id": "B6",
+      "claim": "Investor counter readable: US investors",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "spy_compliance_counters.getUSInvestorsCount()",
+      "op": "eq",
+      "expected": 32
+    },
+    {
+      "id": "B7",
+      "claim": "Wallet country codes readable: US wallets",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "spy_registry_country_of_wallets.US",
+      "op": "eq",
+      "expected": 16
+    },
+    {
+      "id": "B8",
+      "claim": "Transfer events visible in ~15k-block window",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "spy_transfers.transfer_events",
+      "op": "eq",
+      "expected": 31
+    },
+    {
+      "id": "B9",
+      "claim": "Gate blocks non-registered wallet (eth_call reverts)",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "gate_test.eth_call_transfer_to_outsider.reverted",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "B10",
+      "claim": "Blocked reason",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "gate_test.blocked_case.reason",
+      "op": "eq",
+      "expected": "Wallet not in registry service"
+    },
+    {
+      "id": "B11",
+      "claim": "Passing control to registered holder: reverted is false",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "gate_test.eth_call_transfer_to_control_holder.reverted",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "B12",
+      "claim": "Ethereum median latest-finalized gap (blocks)",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "finality_cost.median_gap_blocks",
+      "op": "eq",
+      "expected": 82
+    },
+    {
+      "id": "B13",
+      "claim": "Ethereum median latest-finalized gap (seconds)",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "finality_cost.median_gap_seconds",
+      "op": "eq",
+      "expected": 984
+    },
+    {
+      "id": "B14",
+      "claim": "BUIDL transfer gas estimate",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "finality_cost.buidl_transfer_gas_estimate",
+      "op": "eq",
+      "expected": 1705151
+    },
+    {
+      "id": "B15",
+      "claim": "BUIDL transfer fee USD at measured gas",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "finality_cost.fee_usd",
+      "op": "eq",
+      "expected": 0.1371
+    },
+    {
+      "id": "B16",
+      "claim": "BUIDL proxy owner holds MASTER trust role (1)",
+      "file": "evidence/ethereum/buidl_spy_test.json",
+      "path": "admin.trust_role_of_proxy_owner",
+      "op": "eq",
+      "expected": 1
+    },
+    {
+      "id": "C1",
+      "claim": "Rayls mainnet chainId",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "chainId",
+      "op": "eq",
+      "expected": 72957
+    },
+    {
+      "id": "C2",
+      "claim": "TKONE02 compliance implementation is verified ComplianceModuleV2",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "gated_token.compliance_impl_verified.name",
+      "op": "eq",
+      "expected": "ComplianceModuleV2"
+    },
+    {
+      "id": "C3",
+      "claim": "TKONE02 vault verified as RwaVaultV3",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "gated_token.vault_verified.name",
+      "op": "eq",
+      "expected": "RwaVaultV3"
+    },
+    {
+      "id": "C4",
+      "claim": "Blocked case: pre-gate holder -> attested, canTransfer is false",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "gate_test.blocked_case.canTransfer",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "C5",
+      "claim": "Blocked case reverts with CannotTransfer selector",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "gate_test.blocked_case.eth_call_transfer.data",
+      "op": "startswith",
+      "expected": "0x0522e404"
+    },
+    {
+      "id": "C6",
+      "claim": "Passing control attested -> attested",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "gate_test.passing_control.canTransfer",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "C7",
+      "claim": "Passing control eth_call does not revert",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "gate_test.passing_control.eth_call_transfer.reverted",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "C8",
+      "claim": "Rayls latest-finalized gap, median of 10 samples",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "finality_cost.median_gap_blocks",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "C9",
+      "claim": "Rayls latest-finalized gap, max of 10 samples",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "finality_cost.max_gap_blocks",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "C10",
+      "claim": "Rayls gas price gwei (USDr)",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "finality_cost.gasPrice_gwei",
+      "op": "eq",
+      "expected": 48
+    },
+    {
+      "id": "C11",
+      "claim": "Rayls native transfer fee in USDr",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "finality_cost.native_transfer_fee_usdr",
+      "op": "eq",
+      "expected": 0.001008
+    },
+    {
+      "id": "C12",
+      "claim": "Rayls TKONE02 transfer gas estimate",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "finality_cost.tkone02_transfer_gas_estimate",
+      "op": "eq",
+      "expected": 73274
+    },
+    {
+      "id": "C13",
+      "claim": "TKONE02 vault admin is the deployer EOA",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "role_holders.direct_hasRole_checks.vault.DEFAULT_ADMIN_ROLE.0.account",
+      "op": "eq",
+      "expected": "0x14f918B1739E325ef588b725F1EE63c6215DB335"
+    },
+    {
+      "id": "C14",
+      "claim": "TKONE02 has no AMM pool (redeems via vault)",
+      "file": "evidence/rayls/mainnet_check.json",
+      "path": "liquidity.tkone02_has_any_pool",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "D1",
+      "claim": "Canton SV scan direct access returned 403",
+      "file": "evidence/canton/scan_api_check.json",
+      "path": "official_sv_scan_direct.https://scan\\.sv-1\\.global\\.canton\\.network\\.digitalasset\\.com/api/scan/v0/dso.http_status",
+      "op": "eq",
+      "expected": 403
+    },
+    {
+      "id": "D2",
+      "claim": "Canton private updates in 24h (contents hidden)",
+      "file": "evidence/canton/scan_api_check.json",
+      "path": "aggregate_stats_24h.privateUpdates24h",
+      "op": "eq",
+      "expected": 452139
+    },
+    {
+      "id": "D3",
+      "claim": "Private updates share of all updates (24h, %)",
+      "file": "evidence/canton/scan_api_check.json",
+      "path": "aggregate_stats_24h.privateUpdates24h_pct_of_all",
+      "op": "eq",
+      "expected": 68.27
+    },
+    {
+      "id": "D4",
+      "claim": "Canton Coin transfers in 24h (public)",
+      "file": "evidence/canton/scan_api_check.json",
+      "path": "aggregate_stats_24h.totalTransfers24h_canton_coin",
+      "op": "eq",
+      "expected": 246141
+    },
+    {
+      "id": "D5",
+      "claim": "Validators listed publicly",
+      "file": "evidence/canton/scan_api_check.json",
+      "path": "validators.count_listed",
+      "op": "eq",
+      "expected": 1612
+    },
+    {
+      "id": "D6",
+      "claim": "Absence check: no IOU payloads in public data",
+      "file": "evidence/canton/scan_api_check.json",
+      "path": "absence_check.found.Iou",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "D7",
+      "claim": "Control: DSO party present in public data",
+      "file": "evidence/canton/scan_api_check.json",
+      "path": "absence_check.control_terms_known_present.DSO::",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "E1",
+      "claim": "Rayls Public Testnet chainId (Enygma Public testnet pilot)",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "chainId",
+      "op": "eq",
+      "expected": 7295799
+    },
+    {
+      "id": "E2",
+      "claim": "Shielded send: known sender, recipient, amount and usernames found anywhere in calldata or logs",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "shielded_send.any_plaintext_leak",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "E3",
+      "claim": "Shielded send: recipient B address not in calldata or logs",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "shielded_send.needles_found.recipient_B_address",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "E4",
+      "claim": "Shielded send: tx signed by the relayer, not by the sender",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "shielded_send.tx_from_is_relayer_not_sender",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "E5",
+      "claim": "Shielded send: USDr Transfer logs (payment token)",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "shielded_send.usdr_transfer_logs",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "E6",
+      "claim": "Shielded send: Transfer logs touching sender or recipient",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "shielded_send.transfer_logs_touching_A_or_B",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "E7",
+      "claim": "Shielded send: encrypted/proof calldata size in bytes",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "shielded_send.calldata_bytes",
+      "op": "eq",
+      "expected": 6788
+    },
+    {
+      "id": "E8",
+      "claim": "Control: same byte search finds recipient in a plain USDr transfer",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "control_plain_erc20.recipient_B_found_by_same_search",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "E9",
+      "claim": "Control: same byte search finds the amount in a plain USDr transfer",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "control_plain_erc20.amount_found_by_same_search",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "E10",
+      "claim": "Control: decoded plain transfer amount (USDr)",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "control_plain_erc20.decoded_amount_usdr",
+      "op": "eq",
+      "expected": 5.0
+    },
+    {
+      "id": "E11",
+      "claim": "Live: latest EnygmaRelay relay txs checked",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "live_relays.checked",
+      "op": "eq",
+      "expected": 10
+    },
+    {
+      "id": "E12",
+      "claim": "Live: relays with Nullifier+EncryptedNote and zero non-fee Transfer logs",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "live_relays.private_transfers_with_zero_non_fee_transfer_logs",
+      "op": "eq",
+      "expected": 9
+    },
+    {
+      "id": "E13",
+      "claim": "Live control: fresh plain USDr transfer decoded in plaintext via public RPC",
+      "file": "evidence/rayls/enygma_testnet_check.json",
+      "path": "live_plain_erc20_control.latest.decoded_plaintext",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "F1",
+      "claim": "Arbitrum One token symbol via public RPC",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.Arbitrum One.meta.symbol",
+      "op": "eq",
+      "expected": "BUIDL"
+    },
+    {
+      "id": "F2",
+      "claim": "Arbitrum One chainId",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.Arbitrum One.chainId",
+      "op": "eq",
+      "expected": 42161
+    },
+    {
+      "id": "F3",
+      "claim": "Arbitrum BUIDL totalSupply read by outsider",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.Arbitrum One.meta.totalSupply",
+      "op": "eq",
+      "expected": 12668117.36
+    },
+    {
+      "id": "F4",
+      "claim": "Arbitrum BUIDL holder wallets enumerated by outsider",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.Arbitrum One.spy_holders.walletCount",
+      "op": "eq",
+      "expected": 3
+    },
+    {
+      "id": "F5",
+      "claim": "Arbitrum: enumerated balances sum to supply",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.Arbitrum One.spy_holders.sum_matches_supply",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "F6",
+      "claim": "Arbitrum: recent Transfer events read by outsider",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.Arbitrum One.spy_transfers.transfer_events",
+      "op": "eq",
+      "expected": 10
+    },
+    {
+      "id": "F7",
+      "claim": "Arbitrum gate: transfer to unregistered wallet reverts",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.Arbitrum One.gate_test.eth_call_transfer_to_outsider.detail",
+      "op": "eq",
+      "expected": "execution reverted: Wallet not in registry service"
+    },
+    {
+      "id": "F8",
+      "claim": "Arbitrum gate control: transfer to registered holder does not revert",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.Arbitrum One.gate_test.eth_call_transfer_to_registered_holder.reverted",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "F9",
+      "claim": "Arbitrum median latest-to-safe gap (s)",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.Arbitrum One.finality_cost.median_latest_minus_safe_seconds",
+      "op": "eq",
+      "expected": 750
+    },
+    {
+      "id": "F10",
+      "claim": "Arbitrum median latest-to-finalized gap (s)",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.Arbitrum One.finality_cost.median_latest_minus_finalized_seconds",
+      "op": "eq",
+      "expected": 1040
+    },
+    {
+      "id": "F11",
+      "claim": "Arbitrum BUIDL transfer fee (USD)",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.Arbitrum One.finality_cost.total_fee_usd",
+      "op": "eq",
+      "expected": 0.005354
+    },
+    {
+      "id": "F12",
+      "claim": "OP Mainnet token symbol via public RPC",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.OP Mainnet.meta.symbol",
+      "op": "eq",
+      "expected": "BUIDL"
+    },
+    {
+      "id": "F13",
+      "claim": "OP BUIDL totalSupply read by outsider",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.OP Mainnet.meta.totalSupply",
+      "op": "eq",
+      "expected": 26654714.79
+    },
+    {
+      "id": "F14",
+      "claim": "OP BUIDL holder wallets enumerated by outsider",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.OP Mainnet.spy_holders.walletCount",
+      "op": "eq",
+      "expected": 2
+    },
+    {
+      "id": "F15",
+      "claim": "OP gate: transfer to unregistered wallet reverts",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.OP Mainnet.gate_test.eth_call_transfer_to_outsider.reverted",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "F16",
+      "claim": "OP gate control: registered holder passes",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.OP Mainnet.gate_test.eth_call_transfer_to_registered_holder.reverted",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "F17",
+      "claim": "OP median latest-to-finalized gap (s)",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.OP Mainnet.finality_cost.median_latest_minus_finalized_seconds",
+      "op": "eq",
+      "expected": 1152
+    },
+    {
+      "id": "F18",
+      "claim": "OP BUIDL transfer fee incl. L1 data fee (USD)",
+      "file": "evidence/ethereum/l2_institutional_check.json",
+      "path": "chains.OP Mainnet.finality_cost.total_fee_usd",
+      "op": "eq",
+      "expected": 0.002438
+    },
+    {
+      "id": "G1",
+      "claim": "Local Besu client version",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "client_version",
+      "op": "startswith",
+      "expected": "besu/v26.11.3"
+    },
+    {
+      "id": "G2",
+      "claim": "Besu QBFT validators (single local node)",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "finality_cost.qbft_validators",
+      "op": "eq",
+      "expected": 1
+    },
+    {
+      "id": "G3",
+      "claim": "Passing control Bank A -> Bank B status",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "gate_test.passing_control_bankA_to_bankB.status",
+      "op": "eq",
+      "expected": 1
+    },
+    {
+      "id": "G4",
+      "claim": "Passing control gas",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "gate_test.passing_control_bankA_to_bankB.gasUsed",
+      "op": "eq",
+      "expected": 56076
+    },
+    {
+      "id": "G5",
+      "claim": "Bank A -> Competitor C eth_call reverts",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "gate_test.blocked_bankA_to_competitorC.eth_call_reverted",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "G6",
+      "claim": "Bank A -> Competitor C on-chain tx status (0 = reverted)",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "gate_test.blocked_bankA_to_competitorC.onchain_status",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "G7",
+      "claim": "Competitor C -> Bank B on-chain tx status (0 = reverted)",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "gate_test.blocked_competitorC_to_bankB.onchain_status",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "G8",
+      "claim": "Revert is the NotApproved error",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "gate_test.blocked_competitorC_to_bankB.revert_selector",
+      "op": "eq",
+      "expected": "0x19407d36"
+    },
+    {
+      "id": "G9",
+      "claim": "Auditor (with node access) reads Bank A balance",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "auditor_view_with_node_access.balances.bankA",
+      "op": "eq",
+      "expected": 750000.0
+    },
+    {
+      "id": "G10",
+      "claim": "Auditor reads Bank B balance",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "auditor_view_with_node_access.balances.bankB",
+      "op": "eq",
+      "expected": 250000.0
+    },
+    {
+      "id": "G11",
+      "claim": "Node RPC not reachable on non-loopback IP",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "network_access.reachable_on_non_loopback_ip",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "G12",
+      "claim": "Median submit-to-final receipt, 20 transfers (ms, local loopback, 1 s blocks)",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "finality_cost.median_submit_to_receipt_ms",
+      "op": "eq",
+      "expected": 984.4
+    },
+    {
+      "id": "G13",
+      "claim": "Median transfer gas (warm)",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "finality_cost.transfer_gasUsed_median",
+      "op": "eq",
+      "expected": 38952
+    },
+    {
+      "id": "G14",
+      "claim": "Besu process stopped cleanly after archiving",
+      "file": "evidence/besu/private_evm_check.json",
+      "path": "besu_stopped_cleanly",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "S1",
+      "claim": "DTCC DTS live date",
+      "file": "evidence/sources.json",
+      "path": "sources.0.date",
+      "op": "eq",
+      "expected": "2026-10-28"
+    },
+    {
+      "id": "S2",
+      "claim": "JPMD on Ethereum date",
+      "file": "evidence/sources.json",
+      "path": "sources.1.date",
+      "op": "eq",
+      "expected": "2026-10-19"
+    },
+    {
+      "id": "S3",
+      "claim": "Uber/HSBC Canton pilot press release date",
+      "file": "evidence/sources.json",
+      "path": "sources.2.date",
+      "op": "eq",
+      "expected": "2026-10-30"
+    },
+    {
+      "id": "S4",
+      "claim": "EF BN254 advisory date",
+      "file": "evidence/sources.json",
+      "path": "sources.8.date",
+      "op": "eq",
+      "expected": "2026-12-06"
+    },
+    {
+      "id": "H1",
+      "claim": "Rayls PN: official CLI version in run log",
+      "file": "evidence/rayls/rayls_private_network_run.log",
+      "path": "-",
+      "op": "contains",
+      "expected": "rayls CLI: Rayls CLI v2.1.0"
+    },
+    {
+      "id": "H2",
+      "claim": "Rayls PN: init command (3 members, local public chain)",
+      "file": "evidence/rayls/rayls_private_network_run.log",
+      "path": "-",
+      "op": "contains",
+      "expected": "./rayls init --full --members 3 --public-chain local --no-blockscout"
+    },
+    {
+      "id": "H3",
+      "claim": "Rayls PN: Bank A Axyl privacy node chainId",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "chain_ids.A",
+      "op": "eq",
+      "expected": 12345
+    },
+    {
+      "id": "H4",
+      "claim": "Rayls PN: Bank B Axyl privacy node chainId",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "chain_ids.B",
+      "op": "eq",
+      "expected": 12346
+    },
+    {
+      "id": "H5",
+      "claim": "Rayls PN: Competitor C Axyl privacy node chainId",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "chain_ids.C",
+      "op": "eq",
+      "expected": 12347
+    },
+    {
+      "id": "H6",
+      "claim": "Rayls PN: Private Network Hub chainId",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "chain_ids.PNH",
+      "op": "eq",
+      "expected": 1337
+    },
+    {
+      "id": "H7",
+      "claim": "Rayls PN: local public chain 7331 running in-stack",
+      "file": "evidence/rayls/rayls_private_network_run.log",
+      "path": "-",
+      "op": "contains",
+      "expected": "port 8845 chainId=7331"
+    },
+    {
+      "id": "H8",
+      "claim": "Rayls PN: environment is a local loopback Codespace",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "environment",
+      "op": "startswith",
+      "expected": "GitHub Codespace"
+    },
+    {
+      "id": "H9",
+      "claim": "Final run A->B teleport tx hash",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "a_bankA_to_bankB.tx_hash",
+      "op": "eq",
+      "expected": "0x9745b0708fc145b2031e9112a5ba2b370a325aa4f680d74dbddd5654b299e8e3"
+    },
+    {
+      "id": "H10",
+      "claim": "Final run A->B tx status on Bank A",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "a_bankA_to_bankB.status",
+      "op": "eq",
+      "expected": 1
+    },
+    {
+      "id": "H11",
+      "claim": "Final run A->B tx block on Bank A",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "a_bankA_to_bankB.block",
+      "op": "eq",
+      "expected": 2634
+    },
+    {
+      "id": "H12",
+      "claim": "Final run A->B gas used",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "a_bankA_to_bankB.gas_used",
+      "op": "eq",
+      "expected": 273917
+    },
+    {
+      "id": "H13",
+      "claim": "Bank B mirror token address",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "a_bankA_to_bankB.mirror_token_on_B",
+      "op": "eq",
+      "expected": "0x4878638dF091A638e0dF0E5D59E73F639f76499C"
+    },
+    {
+      "id": "H14",
+      "claim": "Bank B balance after A->B (42 SPYA)",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "a_bankA_to_bankB.bankB_balance_on_B",
+      "op": "eq",
+      "expected": 42
+    },
+    {
+      "id": "H15",
+      "claim": "Auditor API: A->B messages executed at check time",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "d_auditor_view.audit_transactions.total",
+      "op": "eq",
+      "expected": 9
+    },
+    {
+      "id": "H16",
+      "claim": "Further A->B latency runs after the auditor check (6 timed incl. main tx)",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "e_latency_local_loopback_NOT_WAN.n_end_to_end",
+      "op": "eq",
+      "expected": 6
+    },
+    {
+      "id": "H17",
+      "claim": "A->B total 14 (1 hardhat + 3x42 + 10x1), all executed",
+      "file": "evidence/rayls/c_route_diagnostics.txt",
+      "path": "-",
+      "op": "contains",
+      "expected": "1x hardhat + 3x 42-unit + 10x 1-unit; all 'executed' in the Auditor API"
+    },
+    {
+      "id": "H18",
+      "claim": "relayer-a errors during the run",
+      "file": "evidence/rayls/rayls_private_network_run.log",
+      "path": "-",
+      "op": "contains",
+      "expected": "relayer-a errors: 0"
+    },
+    {
+      "id": "H19",
+      "claim": "relayer-b errors during the run",
+      "file": "evidence/rayls/rayls_private_network_run.log",
+      "path": "-",
+      "op": "contains",
+      "expected": "relayer-b errors: 0"
+    },
+    {
+      "id": "H20",
+      "claim": "Competitor C spy: raw txs scanned on C node",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "b_competitor_C_spy.raw_block_scan_txs",
+      "op": "eq",
+      "expected": 174
+    },
+    {
+      "id": "H21",
+      "claim": "Competitor C spy: raw block scan hits",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "b_competitor_C_spy.raw_block_scan_hits",
+      "op": "len",
+      "expected": 0
+    },
+    {
+      "id": "H22",
+      "claim": "Competitor C spy: Transfer log hits for watched addresses",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "b_competitor_C_spy.eth_getLogs_hits_for_watched_addresses",
+      "op": "len",
+      "expected": 0
+    },
+    {
+      "id": "H23",
+      "claim": "Competitor C spy: eth_getTransactionByHash(A->B tx) found",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "b_competitor_C_spy.tx_lookups.0x9745b0708fc145b2031e9112a5ba2b370a325aa4f680d74dbddd5654b299e8e3.eth_getTransactionByHash_found",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "H24",
+      "claim": "Competitor C spy: eth_getTransactionReceipt(A->B tx) found",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "b_competitor_C_spy.tx_lookups.0x9745b0708fc145b2031e9112a5ba2b370a325aa4f680d74dbddd5654b299e8e3.eth_getTransactionReceipt_found",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "H25",
+      "claim": "Competitor C spy: Bank B balance on C mirror",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "b_competitor_C_spy.balanceOf_on_local_mirror.0x22ADc52CbE984F11e528d3d2F6389406d961AaC1",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "H26",
+      "claim": "Competitor C spy verdict: detected anything",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "b_competitor_C_spy.detected_anything",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "H27",
+      "claim": "Private Network Hub: txs in the A->B window",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "a_pnh_window.txs",
+      "op": "len",
+      "expected": 5
+    },
+    {
+      "id": "H28",
+      "claim": "Private Network Hub: plaintext Bank B address hits",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "summary.pnh_plaintext_hits_for_bankB_address",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "H29",
+      "claim": "Private Network Hub: a 32-byte word equal to 42 appears (amount not claimed hidden)",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "a_pnh_window.amount_word_hits_informational",
+      "op": "len",
+      "expected": 3
+    },
+    {
+      "id": "H30",
+      "claim": "Control: same spy on Bank B node detects the transfer",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "b_control_same_spy_on_bankB.detected_anything",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "H31",
+      "claim": "Control: Bank B node shows 42 for Bank B",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "b_control_same_spy_on_bankB.balanceOf_on_local_mirror.0x22ADc52CbE984F11e528d3d2F6389406d961AaC1",
+      "op": "eq",
+      "expected": 42
+    },
+    {
+      "id": "H32",
+      "claim": "Control: Bank B Transfer log hits",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "b_control_same_spy_on_bankB.eth_getLogs_hits_for_watched_addresses",
+      "op": "len",
+      "expected": 1
+    },
+    {
+      "id": "H33",
+      "claim": "Control: Bank B raw address hits",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "b_control_same_spy_on_bankB.raw_block_scan_hits",
+      "op": "len",
+      "expected": 2
+    },
+    {
+      "id": "H34",
+      "claim": "Run 1: C had no mirror token before the A->C control",
+      "file": "evidence/rayls/run1_rayls_private_network_check.json",
+      "path": "summary.competitorC_mirror_token_before_control",
+      "op": "eq",
+      "expected": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "id": "H35",
+      "claim": "Run 1 control: spy on C finds its own recipient (C block 1933)",
+      "file": "evidence/rayls/run1_rayls_private_network_check.json",
+      "path": "c_passing_control_spy_on_C.raw_block_scan_hits.1.match",
+      "op": "eq",
+      "expected": "addr:0x797E0B4901319C017E43EEE65a7ccAC8Ff2Ef6da"
+    },
+    {
+      "id": "H36",
+      "claim": "Run 1 control: block on C",
+      "file": "evidence/rayls/run1_rayls_private_network_check.json",
+      "path": "c_passing_control_spy_on_C.raw_block_scan_hits.1.block",
+      "op": "eq",
+      "expected": 1933
+    },
+    {
+      "id": "H37",
+      "claim": "Run 1 control: tx on C",
+      "file": "evidence/rayls/run1_rayls_private_network_check.json",
+      "path": "c_passing_control_spy_on_C.raw_block_scan_hits.1.tx",
+      "op": "startswith",
+      "expected": "0x4ac84678"
+    },
+    {
+      "id": "H38",
+      "claim": "Run 1 control: verdict detected",
+      "file": "evidence/rayls/run1_rayls_private_network_check.json",
+      "path": "c_passing_control_spy_on_C.detected_anything",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "H39",
+      "claim": "Run 1 caveat: earlier C verdict came from a block-249 bytecode word, not the transfer",
+      "file": "evidence/rayls/run1_rayls_private_network_check.json",
+      "path": "b_competitor_C_spy.raw_block_scan_hits.0.block",
+      "op": "eq",
+      "expected": 249
+    },
+    {
+      "id": "H40",
+      "claim": "Auditor: total SPYA supply",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "d_auditor_view.audit_tokens.data.0.totalSupply",
+      "op": "eq",
+      "expected": "1000"
+    },
+    {
+      "id": "H41",
+      "claim": "Auditor: Bank A (12345) balance",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "d_auditor_view.audit_tokens.data.0.circulatingSupply.0.balance",
+      "op": "eq",
+      "expected": "769"
+    },
+    {
+      "id": "H42",
+      "claim": "Auditor: Bank B (12346) balance",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "d_auditor_view.audit_tokens.data.0.circulatingSupply.1.balance",
+      "op": "eq",
+      "expected": "231"
+    },
+    {
+      "id": "H43",
+      "claim": "Auditor participant chainId",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "d_auditor_view.audit_participants.0.chainId",
+      "op": "eq",
+      "expected": 999
+    },
+    {
+      "id": "H44",
+      "claim": "Auditor participant role",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "d_auditor_view.audit_participants.0.role",
+      "op": "eq",
+      "expected": "auditor"
+    },
+    {
+      "id": "H45",
+      "claim": "Registered parties (auditor + 3 participants)",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "d_auditor_view.audit_participants",
+      "op": "len",
+      "expected": 4
+    },
+    {
+      "id": "H46",
+      "claim": "Auditor detail: amount of final A->B",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "d_auditor_view.audit_transaction_details.0.detail.amount",
+      "op": "eq",
+      "expected": "42"
+    },
+    {
+      "id": "H47",
+      "claim": "Auditor detail: recipient is Bank B",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "d_auditor_view.audit_transaction_details.0.detail.destinationAddress",
+      "op": "eq",
+      "expected": "0x22adc52cbe984f11e528d3d2f6389406d961aac1"
+    },
+    {
+      "id": "H48",
+      "claim": "Auditor detail: destination tx hash",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "d_auditor_view.audit_transaction_details.0.detail.destinationTransactionHash",
+      "op": "startswith",
+      "expected": "0xc665eb9f"
+    },
+    {
+      "id": "H49",
+      "claim": "Auditor detail: decoded payload (transfer selector + Bank B + 42)",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "d_auditor_view.audit_transaction_details.0.detail.payload",
+      "op": "eq",
+      "expected": "c0251d5500000000000000000000000022adc52cbe984f11e528d3d2f6389406d961aac1000000000000000000000000000000000000000000000000000000000000002a"
+    },
+    {
+      "id": "H50",
+      "claim": "Auditor detail: status",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "d_auditor_view.audit_transaction_details.0.detail.status",
+      "op": "eq",
+      "expected": "executed"
+    },
+    {
+      "id": "H51",
+      "claim": "Latency label: local loopback, not WAN",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "e_latency_local_loopback_NOT_WAN.label",
+      "op": "startswith",
+      "expected": "Local Codespace loopback"
+    },
+    {
+      "id": "H52",
+      "claim": "Latency A submit -> B balance, min s (local loopback)",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "e_latency_local_loopback_NOT_WAN.end_to_end_A_submit_to_B_balance_s.min",
+      "op": "eq",
+      "expected": 10.96
+    },
+    {
+      "id": "H53",
+      "claim": "Latency A submit -> B balance, median s (local loopback)",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "e_latency_local_loopback_NOT_WAN.end_to_end_A_submit_to_B_balance_s.median",
+      "op": "eq",
+      "expected": 11.5635
+    },
+    {
+      "id": "H54",
+      "claim": "Latency A submit -> B balance, max s (local loopback)",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "e_latency_local_loopback_NOT_WAN.end_to_end_A_submit_to_B_balance_s.max",
+      "op": "eq",
+      "expected": 12.62
+    },
+    {
+      "id": "H55",
+      "claim": "Bank A local confirmation, min s",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "e_latency_local_loopback_NOT_WAN.A_local_receipt_s.min",
+      "op": "eq",
+      "expected": 0.579
+    },
+    {
+      "id": "H56",
+      "claim": "Bank A local confirmation, median s",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "e_latency_local_loopback_NOT_WAN.A_local_receipt_s.median",
+      "op": "eq",
+      "expected": 0.6355
+    },
+    {
+      "id": "H57",
+      "claim": "Bank A local confirmation, max s",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "e_latency_local_loopback_NOT_WAN.A_local_receipt_s.max",
+      "op": "eq",
+      "expected": 1.103
+    },
+    {
+      "id": "H58",
+      "claim": "A->C finding: relayer-c shared-secret error (chain 999 = Auditor)",
+      "file": "evidence/rayls/relayer-c.log",
+      "path": "-",
+      "op": "contains",
+      "expected": "encrypt: get shared secret for chain 999: failed to get shared secret: no applicable shared secret for block number"
+    },
+    {
+      "id": "H59",
+      "claim": "A->C finding: exactly 1 ERROR line in relayer-c",
+      "file": "evidence/rayls/relayer-c.log",
+      "path": " ERROR ",
+      "op": "count",
+      "expected": 1
+    },
+    {
+      "id": "H60",
+      "claim": "A->C finding: relayer-c errors in run log",
+      "file": "evidence/rayls/rayls_private_network_run.log",
+      "path": "-",
+      "op": "contains",
+      "expected": "relayer-c errors: 1"
+    },
+    {
+      "id": "H61",
+      "claim": "A->C finding: final-run 25 SPYA not locked on C after wait",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "c_passing_control_tx.compC_locked_on_C_after_wait",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "H62",
+      "claim": "A->C finding: Bank A balance unchanged at 769 (early revert)",
+      "file": "evidence/rayls/rayls_private_network_check.json",
+      "path": "c_passing_control_tx.operator_balance_on_A_after_wait",
+      "op": "eq",
+      "expected": 769
+    },
+    {
+      "id": "H63",
+      "claim": "A->C retry after relayer-c restart reverted on A",
+      "file": "evidence/rayls/c_route_diagnostics.txt",
+      "path": "-",
+      "op": "contains",
+      "expected": "C balance 0, C locked 0, A operator balance back to 764"
+    },
+    {
+      "id": "I1",
+      "claim": "Rayls PN #2: Deploy #2: environment (Rayls CLI v2.1.0, local loopback)",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "environment",
+      "op": "eq",
+      "expected": "GitHub Codespace standardLinux32gb (4 vCPU, 16 GB), Rayls CLI v2.1.0, local loopback"
+    },
+    {
+      "id": "I2",
+      "claim": "Rayls PN #2: Deploy #2: Governance DB password mismatch reproduced",
+      "file": "evidence/rayls/governance_fix_pass2.log",
+      "path": "-",
+      "op": "contains",
+      "expected": "password authentication failed for user \"governance\""
+    },
+    {
+      "id": "I3",
+      "claim": "Rayls PN #2: Deploy #2: password aligned locally (ALTER ROLE, no Rayls code change)",
+      "file": "evidence/rayls/governance_fix_pass2.log",
+      "path": "-",
+      "op": "contains",
+      "expected": "ALTER ROLE"
+    },
+    {
+      "id": "I4",
+      "claim": "Rayls PN #2: Deploy #2: Proof I label",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "proof",
+      "op": "startswith",
+      "expected": "I - 5-Ledger Selective Visibility Boundary"
+    },
+    {
+      "id": "I5",
+      "claim": "Rayls PN #2: Deploy #2: chainId A",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "chain_ids.A",
+      "op": "eq",
+      "expected": 12345
+    },
+    {
+      "id": "I6",
+      "claim": "Rayls PN #2: Deploy #2: chainId B",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "chain_ids.B",
+      "op": "eq",
+      "expected": 12346
+    },
+    {
+      "id": "I7",
+      "claim": "Rayls PN #2: Deploy #2: chainId C",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "chain_ids.C",
+      "op": "eq",
+      "expected": 12347
+    },
+    {
+      "id": "I8",
+      "claim": "Rayls PN #2: Deploy #2: chainId PUB",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "chain_ids.PUB",
+      "op": "eq",
+      "expected": 7331
+    },
+    {
+      "id": "I9",
+      "claim": "Rayls PN #2: Deploy #2: chainId PNH",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "chain_ids.PNH",
+      "op": "eq",
+      "expected": 1337
+    },
+    {
+      "id": "I10",
+      "claim": "Rayls PN #2: Token minted on Bank A",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "token.minted_on_A",
+      "op": "eq",
+      "expected": 1000000
+    },
+    {
+      "id": "I11",
+      "claim": "Rayls PN #2: Private amount per transfer (distinctive)",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "amounts.private_A_to_B_each",
+      "op": "eq",
+      "expected": 137421
+    },
+    {
+      "id": "I12",
+      "claim": "Rayls PN #2: Public bridge amount (distinctive)",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "amounts.public_bridge",
+      "op": "eq",
+      "expected": 88513
+    },
+    {
+      "id": "I13",
+      "claim": "Rayls PN #2: Attempt 1: 3 private A->B transfers",
+      "file": "evidence/rayls/attempt1_pass2_bridge_gate_revert.json",
+      "path": "leg1_private_A_to_B.transfers",
+      "op": "len",
+      "expected": 3
+    },
+    {
+      "id": "I14",
+      "claim": "Rayls PN #2: Attempt 1: transfer 1 status 1",
+      "file": "evidence/rayls/attempt1_pass2_bridge_gate_revert.json",
+      "path": "leg1_private_A_to_B.transfers.0.status",
+      "op": "eq",
+      "expected": 1
+    },
+    {
+      "id": "I15",
+      "claim": "Rayls PN #2: Attempt 1: transfer 2 status 1",
+      "file": "evidence/rayls/attempt1_pass2_bridge_gate_revert.json",
+      "path": "leg1_private_A_to_B.transfers.1.status",
+      "op": "eq",
+      "expected": 1
+    },
+    {
+      "id": "I16",
+      "claim": "Rayls PN #2: Attempt 1: transfer 3 status 1",
+      "file": "evidence/rayls/attempt1_pass2_bridge_gate_revert.json",
+      "path": "leg1_private_A_to_B.transfers.2.status",
+      "op": "eq",
+      "expected": 1
+    },
+    {
+      "id": "I17",
+      "claim": "Rayls PN #2: Final run: 3 private A->B transfers",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg1_private_A_to_B.transfers",
+      "op": "len",
+      "expected": 3
+    },
+    {
+      "id": "I18",
+      "claim": "Rayls PN #2: Final run: transfer 1 status 1",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg1_private_A_to_B.transfers.0.status",
+      "op": "eq",
+      "expected": 1
+    },
+    {
+      "id": "I19",
+      "claim": "Rayls PN #2: Final run: transfer 2 status 1",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg1_private_A_to_B.transfers.1.status",
+      "op": "eq",
+      "expected": 1
+    },
+    {
+      "id": "I20",
+      "claim": "Rayls PN #2: Final run: transfer 3 status 1",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg1_private_A_to_B.transfers.2.status",
+      "op": "eq",
+      "expected": 1
+    },
+    {
+      "id": "I21",
+      "claim": "Rayls PN #2: Final run: Bank B balance = 3 x 137,421",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "balances_post_bridge.B.bankB_priv_balance",
+      "op": "eq",
+      "expected": 412263
+    },
+    {
+      "id": "I22",
+      "claim": "Rayls PN #2: Latency A->B min s (local loopback, not WAN)",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg1_private_A_to_B.latency_local_loopback_NOT_WAN.end_to_end_B_s.min",
+      "op": "eq",
+      "expected": 11.712
+    },
+    {
+      "id": "I23",
+      "claim": "Rayls PN #2: Latency A->B median s (local loopback)",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg1_private_A_to_B.latency_local_loopback_NOT_WAN.end_to_end_B_s.median",
+      "op": "eq",
+      "expected": 11.971
+    },
+    {
+      "id": "I24",
+      "claim": "Rayls PN #2: Latency A->B max s (local loopback)",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg1_private_A_to_B.latency_local_loopback_NOT_WAN.end_to_end_B_s.max",
+      "op": "eq",
+      "expected": 13.559
+    },
+    {
+      "id": "I25",
+      "claim": "Rayls PN #2: Bank A local confirm median s",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg1_private_A_to_B.latency_local_loopback_NOT_WAN.A_receipt_s.median",
+      "op": "eq",
+      "expected": 0.944
+    },
+    {
+      "id": "I26",
+      "claim": "Rayls PN #2: Access check: first bridge tx hash",
+      "file": "evidence/rayls/attempt1_pass2_bridge_gate_revert.json",
+      "path": "leg2_private_A_to_public.tx_hash",
+      "op": "startswith",
+      "expected": "0x89f14c9e"
+    },
+    {
+      "id": "I27",
+      "claim": "Rayls PN #2: Access check: first bridge tx reverted (status 0)",
+      "file": "evidence/rayls/attempt1_pass2_bridge_gate_revert.json",
+      "path": "leg2_private_A_to_public.status",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "I28",
+      "claim": "Rayls PN #2: Access check: reverted gas used",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "compliance_gate_negative_control.gas_used",
+      "op": "eq",
+      "expected": 34846
+    },
+    {
+      "id": "I29",
+      "claim": "Rayls PN #2: Access check: modifier onlyRegisteredUsers",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "compliance_gate_negative_control.reason",
+      "op": "startswith",
+      "expected": "onlyRegisteredUsers"
+    },
+    {
+      "id": "I30",
+      "claim": "Rayls PN #2: Access check: fix via official createUser + approveUser",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "compliance_gate_negative_control.fix",
+      "op": "startswith",
+      "expected": "official createUser + approveUser"
+    },
+    {
+      "id": "I31",
+      "claim": "Rayls PN #2: Bridge after approval: tx hash",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg2_private_A_to_public.tx_hash",
+      "op": "startswith",
+      "expected": "0xea27c7b3"
+    },
+    {
+      "id": "I32",
+      "claim": "Rayls PN #2: Bridge after approval: status 1",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg2_private_A_to_public.status",
+      "op": "eq",
+      "expected": 1
+    },
+    {
+      "id": "I33",
+      "claim": "Rayls PN #2: Bridge: block on Bank A",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg2_private_A_to_public.block_A",
+      "op": "eq",
+      "expected": 2440
+    },
+    {
+      "id": "I34",
+      "claim": "Rayls PN #2: Bridge: gas used",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg2_private_A_to_public.gas_used",
+      "op": "eq",
+      "expected": 270114
+    },
+    {
+      "id": "I35",
+      "claim": "Rayls PN #2: Bridge: destination Public Chain",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg2_private_A_to_public.dest_chain",
+      "op": "eq",
+      "expected": 7331
+    },
+    {
+      "id": "I36",
+      "claim": "Rayls PN #2: Bridge: arrival on 7331, s (local loopback)",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg2_private_A_to_public.latency_end_to_end_PUB_s",
+      "op": "eq",
+      "expected": 4.572
+    },
+    {
+      "id": "I37",
+      "claim": "Rayls PN #2: Bridge: public recipient balance after",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg2_private_A_to_public.PUB_balance_after",
+      "op": "eq",
+      "expected": 88513
+    },
+    {
+      "id": "I38",
+      "claim": "Rayls PN #2: Bridge: delivered by relayer 0x0D99...4ef9",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "leg2_public_chain_delivery_txs.0.from",
+      "op": "eq",
+      "expected": "0x0D99B8F0BD1B1c7228E6FB5167B0A3daE7D64ef9"
+    },
+    {
+      "id": "I39",
+      "claim": "Rayls PN #2: Bridge: relayer is not Bank A operator",
+      "file": "evidence/rayls/public_chain_attribution_pass2.txt",
+      "path": "-",
+      "op": "contains",
+      "expected": "is relayer == bank A operator? False"
+    },
+    {
+      "id": "I40",
+      "claim": "Rayls PN #2: Public delivery tx input: no Bank B address",
+      "file": "evidence/rayls/public_chain_attribution_pass2.txt",
+      "path": "-",
+      "op": "contains",
+      "expected": "bankB_priv                 -> False"
+    },
+    {
+      "id": "I41",
+      "claim": "Rayls PN #2: Public delivery tx input: no 137,421 word",
+      "file": "evidence/rayls/public_chain_attribution_pass2.txt",
+      "path": "-",
+      "op": "contains",
+      "expected": "amount_137421_word         -> False"
+    },
+    {
+      "id": "I42",
+      "claim": "Rayls PN #2: Public delivery tx input: source chain 12345 word visible (metadata)",
+      "file": "evidence/rayls/public_chain_attribution_pass2.txt",
+      "path": "-",
+      "op": "contains",
+      "expected": "chainId_12345_word         -> True"
+    },
+    {
+      "id": "I43",
+      "claim": "Rayls PN #2: Public delivery tx input: private token A address visible (metadata)",
+      "file": "evidence/rayls/public_chain_attribution_pass2.txt",
+      "path": "-",
+      "op": "contains",
+      "expected": "private_token_A_address    -> True"
+    },
+    {
+      "id": "I44",
+      "claim": "Rayls PN #2: Public Chain mirror supply before bridge",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "pre_bridge.PUB.mirror_supply",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "I45",
+      "claim": "Rayls PN #2: Matrix A: private txs found",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.A_12345.private_leg_txs_found",
+      "op": "eq",
+      "expected": 3
+    },
+    {
+      "id": "I46",
+      "claim": "Rayls PN #2: Matrix A: bridge tx found",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.A_12345.bridge_tx_found",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "I47",
+      "claim": "Rayls PN #2: Matrix B: Bank B balance",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.B_12346.bankB_priv_balance",
+      "op": "eq",
+      "expected": 412263
+    },
+    {
+      "id": "I48",
+      "claim": "Rayls PN #2: Matrix B: Bank B self hits (logs + raw)",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.B_12346.hits_bankB_priv",
+      "op": "eq",
+      "expected": 9
+    },
+    {
+      "id": "I49",
+      "claim": "Rayls PN #2: Matrix B: public recipient hits",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.B_12346.hits_pub_recip",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "I50",
+      "claim": "Rayls PN #2: Matrix C: tx lookups found",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.C_12347.tx_lookups_found",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "I51",
+      "claim": "Rayls PN #2: Matrix C: txs scanned",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.C_12347.txs_scanned",
+      "op": "eq",
+      "expected": 195
+    },
+    {
+      "id": "I52",
+      "claim": "Rayls PN #2: Matrix C: Bank B address hits",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.C_12347.hits_bankB_priv",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "I53",
+      "claim": "Rayls PN #2: Matrix C: public recipient hits",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.C_12347.hits_pub_recip",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "I54",
+      "claim": "Rayls PN #2: Matrix C: no mirror token on C",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "balances_post_bridge.C.mirror",
+      "op": "eq",
+      "expected": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "id": "I55",
+      "claim": "Rayls PN #2: Matrix PUB: mirror supply = bridged amount only",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.PUB_7331.mirror_totalSupply",
+      "op": "eq",
+      "expected": 88513
+    },
+    {
+      "id": "I56",
+      "claim": "Rayls PN #2: Matrix PUB: txs scanned",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.PUB_7331.txs_scanned",
+      "op": "eq",
+      "expected": 165
+    },
+    {
+      "id": "I57",
+      "claim": "Rayls PN #2: Matrix PUB: Bank B address hits",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.PUB_7331.hits_bankB_priv",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "I58",
+      "claim": "Rayls PN #2: Matrix PUB: private tx lookups found",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.PUB_7331.private_leg_tx_lookups_found",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "I59",
+      "claim": "Rayls PN #2: Matrix PUB: hits for 137,421 word",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.PUB_7331.amount_word_hits_priv_amount",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "I60",
+      "claim": "Rayls PN #2: Matrix PUB: passing control, public recipient hits",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.PUB_7331.hits_pub_recip_positive_control",
+      "op": "eq",
+      "expected": 2
+    },
+    {
+      "id": "I61",
+      "claim": "Rayls PN #2: Matrix Hub: txs in window",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.PNH_1337.txs_in_window",
+      "op": "eq",
+      "expected": 18
+    },
+    {
+      "id": "I62",
+      "claim": "Rayls PN #2: Matrix Hub: plaintext Bank B address hits",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.PNH_1337.hits_bankB_priv_plaintext",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "I63",
+      "claim": "Rayls PN #2: Matrix Hub: plaintext public recipient hits",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.PNH_1337.hits_pub_recip_plaintext",
+      "op": "eq",
+      "expected": 0
+    },
+    {
+      "id": "I64",
+      "claim": "Rayls PN #2: Matrix Hub: 137,421 word hits",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "scans_post_bridge.PNH.raw_amount_word_hits",
+      "op": "len",
+      "expected": 0
+    },
+    {
+      "id": "I65",
+      "claim": "Rayls PN #2: Auditor: private transfer records",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.AUDITOR_999.transactions_total",
+      "op": "eq",
+      "expected": 6
+    },
+    {
+      "id": "I66",
+      "claim": "Rayls PN #2: Auditor: sees Bank B recipient",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.AUDITOR_999.bankB_priv",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "I67",
+      "claim": "Rayls PN #2: Auditor: public bridge recipient not in Auditor view",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "selective_visibility_matrix.AUDITOR_999.pub_recip",
+      "op": "eq",
+      "expected": false
+    },
+    {
+      "id": "I68",
+      "claim": "Rayls PN #2: Auditor: total supply",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "auditor_view.audit_tokens.data.0.totalSupply",
+      "op": "eq",
+      "expected": "1000000"
+    },
+    {
+      "id": "I69",
+      "claim": "Rayls PN #2: Auditor: Bank A (12345) balance incl. 88,513 locked",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "auditor_view.audit_tokens.data.0.circulatingSupply.0.balance",
+      "op": "eq",
+      "expected": "175474"
+    },
+    {
+      "id": "I70",
+      "claim": "Rayls PN #2: Auditor: Bank B (12346) balance",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "auditor_view.audit_tokens.data.0.circulatingSupply.1.balance",
+      "op": "eq",
+      "expected": "824526"
+    },
+    {
+      "id": "I71",
+      "claim": "Rayls PN #2: Auditor: participant 0 chainId",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "auditor_view.audit_participants.0.chainId",
+      "op": "eq",
+      "expected": 999
+    },
+    {
+      "id": "I72",
+      "claim": "Rayls PN #2: Auditor: participant 0 role",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "auditor_view.audit_participants.0.role",
+      "op": "eq",
+      "expected": "auditor"
+    },
+    {
+      "id": "I73",
+      "claim": "Rayls PN #2: Supply: free on Bank A",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "supply_conservation.A_operator_left",
+      "op": "eq",
+      "expected": 86961
+    },
+    {
+      "id": "I74",
+      "claim": "Rayls PN #2: Supply: Bank A totalSupply (free + locked)",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "supply_conservation.A_totalSupply",
+      "op": "eq",
+      "expected": 175474
+    },
+    {
+      "id": "I75",
+      "claim": "Rayls PN #2: Supply: Bank B mirror",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "supply_conservation.B_mirror_totalSupply",
+      "op": "eq",
+      "expected": 824526
+    },
+    {
+      "id": "I76",
+      "claim": "Rayls PN #2: Supply: public mirror",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "supply_conservation.PUB_mirror_totalSupply",
+      "op": "eq",
+      "expected": 88513
+    },
+    {
+      "id": "I77",
+      "claim": "Rayls PN #2: Supply: 86,961 + 88,513 + 824,526",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "supply_conservation.A_left_plus_B_plus_PUB",
+      "op": "eq",
+      "expected": 1000000
+    },
+    {
+      "id": "I78",
+      "claim": "Rayls PN #2: Supply: conserved",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "supply_conservation.conserved",
+      "op": "eq",
+      "expected": true
+    },
+    {
+      "id": "I79",
+      "claim": "Rayls PN #2: Caveat recorded: local loopback",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "caveats.0",
+      "op": "startswith",
+      "expected": "Local single-host demo stack"
+    },
+    {
+      "id": "I80",
+      "claim": "Rayls PN #2: Caveat recorded: demo dev key",
+      "file": "evidence/rayls/rayls_private_network_pass2_bridge.json",
+      "path": "caveats.1",
+      "op": "startswith",
+      "expected": "All participants share one Docker host and the demo operator key"
+    }
+  ]
+}

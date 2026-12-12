@@ -1,0 +1,314 @@
+{
+  "started_utc": "2026-12-12T04:26:01Z",
+  "label": "Enygma Public is a testnet pilot on Rayls Public Chain Testnet (test tokens only)",
+  "rpc": "https://testnet-rpc.rayls.com",
+  "chainId": 7295799,
+  "head_block": 28106883,
+  "shielded_send": {
+    "tx": "0xc49dece8f81ca61402784ba0fa3b2e92e413b96f424616c2e311677329f481b8",
+    "block": 27013016,
+    "status": 1,
+    "served_by": {
+      "tx": "public_rpc",
+      "receipt": "explorer_eth_rpc_fallback"
+    },
+    "tx_from": "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8",
+    "tx_from_is_relayer_not_sender": true,
+    "tx_to": "0x57029f958917c80db8cce0ab02d380fe9778b6c3",
+    "tx_to_is_EnygmaRelay": true,
+    "calldata_bytes": 6788,
+    "log_count": 14,
+    "needles_found": {
+      "sender_A_address": false,
+      "recipient_B_address": false,
+      "amount_1.25e18_hex32": false,
+      "amount_1.25e18_hex_raw": false,
+      "username_A_hex": false,
+      "username_B_hex": false
+    },
+    "transfer_logs": [
+      {
+        "token": "0x07e17e17e17e17e17e17e17e17e17e17e17e17ea",
+        "from": "0x9c5ad5e5ea5b5910e7fd1e1cc7b70ce0e4bf06c2",
+        "to": "0x57029f958917c80db8cce0ab02d380fe9778b6c3",
+        "value_wei": "154560000000000000000"
+      },
+      {
+        "token": "0x07e17e17e17e17e17e17e17e17e17e17e17e17ea",
+        "from": "0x57029f958917c80db8cce0ab02d380fe9778b6c3",
+        "to": "0x71af09966cbed4434cca97c40fa38b8083548b95",
+        "value_wei": "20160000000000000000"
+      },
+      {
+        "token": "0x07e17e17e17e17e17e17e17e17e17e17e17e17ea",
+        "from": "0x57029f958917c80db8cce0ab02d380fe9778b6c3",
+        "to": "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8",
+        "value_wei": "134400000000000000000"
+      }
+    ],
+    "transfer_logs_count": 3,
+    "usdr_transfer_logs": 0,
+    "rls_fee_transfer_logs": 3,
+    "transfer_logs_touching_A_or_B": 0,
+    "any_plaintext_leak": false
+  },
+  "control_plain_erc20": {
+    "tx": "0xd1abb004d34de9ca5ff5e46772cc48454c28b3e3ee8511d60cca4eb2d0c87b0e",
+    "block": 27012843,
+    "served_by": {
+      "tx": "public_rpc",
+      "receipt": "explorer_eth_rpc_fallback"
+    },
+    "recipient_B_found_by_same_search": true,
+    "amount_found_by_same_search": true,
+    "decoded_usdr_transfer": {
+      "token": "0x0000000000000000000000000000000000000400",
+      "from": "0xf10a827ac3e930873ace860bdba2f310d802da24",
+      "to": "0x9e3857a5ebba2a3ff5317c2a78ae47ac61471c02",
+      "value_wei": "5000000000000000000"
+    },
+    "decoded_amount_usdr": 5.0
+  },
+  "live_relays": {
+    "source": "https://testnet-explorer.rayls.com/api/v2/addresses/0x57029f958917c80db8cce0ab02d380fe9778b6c3/transactions",
+    "checked": 10,
+    "private_transfers": 9,
+    "private_transfers_with_zero_non_fee_transfer_logs": 9,
+    "distinct_tx_senders": [
+      "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8"
+    ],
+    "newest_utc": "2026-12-11T19:50:37.000000Z",
+    "items": [
+      {
+        "tx": "0x950c2b861ef47ac9386393d03d6df7d7b1c8e690bf9c6e9cd9ca918da78ba725",
+        "block": 28050365,
+        "utc": "2026-12-11T19:50:37.000000Z",
+        "served_by": "public_rpc",
+        "tx_from": "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8",
+        "calldata_bytes": 5060,
+        "events": {
+          "other:0xd3320c8e": 1,
+          "other:0x99565704": 1,
+          "Nullifier": 3,
+          "Commitment": 5,
+          "EncryptedNote": 2,
+          "other:0xcc318359": 1,
+          "FeePaidOut": 1,
+          "Transfer": 3,
+          "other:0xbac534ed": 1
+        },
+        "transfer_logs": 3,
+        "non_fee_transfer_logs": 0,
+        "class": "shielded_no_plaintext_transfer"
+      },
+      {
+        "tx": "0xb1bddd10eb636cd4611833494212a6bada188bb805e50b190c6516ad5e86cf4f",
+        "block": 28050350,
+        "utc": "2026-12-11T19:50:29.000000Z",
+        "served_by": "public_rpc",
+        "tx_from": "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8",
+        "calldata_bytes": 4324,
+        "events": {
+          "other:0xd3320c8e": 1,
+          "Nullifier": 1,
+          "Commitment": 2,
+          "EncryptedNote": 2,
+          "FeePaidOut": 1,
+          "Transfer": 3,
+          "other:0xbac534ed": 1
+        },
+        "transfer_logs": 3,
+        "non_fee_transfer_logs": 0,
+        "class": "shielded_no_plaintext_transfer"
+      },
+      {
+        "tx": "0xc7c9e681544cc5e843db5d0c298c2dc7e9865f2f8c0733066423b7a003e2b89f",
+        "block": 28049482,
+        "utc": "2026-12-11T19:42:35.000000Z",
+        "served_by": "public_rpc",
+        "tx_from": "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8",
+        "calldata_bytes": 12036,
+        "events": {
+          "other:0xd3320c8e": 1,
+          "other:0xc8eaa7db": 1,
+          "EncryptedNote": 5,
+          "other:0xcec03135": 1,
+          "Nullifier": 1,
+          "Commitment": 1,
+          "FeePaidOut": 1,
+          "Transfer": 3,
+          "other:0xbac534ed": 1
+        },
+        "transfer_logs": 3,
+        "non_fee_transfer_logs": 0,
+        "class": "shielded_no_plaintext_transfer"
+      },
+      {
+        "tx": "0x4121492a9a79796fda27cd45eb0cf34578bde84ded74b949295c4457e73fdcf3",
+        "block": 28047602,
+        "utc": "2026-12-11T19:25:28.000000Z",
+        "served_by": "public_rpc",
+        "tx_from": "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8",
+        "calldata_bytes": 4324,
+        "events": {
+          "other:0xd3320c8e": 1,
+          "Nullifier": 1,
+          "Commitment": 2,
+          "EncryptedNote": 2,
+          "FeePaidOut": 1,
+          "Transfer": 3,
+          "other:0xbac534ed": 1
+        },
+        "transfer_logs": 3,
+        "non_fee_transfer_logs": 0,
+        "class": "shielded_no_plaintext_transfer"
+      },
+      {
+        "tx": "0xd560b4959a451c02bf5158ad06d09d72d0dcd07bff60dfd547839878997a0a69",
+        "block": 28047207,
+        "utc": "2026-12-11T19:21:52.000000Z",
+        "served_by": "public_rpc",
+        "tx_from": "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8",
+        "calldata_bytes": 6788,
+        "events": {
+          "other:0xd3320c8e": 1,
+          "Nullifier": 2,
+          "Commitment": 3,
+          "EncryptedNote": 3,
+          "FeePaidOut": 1,
+          "Transfer": 3,
+          "other:0xbac534ed": 1
+        },
+        "transfer_logs": 3,
+        "non_fee_transfer_logs": 0,
+        "class": "shielded_no_plaintext_transfer"
+      },
+      {
+        "tx": "0xc539981ae12e3db97c3f277b8bd1d8580b7fdc0682217b00cbd43642571d87ac",
+        "block": 28041492,
+        "utc": "2026-12-11T18:29:48.000000Z",
+        "served_by": "public_rpc",
+        "tx_from": "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8",
+        "calldata_bytes": 7812,
+        "events": {
+          "other:0xd3320c8e": 1,
+          "Nullifier": 2,
+          "Commitment": 4,
+          "EncryptedNote": 4,
+          "Transfer": 1,
+          "other:0xbac534ed": 1
+        },
+        "transfer_logs": 1,
+        "non_fee_transfer_logs": 0,
+        "class": "shielded_no_plaintext_transfer"
+      },
+      {
+        "tx": "0xd018a1d84fd56f6d93dd4bcfed3097f8970b6bd86a975188aa59432b6f226480",
+        "block": 28041063,
+        "utc": "2026-12-11T18:25:53.000000Z",
+        "served_by": "public_rpc",
+        "tx_from": "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8",
+        "calldata_bytes": 7812,
+        "events": {
+          "other:0xd3320c8e": 1,
+          "Nullifier": 2,
+          "Commitment": 4,
+          "EncryptedNote": 4,
+          "Transfer": 1,
+          "other:0xbac534ed": 1
+        },
+        "transfer_logs": 1,
+        "non_fee_transfer_logs": 0,
+        "class": "shielded_no_plaintext_transfer"
+      },
+      {
+        "tx": "0xdd3434e4f51a3ed7d967e81e93203bb4d0712aa462754d925f880bd33c68d2ec",
+        "block": 28040781,
+        "utc": "2026-12-11T18:23:19.000000Z",
+        "served_by": "public_rpc",
+        "tx_from": "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8",
+        "calldata_bytes": 7812,
+        "events": {
+          "other:0xd3320c8e": 1,
+          "Nullifier": 2,
+          "Commitment": 4,
+          "EncryptedNote": 4,
+          "Transfer": 1,
+          "other:0xbac534ed": 1
+        },
+        "transfer_logs": 1,
+        "non_fee_transfer_logs": 0,
+        "class": "shielded_no_plaintext_transfer"
+      },
+      {
+        "tx": "0x3d6eb5cb898ece5533229115e64c8a06635531c103d61c8e792a4361d9163795",
+        "block": 28040497,
+        "utc": "2026-12-11T18:20:43.000000Z",
+        "served_by": "public_rpc",
+        "tx_from": "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8",
+        "calldata_bytes": 7812,
+        "events": {
+          "other:0xd3320c8e": 1,
+          "Nullifier": 2,
+          "Commitment": 4,
+          "EncryptedNote": 4,
+          "Transfer": 1,
+          "other:0xbac534ed": 1
+        },
+        "transfer_logs": 1,
+        "non_fee_transfer_logs": 0,
+        "class": "shielded_no_plaintext_transfer"
+      },
+      {
+        "tx": "0xdfd7232f19aeb173ffe3dfa999f0b112a4e7fbcfc4406194ff8ba6af341d1790",
+        "block": 28037618,
+        "utc": "2026-12-11T17:54:30.000000Z",
+        "served_by": "public_rpc",
+        "tx_from": "0xa5f0c684eb49866a9f62f901cd85f98a19da0ac8",
+        "calldata_bytes": 6148,
+        "events": {
+          "other:0xd3320c8e": 1,
+          "Nullifier": 2,
+          "Commitment": 3,
+          "other:0xa96e2506": 1,
+          "Transfer": 3,
+          "other:0x98de5035": 1,
+          "other:0x0684ec99": 1,
+          "other:0x9ccdf91d": 1,
+          "EncryptedNote": 2,
+          "other:0xbac534ed": 1
+        },
+        "transfer_logs": 3,
+        "non_fee_transfer_logs": 2,
+        "class": "relay_with_public_payout"
+      }
+    ]
+  },
+  "live_plain_erc20_control": {
+    "scanned_blocks": 8000,
+    "usdr_transfer_events_in_window": 1,
+    "latest": {
+      "tx": "0x3e0056dbfef90002c8f7dfe6d387038599c10b5e4995c1b63dc918638c1d0ad8",
+      "block": 28100173,
+      "utc": "2026-12-12T03:24:53Z",
+      "from": "0xf10a827ac3e930873ace860bdba2f310d802da24",
+      "to": "0x89f989cfa0c44250a33dc79bfed5066880771acf",
+      "amount_usdr": 5.0,
+      "outsider_reads_recipient_balance_usdr": 135.0,
+      "decoded_plaintext": true,
+      "served_by": "public_rpc"
+    }
+  },
+  "usdr_meta": {
+    "symbol": "USDr",
+    "decimals": 18
+  },
+  "public_rpc_serves_old_receipt": false,
+  "caveats": [
+    "Enygma Public is a testnet pilot with test tokens only, not a production bank deployment.",
+    "Dec 6 2026 Ethereum Foundation BN254 advisory: Enygma proofs currently use BN254; Rayls added editor's notes from Dec 7 2026 and says it is moving Enygma proofs off BN254.",
+    "Shield and unshield steps DO reveal the depositing or receiving address and amount (see Week 5 observations); only the in-vault shielded send hides them.",
+    "This test proves what an outsider reading public RPC/explorer data cannot see; it does not prove the encryption is unbreakable or show an auditor view."
+  ],
+  "finished_utc": "2026-12-12T04:26:12Z"
+}
