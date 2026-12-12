@@ -29,6 +29,7 @@ a{color:#1a8917}
 <main><article>
 <h1>Canton vs Ethereum for banks: which is better?</h1>
 <p>Neither wins every bank workflow: Canton is the better fit for bilateral institutional settlement where competitors must not read trade details, while Ethereum is the better fit for open global liquidity and composable distribution, where allowlists can gate who receives a token but balances and transfers stay public. Rayls sits between the two by linking private bank ledgers to a public EVM chain with deterministic finality and compliance gates. In two clean local deployments of the official Rayls Private Network stack, a competitor's node saw none of a bank-to-bank transfer, while the same asset was bridged to a public chain where only the bridged leg was visible.</p>
+<figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/hero-competitor-spy-test.png" alt="What Competitor C can see on Ethereum, Canton and Rayls"><figcaption>What Competitor C can see on Ethereum, Canton and Rayls</figcaption></figure>
 <p><strong>Short version, from nine checks I ran on 12 Dec 2026:</strong></p>
 <ul>
 <li>On live Ethereum mainnet, an outsider with a free RPC read all 55 BlackRock BUIDL wallets and their balances, and the investor counters (90 investors, 32 US). The allowlist still worked: a transfer to an unregistered wallet reverted.</li>
@@ -41,7 +42,6 @@ a{color:#1a8917}
 <li>On a second clean deployment, 6 of 6 more private transfers settled (20 of 20 in total), and the same asset was bridged to the public chain in 4.57 s. Across five ledgers plus the Auditor view, each party saw only its own leg, and supply summed exactly to 1,000,000.</li>
 <li>The bridge has a real access check: the first attempt reverted under <code>onlyRegisteredUsers</code> and the same call passed after the official approval steps.</li>
 </ul>
-<figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/hero-competitor-spy-test.png" alt="What Competitor C can see on Ethereum, Canton and Rayls"><figcaption>What Competitor C can see on Ethereum, Canton and Rayls</figcaption></figure>
 <h2>Overview: Canton vs Ethereum vs Rayls</h2>
 <p><strong>Ethereum mainnet</strong></p>
 <ul>
@@ -288,7 +288,32 @@ python3 verify.py
 </code></pre>
 <p>That is 48 SHA-256 hashed files and 241 ledger claims. <code>python3 show_proofs.py raylspn2</code> prints the Proof I matrix from the archived JSON.</p>
 <figure><img src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/real-verify-screenshot.png" alt="Real capture of verify.py: 289/289 checks passed"><figcaption>Real capture of verify.py: 289/289 checks passed</figcaption></figure>
-<figure><video controls preload="metadata" src="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/real-verify-run.mp4"><a href="https://cryptobunny-dev.github.io/rayls-w6-canton-vs-ethereum/assets/real-verify-run.mp4">Real, unedited 13.6 second recording of verify.py running to 289/289</a></video><figcaption>Real, unedited 13.6 second recording of verify.py running to 289/289</figcaption></figure>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.rayls.com/?utm_source=medium&amp;utm_medium=community&amp;utm_campaign=the_rail&amp;utm_content=cryptobunny">Rayls: official website</a></li>
+<li><a href="https://docs.rayls.com/docs/connecting-rayls-sovereign-to-the-public-chain">Rayls Docs: Connecting Rayls Sovereign to the Public Chain</a></li>
+<li><a href="https://www.rayls.com/blog/tokenone-tokenised-brazilian-credit-rayls-public-chain">Rayls blog: TokenOne tokenised Brazilian credit on the Rayls Public Chain</a></li>
+<li><a href="https://www.rayls.com/blog/rayls-enygma-public-testnet-pilot">Rayls blog: Enygma Public testnet pilot</a></li>
+<li><a href="https://www.rayls.com/blog/the-institutional-privacy-landscape-in-2026-how-the-credible-options-actually-differ">Rayls blog: The institutional privacy landscape in 2026</a></li>
+<li><a href="https://github.com/raylsnetwork/rayls-sovereign-cli">Rayls Sovereign CLI on GitHub (raylsnetwork/rayls-sovereign-cli)</a></li>
+<li><a href="https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live">DTCC press release: DTCC Tokenization Service goes live</a></li>
+<li><a href="https://www.jpmorgan.com/payments/newsroom/jpm-coin-live-on-ethereum">J.P. Morgan: JPM Coin live on Ethereum</a></li>
+<li><a href="https://www.about.us.hsbc.com/newsroom/press-releases/uber-completes-pilot-of-a-first-ever-on-chain-liquidity-and-settlement-solution-on-a-public-network">HSBC press release: Uber completes on-chain liquidity and settlement pilot</a></li>
+<li><a href="https://www.blackrock.com/corporate/compliance/scams-and-fraud/blackrock-token-addresses">BlackRock: official token addresses</a></li>
+<li><a href="https://www.canton.network/">Canton Network: official website</a></li>
+<li><a href="https://docs.canton.network/sdks-tools/api-reference/splice-scan-api">Canton docs: Splice Scan API reference</a></li>
+<li><a href="https://github.com/digital-asset/canton/releases/tag/v3.8.1">Canton 3.8.1 release on GitHub</a></li>
+<li><a href="https://www.cantonscan.com/">Cantonscan explorer</a></li>
+<li><a href="https://guardian.security/blog/canton-vs-ethereum/">Guardian Security: Canton vs Ethereum</a></li>
+<li><a href="https://guardian.security/blog/canton-network-security/">Guardian Security: Canton Network security</a></li>
+<li><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">Ethereum Foundation blog: BN254 security warning</a></li>
+<li><a href="https://etherscan.io/address/0x7712c34205737192402172409a8F7ccef8aA2AEc">Etherscan: BlackRock BUIDL contract</a></li>
+<li><a href="https://explorer.rayls.com/address/0x870c2c4cfAf895f55163385813164E5808AE7029">Rayls Public Chain explorer: TokenOne TKONE02 vault</a></li>
+<li><a href="https://explorer.rayls.com/address/0x7aa92401df4c0f52e744bb5c9d96caf5ab07d026">Rayls Public Chain explorer: ComplianceModuleV2</a></li>
+<li><a href="https://testnet-explorer.rayls.com/">Rayls Public Chain testnet explorer</a></li>
+<li><a href="https://testnet-explorer.rayls.com/tx/0xc49dece8f81ca61402784ba0fa3b2e92e413b96f424616c2e311677329f481b8">Rayls testnet explorer: Enygma Public shielded send</a></li>
+<li><a href="https://testnet-rpc.rayls.com">Rayls Public Chain testnet RPC</a></li>
+</ul>
 <h2>Repository</h2>
 <p>Everything above, including raw evidence, scripts, hashes and the verifier, is at <a href="https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum">https://github.com/CRYPTOBUNNY-dev/rayls-w6-canton-vs-ethereum</a></p>
 <p>Disclosure: This is my own research, not financial or legal advice.</p>
