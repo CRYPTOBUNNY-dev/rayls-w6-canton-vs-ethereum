@@ -62,10 +62,6 @@ Yes. The first bridge call reverted under `onlyRegisteredUsers` (status 0, 34,84
 
 Banks already split the two needs: DTCC's Tokenization Service runs on Canton plus a private Besu network (Oct 28, 2026), JPM Coin went live on Ethereum mainnet (Oct 19, 2026), and HSBC and Uber ran a 24/7 settlement pilot on Canton (Oct 30, 2026).
 
-## Open item I am asking the Rayls team about
-
-When Bank A sent to the third member in deployment 1, relayer-c logged `get shared secret for chain 999: failed to get shared secret: no applicable shared secret for block number` (chain 999 = Auditor), and the transfer reverted back to Bank A with no tokens lost. I am asking how Auditor keys are provisioned in production, and whether the Auditor view is meant to track public bridge legs.
-
 ## Limits
 
 - Canton, Besu and Rayls Private Network runs are local single-host demo stacks with public development keys; timings are local loopback, not WAN

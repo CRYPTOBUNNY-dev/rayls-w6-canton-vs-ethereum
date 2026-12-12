@@ -193,7 +193,7 @@ I ran Rayls' own CLI ([raylsnetwork/rayls-sovereign-cli](https://github.com/rayl
 - Private Network Hub: 5 transactions in the window and 0 plaintext Bank B address hits. The Hub does see source chain, timing and message size. A 32-byte word equal to 42 appeared in 3 of 5 Hub transactions; with a value that small it could be an ABI offset or the amount, so I do not claim the amount was hidden on the Hub in this run. Proof I repeats the scan with distinctive values
 - Passing control: the same spy script on Bank B's node found the transfer, and in run 1 it found Competitor C's own address on C's node when Bank A sent 25 SPYA to C (block 1933). So the scan does detect data when it is there
 - Auditor view (Governance API, chain 999): per-transfer source and destination chain, sender, recipient, amount, decoded payload, both transaction hashes and timestamps, and 4 registered parties. Its balance snapshot, A 769 and B 231 of 1,000, was taken after the first 9 A to B messages; the 5 latency runs followed, for 14 in total
-- Open item: Bank A to Competitor C did not finalize on C. relayer-c logged `get shared secret for chain 999: failed to get shared secret: no applicable shared secret for block number` (chain 999 = Auditor in the participant list). In the final run Bank A's balance stayed at 769 after the early revert, so no tokens were lost. I am asking the Rayls team about it (see below)
+- Open item: Bank A to Competitor C did not finalize on C. relayer-c logged `get shared secret for chain 999: failed to get shared secret: no applicable shared secret for block number` (chain 999 = Auditor in the participant list). In the final run Bank A's balance stayed at 769 after the early revert, so no tokens were lost.
 - Setup notes: plain `rayls init --full --members 3` stopped with `PUBLIC_CHAIN_ID not set` until I added `--public-chain local --no-blockscout`, and the generated Governance DB password had to be aligned locally. No Rayls code was changed
 
 Evidence: `evidence/rayls/rayls_private_network_check.json`, `run1_rayls_private_network_check.json`, `relayer-c.log` and the run logs.
@@ -290,13 +290,6 @@ A note on Enygma's cryptography. On Dec 6, 2026 the Ethereum Foundation advised 
 - Proof E covers the Enygma Public testnet pilot only, with test tokens; it shows what an outsider cannot read, not the strength of the encryption. I did not test Enygma Sovereign
 - Gate tests prove contract behaviour, not KYC quality or legal compliance
 - Gas prices, including the L2 fees, are 12 Dec 2026 snapshots
-
-## Open questions for the Rayls team
-
-From Proofs H and I, I am asking the Rayls team two things (full text in `deliverables/rayls-team-question.md`):
-
-1. relayer-c logged `get shared secret for chain 999: failed to get shared secret: no applicable shared secret for block number` (chain 999 = Auditor) when Bank A sent to the third member. How are Auditor shared secrets provisioned per participant in production, and is this a step the local demo bootstrap skips?
-2. The Auditor API listed every private bank-to-bank transfer but not the public bridge recipient. Is the private-to-public leg meant to appear in the Auditor view, or is it covered by a different audit path?
 
 ## Verify it yourself
 
