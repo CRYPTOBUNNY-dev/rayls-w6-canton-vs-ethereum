@@ -1,5 +1,8 @@
 # Canton vs Ethereum for banks: which is better?
 
+- **Full Deep Answer on Medium:** https://medium.com/@cryptobunny_51809/345d7bcf12d0?source=friends_link&sk=a97efb89a04eb476517a951146346769
+- **Live terminal proof walkthrough (YouTube):** https://youtu.be/_Gsxp6XMdzQ
+
 Neither wins every bank workflow: Canton is the better fit for bilateral institutional settlement where competitors must not read trade details, while Ethereum is the better fit for open global liquidity and composable distribution, where allowlists can gate who receives a token but balances and transfers stay public. Rayls sits between the two by linking private bank ledgers to a public EVM chain with deterministic finality and compliance gates. In two clean local deployments of the official Rayls Private Network stack, a competitor's node saw none of a bank-to-bank transfer, while the same asset was bridged to a public chain where only the bridged leg was visible.
 
 **Short version, from nine checks I ran on 12 Dec 2026:**
